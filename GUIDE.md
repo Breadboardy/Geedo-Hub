@@ -24,10 +24,11 @@ no password needed!
 On your phone, open WiFi settings and connect to **GEEDO-Setup**. A page opens
 by itself. Pick your home WiFi from the list, type your password, hit save.
 
-**3. That's it.** Geedo remembers your WiFi forever. He quietly connects,
-grabs his animations (`getting my stuff...`), and comes alive. From then on
-every startup is just: boot animation, straight to his eyes — the setup
-screen only ever comes back if he can't reach your WiFi.
+**3. That's it.** Geedo remembers your WiFi forever. He opens his eyes and
+fetches his animations while he looks around. From then on every startup is
+just: his logo for a moment, then straight to his eyes — he joins your WiFi
+and checks for anything new with them open. The setup steps only come back if
+he can't get on your WiFi three starts in a row.
 
 The setup network stays open for 5 minutes. If it times out, switch Geedo off
 and on again to reopen it.
@@ -136,8 +137,8 @@ should never need either.
 | `Can't find my WiFi!` | (firmware v51) Three starts in a row without getting on his WiFi, so his setup hotspot is open for five minutes. Join **GEEDO-Setup** and give him a network, or click his button for not now |
 | update animation looping | Installing an update — leave him powered until he reboots by himself |
 | big face + `updated! rebooting` | Update finished, restarting |
-| big face + `getting my stuff...` | Downloading his animations |
-| `Fetch FAILED` / `check HUB` | He reached WiFi but not the Hub — see troubleshooting |
+| his logo | Just switched on, for a moment — his eyes open straight away (firmware v52) |
+| `Fetch FAILED` / `check HUB` | He reached WiFi but not the Hub, and has nothing on his memory to play yet — see troubleshooting |
 | `No WiFi` / `and no cache` | Can't connect and has nothing saved to play |
 | `No animations` / `retrying...` | Connected, but the animation list came back empty |
 | `PLAY?` / `click = yes` | You petted him five times and he wants a game. Click once to play Desk Dash; do nothing and it goes away *(v49)* |

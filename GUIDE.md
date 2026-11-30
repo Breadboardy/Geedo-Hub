@@ -107,6 +107,15 @@ Geedo page on the Hub with him on a USB cable (or over Bluetooth, from an
 Android phone or a computer), and give him the new network under WiFi. The
 button doesn't touch his WiFi.
 
+**No computer, just a phone (firmware v51).** Switch him on somewhere his
+old WiFi isn't. Every start that doesn't get him on it counts, and on the
+third start in a row he opens his setup hotspot for five minutes: his screen
+says `Can't find my WiFi!`, and you set him up just like the first time -
+join **GEEDO-Setup**, pick the new network, type its password. Switching him
+off and on is a start, so three quick restarts get you there. Not now? Click
+his button and he carries on as normal, still looking for his old WiFi; the
+next start asks again, until he gets on a network.
+
 **Older firmware.** Before v48 a shorter hold switched him off — a second or
 two, letting go when the screen said `SWITCH OFF?` — and holding for 5
 seconds erased his WiFi and started setup again, behind a countdown
@@ -123,7 +132,8 @@ should never need either.
 
 | Screen | Meaning |
 |---|---|
-| `Hi! Let's set me up` | He has no WiFi saved — join **GEEDO-Setup** on your phone. Also appears if his saved WiFi stops working |
+| `Hi! Let's set me up` | He has no WiFi saved — join **GEEDO-Setup** on your phone |
+| `Can't find my WiFi!` | (firmware v51) Three starts in a row without getting on his WiFi, so his setup hotspot is open for five minutes. Join **GEEDO-Setup** and give him a network, or click his button for not now |
 | update animation looping | Installing an update — leave him powered until he reboots by himself |
 | big face + `updated! rebooting` | Update finished, restarting |
 | big face + `getting my stuff...` | Downloading his animations |

@@ -180,12 +180,19 @@ everything else works exactly the same.*
 
 ## What he does when nothing's happening
 
-Most of the time Geedo just sits there being alive: his eyes wander around,
-he holds a look for a moment, glances somewhere else, and blinks now and then
-on his own. He never repeats the same pattern twice.
+He keeps busy. Most of the day Geedo is in the middle of a **task** — reading
+a book, fishing, cooking, painting a picture, gaming, sitting by a campfire,
+watching the rain — for a minute or two at a time (firmware v57). His own eyes
+shrink up to the top of the screen while the task fills the rest, and they
+keep doing what eyes do: he watches whatever is moving, blinks, glances up at
+you now and then, and jumps when something happens — a bite on the line, the
+tower falling over. When he's finished, the task drops away and his big eyes
+are back.
 
-Every so often he'll go and *do* something — one of his animations — and then
-go back to looking around. Pet him and his eyes perk up straight away.
+Between tasks he takes a short break — his eyes wander around, he holds a
+look, glances somewhere else — and sometimes plays one of his short
+animations. In the evening the breaks get longer. Pet him and his eyes perk
+up straight away, whatever he's doing.
 
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.

@@ -24,7 +24,7 @@ const W = 128, H = 64;
    Pixels are page-major: 8 pages of 128 bytes, each byte holding 8 vertical
    pixels, bit 0 at the top. That is the SSD1306's own memory layout, which is
    why the robot can blit a frame straight to the panel with no conversion.
-   flags: bit0 = loop, bit1 = ping-pong.
+   flags: bit0 = loop, bit1 = ping-pong, bit2 = a task scene (his eyes drawn over it).
 
    'GDA2' is the same header, then a table of uint32 offsets - one per frame
    and one for the end of the last - and each frame packed as chunks: a
@@ -90,9 +90,33 @@ function unpack(bytes){
       frames.push({ pixels, dur: bytes[8 + f] || 1 });
     }
   }
-  return { frames, fps, loop: !!(flags & 1), pingpong: !!(flags & 2) };
+  if (flags & 4) taskEyes(frames);           // a task scene: his eyes go over it, as on him
+  return { frames, fps, loop: !!(flags & 1), pingpong: !!(flags & 2), task: !!(flags & 4) };
 }
 const unpackGda1 = unpack;                   // the old name, for anything still calling it
+
+/* A task scene (flags bit 2, firmware v57) has no eyes of its own: the robot
+   draws his live, smaller, up at the top, looking down at what he is doing.
+   The page puts the same pair over every frame - 30 x 18, centres 42 apart,
+   rows 4..21 - with a ring of black round each, and a blink once a loop. */
+function taskEyes(frames){
+  const n = frames.length, blinkAt = Math.floor(n * 0.7);
+  frames.forEach((fr, k) => {
+    const shut = n > 6 && (k === blinkAt || k === blinkAt + 1);
+    const h = shut ? 4 : 18, top = 13 - (h >> 1), r = shut ? 2 : 7;
+    for (const cx of [43, 85]){
+      const x0 = cx - 15, x1 = cx + 14, y1 = top + h - 1;
+      for (let y = top - 1; y <= y1 + 1; y++)
+        for (let x = x0 - 1; x <= x1 + 1; x++)
+          if (x >= 0 && x < W && y >= 0 && y < H) fr.pixels[y * W + x] = 0;
+      for (let y = top; y <= y1; y++)
+        for (let x = x0; x <= x1; x++){
+          const dx = Math.max(x0 + r - x, x - (x1 - r), 0), dy = Math.max(top + r - y, y - (y1 - r), 0);
+          if (dx * dx + dy * dy <= r * r) fr.pixels[y * W + x] = 1;
+        }
+    }
+  });
+}
 
 /* ---- one clock for every screen on the page ----------------------------- */
 const live = new Set();

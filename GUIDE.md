@@ -51,12 +51,11 @@ this section. The My Geedo page on the Hub shows which firmware he has.*
 | **Hold 10 seconds** | Switch him off. Tap him to wake him up |
 
 **Petting.** Press on him and his face squashes under your finger, then
-springs back when you let go — and it gives the tiniest shiver with the
-button's click (firmware v53). Keep your finger there a second and he melts,
-eyes shut in a smile. He cheers up a little each time, and keeps getting
-more wound up until he's positively giddy. He remembers: a Geedo who gets
-petted every day wears a different set of faces than one who's been left
-alone on a shelf.
+springs back when you let go. Keep your finger there and he looks up at it
+(firmware v54), and after a second he melts, eyes shut in a smile. He cheers
+up a little each time, and keeps getting more wound up until he's positively
+giddy. He remembers: a Geedo who gets petted every day wears a different set
+of faces than one who's been left alone on a shelf.
 
 **Secret:** keep patting him for about ten seconds — lots of pats, not one
 long hold — and he sings his theme song.
@@ -247,10 +246,14 @@ you've drawn in the Studio, and where giveaways happen — pick up the
 Plug in USB-C. The charge light on the board glows while charging and goes out
 when full. Geedo runs happily while plugged in.
 
-When you plug him in he plays his charging animation, and when the battery
-runs low he'll warn you with a low-battery animation and a `LOW BATTERY`
-screen (at most once every minute and a half — he won't spam you). If he
-does run completely flat he just switches off; plug him in and he wakes.
+The moment you plug him in he flinches and looks down at the cable, and if
+he's charging you get a little chime and his charging animation. Pull the
+cable out and he looks down at where it was, puzzled (firmware v54; before
+it, the charging animation could take a few seconds to come). When the
+battery runs low he'll warn you with a low-battery animation and a
+`LOW BATTERY` screen (at most once every minute and a half — he won't spam
+you). If he does run completely flat he just switches off; plug him in and
+he wakes.
 
 ---
 

@@ -51,7 +51,8 @@ this section. The My Geedo page on the Hub shows which firmware he has.*
 | **Hold 10 seconds** | Switch him off. Tap him to wake him up |
 
 **Petting.** Press on him and his face squashes under your finger, then
-springs back when you let go. Keep your finger there a second and he melts,
+springs back when you let go — and it gives the tiniest shiver with the
+button's click (firmware v53). Keep your finger there a second and he melts,
 eyes shut in a smile. He cheers up a little each time, and keeps getting
 more wound up until he's positively giddy. He remembers: a Geedo who gets
 petted every day wears a different set of faces than one who's been left

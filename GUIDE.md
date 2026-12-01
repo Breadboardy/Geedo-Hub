@@ -158,10 +158,11 @@ should never need either.
 
 ## Sleeping
 
-Leave Geedo alone for about 20 minutes and he nods off: the screen dims and
-he curls up. **Tap the button and he wakes up** — he'll open his eyes and
-stretch. While he's asleep he stirs every so often, has a look around for
-half a minute, and settles back down, the way a cat does.
+Leave Geedo alone for about 20 minutes and he nods off: the screen dims, his
+eyes close, and you can see him breathing slowly. **Tap the button and he
+wakes up** — his eyes open straight away. While he's asleep he stirs every so
+often, has a look around for half a minute, and settles back down, the way a
+cat does.
 
 He still checks for new animations and updates while asleep, so nothing is
 missed.
@@ -181,8 +182,9 @@ everything else works exactly the same.*
 ## What he does when nothing's happening
 
 He keeps busy. Most of the day Geedo is in the middle of a **task** — reading
-a book, fishing, cooking, painting a picture, gaming, sitting by a campfire,
-watching the rain — for a minute or two at a time (firmware v57). His own eyes
+a book, fishing, making toast, painting a picture, gaming, playing fetch with
+his dog, a day at the beach — for a minute or two at a time (firmware v57),
+from 45 different tasks (since v58). His own eyes
 shrink up to the top of the screen while the task fills the rest, and they
 keep doing what eyes do: he watches whatever is moving, blinks, glances up at
 you now and then, and jumps when something happens — a bite on the line, the
@@ -190,9 +192,10 @@ tower falling over. When he's finished, the task drops away and his big eyes
 are back.
 
 Between tasks he takes a short break — his eyes wander around, he holds a
-look, glances somewhere else — and sometimes plays one of his short
-animations. In the evening the breaks get longer. Pet him and his eyes perk
-up straight away, whatever he's doing.
+look, glances somewhere else — and sometimes shows you how he's feeling, or
+plays a short animation from a pack he's been given. In the evening the
+breaks get longer. Pet him and his eyes perk up straight away, whatever he's
+doing.
 
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.

@@ -55,7 +55,8 @@ springs back when you let go. Keep your finger there and he looks up at it
 (firmware v54), and after a second he melts, eyes shut in a smile. He cheers
 up a little each time, and keeps getting more wound up until he's positively
 giddy. He remembers: a Geedo who gets petted every day wears a different set
-of faces than one who's been left alone on a shelf.
+of faces than one who's been left alone on a shelf. His face gives under your
+finger even while he's starting up or checking the Hub (firmware v55).
 
 **Secret:** keep patting him for about ten seconds — lots of pats, not one
 long hold — and he sings his theme song.

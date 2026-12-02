@@ -293,6 +293,12 @@ the old WiFi and reopens setup.
 Press RESET inside the case, or switch him off and on. If the screen stays
 blank but he still appears on your WiFi, the display ribbon is probably loose.
 
+**The new animations show no eyes**
+They're tasks: the picture fills the bottom of the screen and leaves the top
+for his own eyes, which firmware v57 or later draws live over it. On older
+firmware he shows the picture with no face. The My Geedo page on the Hub shows
+which firmware he has: he needs v57 or newer.
+
 **He stopped playing some animations after a Hub update**
 He has limited memory and loads as many animations as fit. If the library has
 grown past what he can hold, later ones are skipped. This is a known limit —

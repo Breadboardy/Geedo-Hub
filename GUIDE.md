@@ -200,6 +200,32 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## His daily routine (firmware v60)
+
+His tasks follow the clock. He starts the morning with a little routine —
+the sunrise or a shower, something hot to drink, breakfast, then the paper —
+and does morning things until noon. Afternoons are for the beach, painting,
+a game or a sandwich; evenings for cooking, the telly and popcorn; and the
+two hours before his bedtime are a bath, brushing his teeth, and a story or
+the stars before he nods off. His day goes by his own bedtime, so if you
+change when he goes to bed and gets up, his whole day moves with it. A
+"Rainy day" only happens when it really is raining, if he knows the weather.
+
+## His own little acts (firmware v60)
+
+Between tasks, every few minutes, he does something of his own for a few
+seconds. A fly lands on him and he shakes it off, or claps his eyes shut on
+it and it gets away. He sneezes, after a false start. He gets hiccups. He
+spins himself dizzy and sees stars. He slides off the edge of his screen and
+plays peekaboo. He knocks on the glass to see if anyone's there. He dances
+to a tune of his own, does squats until he's sweating, nods off and jolts
+awake (then checks nobody saw), watches bubbles float up, nearly falls over
+balancing, and shows off a spin.
+
+He picks them for the time of day and how he feels: quieter ones in the
+evening, no dancing when he's in a low mood, and nothing at all at night or
+while he's studying.
+
 ## His body and his voice (firmware v59)
 
 His whole face moves now, not just his eyes. He hops when he wakes up and

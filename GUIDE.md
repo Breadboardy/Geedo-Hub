@@ -200,6 +200,21 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## Feelings you can see (firmware v61)
+
+Pet him and watch his eyes. Three or four pats and they turn into hearts,
+beating, with little hearts floating up. Keep going and he gets stars in his
+eyes. Hold your finger on him until he melts, and hearts float up for as
+long as you stay. Tap him quickly - lots of little taps - and that tickles:
+he screws his eyes up into > < and giggles until he cries. Tickle him three
+times in a row, though, and it's all too much. And if he's had enough fuss,
+he gives you a tired, droopy look and a bead of sweat.
+
+He has three new acts of his own, too. He gets an idea (dot... dot... dot...
+DING! - a light bulb). He remembers something funny and can't stop
+giggling. And he daydreams, with hearts floating up - until he notices
+you're watching, and goes shy and blushes.
+
 ## His daily routine (firmware v60)
 
 His tasks follow the clock. He starts the morning with a little routine —

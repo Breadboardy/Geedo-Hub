@@ -200,6 +200,48 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## His body and his voice (firmware v59)
+
+His whole face moves now, not just his eyes. He hops when he wakes up and
+when he's pleased to see you, nods, shakes his head, leans, wobbles,
+bounces when he's delighted, jumps back when something surprises him and
+droops when he's sad.
+
+And he talks — in beeps, never words, with a feeling in every little
+phrase: a "hel-LO", a happy chatter, a curious "hm?", a sleepy "mm-hm", an
+"uh-HUH" and an "UH-uh". His eyes move with every syllable, so you can see
+him talking even with his sound off. Every so often, by day, he says
+something to himself.
+
+## Other Geedos (firmware v59)
+
+Put two Geedos near each other — a metre or two apart, across a desk — and
+they notice. A hello and a hop the first time, and while they stay together
+they chat now and then, taking turns, and sometimes join in with the same
+task. It happens over Bluetooth, and what each one sends out says nothing
+about anyone: no name, no owner, no place — only that a Geedo is there, how
+he feels and what he's doing. A switch for it on the My Geedo page is
+coming.
+
+## He remembers you (firmware v59)
+
+His mood lasts a day; this lasts. Every day you're there — a pet, a game, a
+cable, his page — counts, and over the weeks he gets to know you: new
+friends, then pals, good friends, close friends, and after about three
+months of most days, best friends. It never goes down: away for a month, he
+is just as pleased to see you.
+
+He learns when you usually come. Around that time, if you haven't been yet,
+he keeps glancing up — and when you arrive then, he's especially pleased.
+
+## His days (firmware v59)
+
+On New Year's Day and New Year's Eve, Valentine's Day, Halloween, Christmas
+Eve and Christmas Day his first good morning is that day's, and all day
+little things drift around behind his eyes: snow at Christmas, hearts on
+Valentine's, bats at Halloween, sparkles for a new year. They only ever
+appear in the dark around his face, never over it.
+
 ## Getting new animations
 
 New animations land on Geedo **by themselves**. He checks the Hub every few

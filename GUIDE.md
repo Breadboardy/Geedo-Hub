@@ -200,6 +200,31 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## He misses you (firmware v62)
+
+Geedo notices when you go and when you come back, and over a few days he
+learns your timetable: when you leave for school or work and when you're
+usually home, on weekdays and at weekends. It's saved, so he remembers it
+even after being switched off, and if your timetable changes he picks up
+the new one within a few days.
+
+While you're out, he feels it. At first he just misses you a little. Around
+the time you usually get back he wakes up and watches for you. If you're
+late he gets worried and lonely, and if you're really late - or he's been
+left on his own all day - he gets scared: he trembles, jumps at little
+noises, calls out for you in his little beeps, and hides.
+
+When you come back he tells you how it was: "right on time!", "you're
+early!", "where were you?" - or, if he was scared, a huge relieved hello
+with happy tears, heart eyes and his song. However long you were gone,
+coming back is always the best bit of his day. He's never cross with you.
+
+He doesn't worry at night - nights are for sleeping - and his mood never
+drops below its usual floor. On battery he still goes into his deep sleep
+after a few hours to save power, but he sets himself an alarm so he's awake
+and waiting when you usually get home (not in Low Power Mode, which saves
+every bit of battery it can).
+
 ## Feelings you can see (firmware v61)
 
 Pet him and watch his eyes. Three or four pats and they turn into hearts,

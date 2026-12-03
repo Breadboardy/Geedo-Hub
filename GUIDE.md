@@ -38,7 +38,7 @@ and on again to reopen it.
 ## The button
 
 The button on the outside of Geedo is how you pet him, how you play with
-him, and how you switch him off.
+him, how you ask him for things, and how you switch him off.
 
 *From firmware v48 it works like this; the game came with v49 and its trick
 shots with v50. On older firmware it is a little different — see **Older firmware** at the end of
@@ -47,6 +47,7 @@ this section. The My Geedo page on the Hub shows which firmware he has.*
 | Do this | What happens |
 |---|---|
 | **Tap, pat or press** | Pet him |
+| **Double-tap** | His menu: games, tricks, a timer, the weather and more (firmware v67). See *His menu*, below |
 | **Pet him five times, then click when he asks `PLAY?`** | Play Desk Dash (firmware v49) |
 | **Hold 10 seconds** | Switch him off. Tap him to wake him up |
 
@@ -143,6 +144,7 @@ should never need either.
 | `No WiFi` / `and no cache` | Can't connect and has nothing saved to play |
 | `No animations` / `retrying...` | Connected, but the animation list came back empty |
 | `PLAY?` / `click = yes` | You petted him five times and he wants a game. Click once to play Desk Dash; do nothing and it goes away *(v49)* |
+| `DESK COPTER` / `click: up he goes` | Desk Copter is starting (you picked it in his menu): click when you're ready - he hovers until you do *(v67)* |
 | `DESK DASH` / `click: jump` / `click again: flip` | A game is starting |
 | `SCORE 120` / `BEST 340` / `click: again` | The run is over. Click for another, or leave him and he goes back to being himself |
 | `PERFECT!` `DOUBLE!` `TRICKSHOT!` `NO WAY!` across the top, in a game | You hit a trick shot *(v50)* |
@@ -199,6 +201,37 @@ doing.
 
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
+
+## His menu, and Desk Copter (firmware v67)
+
+**Double-tap his button** and his menu opens: a card for each thing he can
+do, and on every card a little moving picture of what it does — the game
+playing itself, the trick he'll do, the time and the sky outside.
+
+| | |
+|---|---|
+| **Tap** | The next card slides in (they go round) |
+| **Hold** | A bar fills across the card's name. When it's full, let go and it happens. Let go sooner and nothing does |
+| **Leave it** | A few seconds and he's himself again |
+
+The cards: **DASH** and **COPTER** (his two games), **TRICK** (one of his
+acts), **PARTY** (ten minutes of party — or, during one, STOP), **TIMER**
+(hold, then pick 1, 2, 5, 10 or 25 minutes the same way — tap for the next,
+hold to start), **TODAY** (the time and the weather; hold for his whole
+weather card), **FACE** (switch between his eyes and the Doodle face),
+**SOUND** (on or off), **NAP** (he sleeps until you tap him) and **ME**
+(how good friends you are, his battery, his WiFi).
+
+A double-tap has to be quick and come out of nowhere — two taps, then
+nothing — so petting him never opens it by mistake. Holding ten seconds
+still switches him off, menu or not.
+
+**Desk Copter** is his second game: Geedo with a propeller on his head,
+flying over the desk between pencils. **Click and he goes up; do nothing
+and he sinks.** Fly through the gap between each pair of pencils for a point
+— skim a pencil's point and it's `CLOSE!`, two. The desk and the pencils end
+a flight; the top of the screen only bumps his head. Nothing happens until
+your first click, so take your time. He keeps his record.
 
 ## Cartoon moves (firmware v65)
 

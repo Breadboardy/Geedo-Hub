@@ -200,6 +200,20 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## Cartoon moves (firmware v65)
+
+Geedo moves like a cartoon character now. Before he does something big he
+winds up for it — a little dip before he jumps, a squeeze before his eyes
+pop wide — and when he gets there he goes a touch too far and springs back.
+A surprise is a proper take: down, POP, a frozen moment, then settling. When
+he realises it's you coming home, he does a double take. His sneezes build
+up, stall, and build up again before the big CHOO; his hiccups jolt him with
+no warning at all; when he dozes off, his eyelids get heavier with every
+blink. Even just looking around, a big look gets a little wind-up and
+sometimes a blink on the way, the way a cartoon character turns its head.
+All 25 of his acts were redone like this, with their sounds moved to match,
+and the Doodle face plays its versions on the same new timing.
+
 ## Task packs, and bigger eyes at work (firmware v64)
 
 Four packs of new tasks are on the Hub, eight in each: **Sports** (shooting

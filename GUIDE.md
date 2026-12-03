@@ -106,8 +106,8 @@ switched him off. Nothing is lost while he's off: his mood, his packs and
 his animations are all still there.
 
 **Changing his WiFi.** New password, new router, new house: open the My
-Geedo page on the Hub with him on a USB cable (or over Bluetooth, from an
-Android phone or a computer), and give him the new network under WiFi. The
+Geedo page on the Hub with him on a USB cable (a Geedo older than firmware
+v71 can also be found over Bluetooth), and give him the new network under WiFi. The
 button doesn't touch his WiFi.
 
 **No computer, just a phone (firmware v51).** Switch him on somewhere his
@@ -418,10 +418,13 @@ something to himself.
 Put two Geedos near each other — a metre or two apart, across a desk — and
 they notice. A hello and a hop the first time, and while they stay together
 they chat now and then, taking turns, and sometimes join in with the same
-task. It happens over Bluetooth, and what each one sends out says nothing
-about anyone: no name, no owner, no place — only that a Geedo is there, how
-he feels and what he's doing. A switch for it on the My Geedo page is
-coming.
+task. From firmware v71 it happens over their WiFi radios, Geedo to Geedo,
+with no router in between (before that it was Bluetooth). Every minute or
+so each one listens for a moment, and they listen at the same moment
+because their clocks agree, so both need their WiFi set up: that's where
+the time comes from. What each one sends out says nothing about anyone: no
+name, no owner, no place — only that a Geedo is there, how he feels and
+what he's doing. A switch for it on the My Geedo page is coming.
 
 ## He remembers you (firmware v59)
 
@@ -529,7 +532,7 @@ He needs a normal home network. He'll keep retrying on his own.
 
 **He connected before but not any more (you changed your WiFi password)**
 Give him the new one from the My Geedo page on the Hub, with him on a USB
-cable or over Bluetooth: under WiFi, pick the network and type its password.
+cable: under WiFi, pick the network and type its password.
 On firmware before v48 you can also hold the button for 5 seconds: he erases
 the old WiFi and reopens setup.
 

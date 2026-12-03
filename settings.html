@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Geedo — Geedo</title>
-<meta name="description" content="Your Geedo, your way: his face, what he does, how he feels, where he lives. By cable on a PC, over Bluetooth from a phone.">
+<meta name="description" content="Your Geedo, your way: his face, what he does, how he feels, where he lives. By cable on a PC, no files or code.">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -287,10 +287,10 @@ html.locked,html.locked body{overflow:hidden}
       <div class="say">
         <h1 id="title">Your Geedo, your way.</h1>
         <div class="id" id="hid" hidden></div>
-        <p id="sub">His face, what he gets up to, how he feels, where he lives. Plug him in on a PC, or find him over Bluetooth from a phone. No files, no code, nothing to upload.</p>
+        <p id="sub">His face, what he gets up to, how he feels, where he lives. Plug him in on a PC. No files, no code, nothing to upload.</p>
         <div class="row">
           <button class="btn p" id="find">Plug him in</button>
-          <button class="btn p" id="find-ble" hidden>Find him over Bluetooth</button>
+          <button class="btn" id="find-ble" hidden>Bluetooth (a Geedo before v71)</button>
           <button class="btn" id="demo">Try it without one</button>
           <span class="state" id="state"></span>
         </div>
@@ -312,7 +312,7 @@ html.locked,html.locked body{overflow:hidden}
 
   <section class="setup">
     <h2 class="h1 head">Setting him up<br>without a computer.</h2>
-    <p class="sub mute">He only needs your WiFi once. If you have him plugged in or over Bluetooth, tap his radio, or WiFi, up top instead.</p>
+    <p class="sub mute">He only needs your WiFi once. If you have him plugged in, tap his radio, or WiFi, up top instead.</p>
     <div class="steps">
       <div class="step"><div><h3>Switch him on</h3><p>His boot animation plays, and if he has never been set up he asks for it.</p>
         <div class="says">Hi! Let's set me up:
@@ -321,7 +321,7 @@ html.locked,html.locked body{overflow:hidden}
    [ GEEDO-Setup ]
 no password needed!</div></div></div>
       <div class="step"><div><h3>Join GEEDO-Setup on your phone</h3><p>No password. A page opens by itself: pick your home network, type its password, save. If nothing pops up, browse to <b>192.168.4.1</b>.</p></div></div>
-      <div class="step"><div><h3>That's it</h3><p>He connects, fetches his scenes and comes alive. Changed your WiFi? Find him here, by cable or Bluetooth, and give him the new one under WiFi.</p></div></div>
+      <div class="step"><div><h3>That's it</h3><p>He connects, fetches his scenes and comes alive. Changed your WiFi? Plug him in here and give him the new one under WiFi.</p></div></div>
     </div>
   </section>
 
@@ -502,7 +502,7 @@ const $ = id => document.getElementById(id);
 const state = $('state'), log = $('log');
 // An iPhone or iPad: no browser there has Web Serial, and Safari has no Bluetooth either
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const IOS_SAY = 'On an iPhone, Safari cannot use Bluetooth, so this page cannot reach him from here. Use a computer or an Android phone, or try Bluefy, a free browser on the App Store that can (not tried with Geedo yet). Setting up his WiFi, below, works from any phone.';
+const IOS_SAY = 'On an iPhone or iPad, no browser can open his cable, so this page cannot reach him from here: use a computer with Chrome or Edge. Setting up his WiFi, below, works from any phone.';
 let robot = null, info = {}, hubList = null, skipped = new Set(), pending = new Map();
 
 // ---- install: the browser offers it, the button takes it
@@ -1463,11 +1463,11 @@ const menu = (() => {
   }
   function findHim(k) {                                  // no Geedo yet: what this part is for, and the ways to find him
     const d = document.createElement('div'); d.className = 'findfirst';
-    const none = $('find').hidden && $('find-ble').hidden;
-    const why = IOS ? 'On an iPhone, Safari cannot use Bluetooth: use a computer or an Android phone, or try the free Bluefy browser (not tried with Geedo yet). Or try the pretend one, '
-                    : 'This browser can open neither his cable nor Bluetooth: use Chrome or Edge. Or try the pretend one, ';
-    d.innerHTML = `<b>Find him first</b><p>${none ? why : 'Plug him in, or find him over Bluetooth, '}and this is where you ${PARTS[k].does}.</p><div class="row"></div>`;
-    for (const [id, label, cls] of [['find', 'Plug him in', 'btn sm p'], ['find-ble', 'Find him over Bluetooth', 'btn sm p'], ['demo', 'Try it without one', 'btn sm']]) {
+    const none = $('find').hidden;
+    const why = IOS ? 'On an iPhone or iPad, no browser can open his cable: use a computer with Chrome or Edge. Or try the pretend one, '
+                    : 'This browser cannot open his cable: use Chrome or Edge on a computer. Or try the pretend one, ';
+    d.innerHTML = `<b>Find him first</b><p>${none ? why : 'Plug him in, '}and this is where you ${PARTS[k].does}.</p><div class="row"></div>`;
+    for (const [id, label, cls] of [['find', 'Plug him in', 'btn sm p'], ['find-ble', 'Bluetooth (a Geedo before v71)', 'btn sm'], ['demo', 'Try it without one', 'btn sm']]) {
       if ($(id).hidden) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = () => $(id).click();
       d.querySelector('.row').append(b);
@@ -1511,7 +1511,7 @@ const menu = (() => {
   return { show, close, update, say: text => { if (open !== null) hint(text); } };
 })();
 
-if (!GeedoLink.supported) { $('find').hidden = true; if (!GeedoBle.supported) state.textContent = IOS ? IOS_SAY : 'this browser can open neither his cable nor Bluetooth - use Chrome or Edge, or try the page without him'; }
+if (!GeedoLink.supported) { $('find').hidden = true; state.textContent = IOS ? IOS_SAY : 'this browser cannot open his cable - use Chrome or Edge on a computer, or try the page without him'; }
 else GeedoLink.watch(l => greet(l, false), port => { if (robot && robot.port === port) gone(); });
 if (GeedoBle.supported) {
   $('find-ble').hidden = false;

@@ -202,6 +202,24 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## Rain, his leaf, and storms (firmware v69)
+
+When it's raining where he is, you can see it now: rain streams down his
+whole screen, across his eyes as well as round them, and splashes at the
+bottom. In the rain he'll sometimes pull a **big leaf** over his head and sit
+snug under it, watching the drops bounce off it and drip from its tips.
+
+A **storm** frightens him. Thunder rumbles, lightning cracks right down his
+screen, he jumps out of his skin - and dives under his leaf, trembling,
+flinching at every bolt. **Pet him** and he's comforted: he peeks out, sees
+it's you, the leaf goes flying, and he gets brave about it - after that he
+isn't scared of storms for a couple of hours. If nobody's there, he gets over
+it by himself after a few minutes. He's never frightened at night, asleep, or
+in a Study.
+
+The lightning is a single bright bolt that flickers on and off - never a
+flash of the whole screen.
+
 ## The weather where you are (firmware v68)
 
 If you've given Geedo a place for the weather, his face follows the sky

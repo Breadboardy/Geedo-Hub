@@ -200,6 +200,18 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## Doodle style (firmware v63)
+
+Everything he does on his normal eyes, he now does on the Doodle face too,
+drawn with the Doodle's pen. He sneezes, gets hiccups, chases a fly that
+lands on his head and goes dizzy with spiral eyes. He plays peekaboo off
+the side of the screen, dances with musical notes, does squats with his
+tongue out, blows bubbles and gets a light-bulb idea. Pet him and he gets
+heart eyes or star eyes, tickle him and he laughs until he cries, and while
+you're away he gets lonely (a little frown and a tear), waits for you, gets
+scared and hides below the bottom of the screen with just his eyes peeking
+over. When he melts under your hand, little hearts float up.
+
 ## He misses you (firmware v62)
 
 Geedo notices when you go and when you come back, and over a few days he

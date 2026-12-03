@@ -1,8 +1,8 @@
 # Geedo — Owner's Guide
 
-Geedo is a little robot with a face. He connects to your WiFi, downloads
-animations from the Geedo Hub, and pulls faces at you. New animations appear
-on their own — you never have to plug him into a computer.
+Geedo is a little robot with a face. He comes with his whole library of
+animations built in, joins your WiFi, and pulls faces at you. New animations
+appear on their own — you never have to plug him into a computer.
 
 ---
 
@@ -202,6 +202,23 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## His whole library, built in (firmware v70)
+
+Every Geedo now carries all of his animations from the moment he is switched
+on: **148** of them across his two faces — his tasks, the Weather and Ocean
+scenes that used to be packs, and everything his Doodle face does. Nothing
+has to download first, and nothing built in is ever taken off him to make
+room for something else.
+
+The Hub's own pages show a sneak peek or two; the rest only he plays.
+
+On **My Geedo**, *What he gets up to* lists what he carries — he tells the
+page himself over the cable — and **&#9654;** beside one plays it on his own
+screen. Untick a kind, or a single scene, and he leaves it alone.
+
+New animations still arrive by themselves, and packs still open with a
+code. There is room beside his library for a task pack.
+
 ## Rain, his leaf, and storms (firmware v69)
 
 When it's raining where he is, you can see it now: rain streams down his
@@ -284,7 +301,7 @@ its blinks have a half-shut frame either side, like a pen-drawn cartoon.
 
 ## Task packs, and bigger eyes at work (firmware v64)
 
-Four packs of new tasks are on the Hub, eight in each: **Sports** (shooting
+Four packs of new tasks open with a code, eight in each: **Sports** (shooting
 hoops, bowling, putting, darts, archery, a skate ramp, penalties,
 ping-pong), **Music** (a piano, a drum kit, a guitar, records, a xylophone,
 a music box, a metronome, karaoke), **Makers** (knitting, sewing, pottery,
@@ -428,20 +445,22 @@ minutes, downloads anything new, and saves it to his internal storage so it
 survives a power cut. Something new arrives inside a box: he shakes it, the
 wrapping comes off, and he shows you what was in it.
 
-Browse what's available at the **Geedo Hub**, or make your own in the Studio
-and publish it. A person looks at every animation before it goes out; once
-it's approved, every Geedo picks it up within a few minutes, with your name on
-it.
+Everything he comes with is built into him already (firmware v70). Make
+your own in the Studio and publish it: a person looks at every animation
+before it goes out, and once it's approved every Geedo picks it up within a
+few minutes, with your name on it.
 
-Animations he has already downloaded keep playing even with the WiFi off, so
-he still works in the car, on a trip, or when the internet is down.
+Everything on him keeps playing with the WiFi off, so he still works in the
+car, on a trip, or when the internet is down.
 
 ### His own page
 
 On your WiFi, Geedo serves a small page of his own. On it: everything on his
 shelf with a tick beside it, his packs, and a place to drop an animation of
-your own. Untick what he can live without and the room goes to what you tick;
-tick it back any time and he fetches it again at his next check-in.
+your own. Untick what you would rather he didn't play. Something that came
+from the Hub gives its room back when you untick it, and comes down again at
+his next check-in when you tick it back; what is built into him stays on him
+either way.
 
 His radio rests between check-ins, so the page is not always there. Plug him
 in, open **Connect** on the Hub, and press **Bring his radio up**: it shows

@@ -233,9 +233,10 @@ function pretty(name){
 }
 
 /* ---- the whole shelf ------------------------------------------------------
-   Everything a robot can play: the free list, plus every pack channel the
-   main manifest names. One flat list, each entry knowing where it came from,
-   so the browse page, the maker pages and the search see packs too. */
+   Everything the Hub lists: the free list (his boot screens, a sneak peek or
+   two, and community animations), plus any pack channel the main manifest
+   names (none since firmware v70, which carries his library built in). One
+   flat list, each entry knowing where it came from. */
 /* His own animations carry the maker name "Geedo" - the ones the Geedo team
    draws, in the packs and the free list. Anything else is a community maker,
    a person, with a page of their own. */
@@ -469,7 +470,13 @@ function motion(){
 }
 try { motion(); } catch (e) { document.documentElement.classList.remove('motion'); }
 
-window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT,
+/* How many animations every Geedo carries built in (firmware v70): his whole
+   library, both faces, boot screens left out. The Hub plays two of them as
+   sneak peeks; the rest only he plays. The source repo's tests check this
+   against the library the flash station writes. */
+const LIBRARY = 148;
+
+window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT, LIBRARY,
                  all, isSystem, newest, ago, datestr, isNew, kb, param, makers, makerHref, initial, card, bigScreen,
                  OFFICIAL, official };
 })();

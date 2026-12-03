@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Packs — Geedo</title>
-<meta name="description" content="Themed sets of animations that arrive on your Geedo together. Some are public, some come with a code.">
+<meta name="description" content="Themed sets of animations that open on your Geedo with a code, on top of the 148 built into every Geedo.">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
@@ -32,6 +32,16 @@
   .product .rowb>*{white-space:nowrap}
   .product.soon .boxart{filter:opacity(.38)}
   .hero-box{width:min(300px,70vw)}
+  .built{background:var(--ink);color:#fff;border-radius:var(--wobble-box);padding:clamp(22px,3vw,34px);margin-bottom:clamp(30px,4vw,48px);
+         display:grid;grid-template-columns:auto 1fr;gap:10px clamp(18px,3vw,36px);align-items:center}
+  .built b{font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:-.05em;line-height:.9}
+  .built h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
+  .built p{margin-top:6px;color:#c8c8c8;font-size:15px;line-height:1.5;max-width:62ch}
+  @media (max-width:560px){.built{grid-template-columns:1fr}}
+  .inside{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .inside .pack{padding:20px 22px}
+  .inside ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .inside li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--bg-soft)}
 </style>
 </head>
 <body>
@@ -57,6 +67,7 @@
   <div class="two" style="align-items:center">
     <div>
       <h1 class="h1">Animation packs</h1>
+      <p class="lead" style="margin-top:14px">Themed sets that open on your Geedo with a code, on top of everything he comes with.</p>
       <div class="row" style="margin-top:26px">
         <a class="btn primary" href="unlock.html">Redeem a code</a>
         <a class="btn" href="settings.html">How packs reach Geedo</a>
@@ -69,38 +80,15 @@
     </div>
   </div>
 
-  <section>
+  <section style="margin-top:clamp(36px,5vw,60px)">
+    <div class="built">
+      <b data-library>148</b>
+      <div>
+        <h2>animations built into every Geedo</h2>
+        <p>The Weather and Ocean scenes and the whole Doodle face used to be packs. Now every Geedo carries them, with his tasks, from the moment he is switched on. No code needed.</p>
+      </div>
+    </div>
     <div class="shop">
-
-      <article class="product" id="p-ocean">
-        <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
-             style="width:100%;height:auto"></div>
-        <h3>Ocean Pack</h3>
-        <div class="rowb">
-          <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
-        </div>
-      </article>
-
-      <article class="product" id="p-doodle">
-        <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
-             style="width:100%;height:auto"></div>
-        <h3>Doodle Pack</h3>
-        <div class="rowb">
-          <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
-        </div>
-      </article>
-
-      <article class="product" id="p-weather">
-        <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
-             style="width:100%;height:auto"></div>
-        <h3>Weather Pack</h3>
-        <div class="rowb">
-          <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
-        </div>
-      </article>
 
       <article class="product" id="p-stick2">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
@@ -111,47 +99,42 @@
           <a class="btn plain" href="unlock.html">Redeem →</a>
         </div>
       </article>
-
       <article class="product" id="p-sports">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Sports Pack</h3>
         <div class="rowb">
           <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
+          <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-
       <article class="product" id="p-music">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Music Pack</h3>
         <div class="rowb">
           <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
+          <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-
       <article class="product" id="p-makers">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Makers Pack</h3>
         <div class="rowb">
           <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
+          <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-
       <article class="product" id="p-games">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Games Pack</h3>
         <div class="rowb">
           <span class="chip on">With code</span>
-          <a class="btn plain" href="#inside">Look inside →</a>
+          <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-
       <article class="product soon" id="p-space">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
@@ -164,10 +147,14 @@
     </div>
   </section>
 
-  <section id="inside">
-    <h2 class="h1" style="margin-bottom:clamp(22px,3vw,36px)">Look inside</h2>
-    <div class="stack" style="--s:22px" id="packs">
-      <div class="empty"><span class="spin" style="display:inline-block"></span> Checking the Hub…</div>
+  <section id="inside" style="margin-top:clamp(48px,6vw,80px)">
+    <h2 class="h1" style="margin-bottom:clamp(22px,3vw,36px)">What's inside</h2>
+    <p class="small mute" style="margin:-12px 0 22px">Each is eight scenes he gets busy at, with his own eyes watching, at the times of day they suit.</p>
+    <div class="inside">
+      <div class="pack"><h3 class="h3">Sports Pack<span class="mute" style="font-weight:500;margin-left:.4em">8</span></h3><ul><li>Shooting hoops</li><li>Bowling</li><li>Putting</li><li>Darts</li><li>Archery</li><li>Skate ramp</li><li>Penalties</li><li>Ping-pong</li></ul></div>
+      <div class="pack"><h3 class="h3">Music Pack<span class="mute" style="font-weight:500;margin-left:.4em">8</span></h3><ul><li>Piano</li><li>Drum kit</li><li>Guitar</li><li>Records</li><li>Xylophone</li><li>Music box</li><li>Metronome</li><li>Karaoke</li></ul></div>
+      <div class="pack"><h3 class="h3">Makers Pack<span class="mute" style="font-weight:500;margin-left:.4em">8</span></h3><ul><li>Knitting</li><li>Sewing</li><li>Pottery</li><li>Jigsaw</li><li>Train set</li><li>Paper plane</li><li>Bird feeder</li><li>Kite</li></ul></div>
+      <div class="pack"><h3 class="h3">Games Pack<span class="mute" style="font-weight:500;margin-left:.4em">8</span></h3><ul><li>Dominoes</li><li>House of cards</li><li>Marble run</li><li>Puzzle cube</li><li>Claw machine</li><li>Solitaire</li><li>Dice</li><li>Spinning top</li></ul></div>
     </div>
   </section>
 
@@ -194,88 +181,15 @@
 <script src="assets/geedo.js"></script>
 <script>
 (async () => {
-  const { Screen, loadBin, manifest, pretty } = window.Geedo;
-  const host = document.getElementById('packs');
-
+  const { Screen, loadBin, manifest, LIBRARY } = window.Geedo;
+  for (const el of document.querySelectorAll('[data-library]')) el.textContent = LIBRARY;
+  // The box at the top: a sneak peek plays on its front.
   let m;
-  try { m = await manifest(); }
-  catch (e) { host.innerHTML = '<div class="empty">Could not reach the Hub.</div>'; return; }
-
-  const live = m.packs || [];
-  // Packs that are built and signed on the Hub but not switched on. Every
-  // listed animation lives on every robot's shelf for life, and the shelf
-  // is only so big, so a finished pack can be waiting its turn. Shown here
-  // and marked, rather than hidden until there is room.
-  const ready = (m.packs_ready || []).filter(id => !live.includes(id));
-  const ids = [...live, ...ready];
-
-  // The box at the top: he wakes up on its front.
-  const waking = (m.animations || []).find(a => a.id === 'activities_waking_up');
-  if (waking) loadBin(waking.file).then(anim =>
+  try { m = await manifest(); } catch (e) { return; }
+  const anims = m.animations || [];
+  const a = anims.find(x => x.id === 'task_dj') || anims.find(x => x.id === 'task_campfire');
+  if (a) loadBin(a.file).then(anim =>
     document.getElementById('box-live').replaceChildren(new Screen(anim, { scale: 1 }).el)).catch(() => {});
-
-  if (!ids.length) {
-    // An honest empty state beats inventing packs that do not exist. It says
-    // what a pack is and where the first one will come from.
-    host.innerHTML = `
-      <div class="pack" style="padding:28px 22px">
-        <h3 class="h2">No packs are switched on right now.</h3>
-        <div class="row" style="margin-top:20px">
-          <a class="btn primary" href="unlock.html">Redeem a code</a>
-          <a class="btn" href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Join the Discord</a>
-        </div>
-      </div>`;
-    return;
-  }
-
-  host.replaceChildren();
-  for (const id of ids) {
-    let pm;
-    try {
-      const r = await fetch(`animations/packs/${id}/manifest.json`);
-      if (!r.ok) throw new Error(r.status);
-      pm = await r.json();
-    } catch (e) {
-      // A pack listed in the manifest whose channel is missing is a real fault
-      // worth showing rather than hiding - the robots hit the same 404.
-      const bad = document.createElement('div');
-      bad.className = 'pack';
-      bad.style.padding = '20px 22px';
-      bad.innerHTML = `<h3 class="h3">${pretty(id)}</h3>
-        <p class="note bad small" style="margin-top:10px">
-          Listed on the Hub, but <code>animations/packs/${id}/manifest.json</code>
-          isn't there. Robots asking for this pack get the same 404.</p>`;
-      host.append(bad);
-      continue;
-    }
-
-    const anims = pm.animations || [];
-    const coded = ready.includes(id);
-    const el = document.createElement('article');
-    el.className = 'pack';
-    el.innerHTML = `
-      <div class="pack-head">
-        <h3 class="h2">${pretty(pm.name || id)}<span>${anims.length}</span></h3>
-        <span class="chip${coded ? '' : ' on'}">${coded ? 'With code' : 'Free'}</span>
-      </div>
-      <div class="pack-screens"></div>`;
-    host.append(el);
-
-    const shelf = el.querySelector('.pack-screens');
-    for (const a of anims.slice(0, 8)) {
-      try {
-        const anim = await loadBin(`packs/${id}/${a.file}`.replace(/^packs\//, 'packs/'));
-        const fig = document.createElement('figure');
-        fig.append(new Screen(anim, { scale: 2 }).el);
-        const cap = document.createElement('figcaption');
-        cap.textContent = pretty(a.name || a.id);
-        fig.append(cap);
-        shelf.append(fig);
-      } catch (e) { /* skip the one file, keep the pack */ }
-    }
-    if (!shelf.children.length) shelf.innerHTML = '<p class="small mute">Previews unavailable.</p>';
-  }
-
 })();
 </script>
 </body>

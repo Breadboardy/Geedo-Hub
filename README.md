@@ -1,7 +1,9 @@
 # Geedo Hub
 
 This is what every Geedo talks to. It serves animations and firmware updates
-over the air, and it is where people share what they drew for him.
+over the air, and it is where people share what they drew for him. Every
+Geedo comes with his whole library built in (firmware v70); the animations
+here are his boot screens, a sneak peek or two, and what people share.
 
 - **The Hub** — https://breadboardy.github.io/Geedo-Hub/
 - **Buy Geedo** — https://breadboardy.github.io/Geedo-Hub/buy.html

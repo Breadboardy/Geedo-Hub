@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animations — Geedo</title>
-<meta name="description" content="Every animation on the Geedo Hub, playing the same files the robots download.">
+<title>What he does — Geedo</title>
+<meta name="description" content="What Geedo gets up to: two sneak peeks, playing the same files he plays, and the 148 animations built into every Geedo.">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
-  .bar .field{width:auto;flex:1;min-width:180px;max-width:280px}
-  .h1 .count{color:var(--dim);font-weight:500}
-  .grid{display:grid;gap:clamp(22px,2.6vw,32px) clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .grid{display:grid;gap:clamp(22px,2.6vw,32px) clamp(14px,2vw,24px);grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
   figure.anim{margin:0;cursor:pointer}
   figure.anim .screen{border-color:#000;border-radius:12px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
   figure.anim .screen canvas{width:100%!important}
   figure.anim:hover .screen{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
   figure.anim h3{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #d-meta{margin-top:6px;font-size:13.5px;color:var(--mute)}
-  @media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(18px,3vw,40px);list-style:none;margin:0;padding:0}
+  .kinds li{border-top:1px solid var(--ink);padding-top:16px}
+  .kinds b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .kinds h3{margin-top:10px;font-size:17px;font-weight:600;letter-spacing:-.015em}
+  .kinds p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--mute)}
+  @media (max-width:860px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.kinds{grid-template-columns:1fr}}
   dialog{border:0;padding:0;background:0;max-width:none;max-height:none}
   dialog::backdrop{background:rgba(4,5,7,.86);backdrop-filter:blur(8px)}
   .sheet{background:var(--bg);border:var(--pen);border-radius:var(--wobble-box);box-shadow:var(--pencil-lift);
@@ -44,18 +47,26 @@
 </nav>
 
 <main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <h1 class="h1">What he does</h1>
+  <p class="lead" style="margin-top:14px">Every Geedo comes with <span data-library>148</span> animations built in, across his two faces.
+    A sneak peek or two plays here, from the same files he plays. The rest only he plays.</p>
+  <div class="grid" id="grid" style="margin-top:clamp(26px,3.4vw,40px)"><div class="empty">Loading the Hub…</div></div>
 
-  <h1 class="h1" style="margin-bottom:clamp(22px,3vw,34px)">Animations <span class="count" id="n-anims"></span></h1>
-
-  <div class="bar" id="filters">
-    <input class="field" id="q" type="search" placeholder="Search…" autocomplete="off">
-  </div>
-
-  <div class="grid" id="grid"><div class="empty">Loading the Hub…</div></div>
-  <div class="empty" id="none" hidden>Nothing matches that.</div>
-
+  <section style="margin-top:clamp(56px,7vw,96px)">
+    <h2 class="h1" style="margin-bottom:clamp(22px,3vw,34px)">Built into him</h2>
+    <ul class="kinds">
+      <li><b>45</b><h3>Tasks</h3><p>A minute or two busy at something - cooking, fishing, a DJ set, the stars - with his own eyes watching it. Which he picks depends on the time of day.</p></li>
+      <li><b>5</b><h3>Weather</h3><p>Sunshine, rain, snow, a storm and wind.</p></li>
+      <li><b>10</b><h3>The sea</h3><p>A diver, a submarine, jellyfish, a treasure chest, sailing, a sunset and more.</p></li>
+      <li><b>88</b><h3>The Doodle face</h3><p>Switch him to his Doodle face and it is all drawn in pen, with scenes only that face has.</p></li>
+    </ul>
+    <p class="small mute" style="margin-top:clamp(22px,3vw,30px)">On top of those he has his own moves, drawn live, and new animations still reach him over his WiFi.</p>
+    <div class="row" style="margin-top:24px">
+      <a class="btn primary" href="buy.html">Buy Geedo</a>
+      <a class="btn" href="packs.html">Secret packs</a>
+    </div>
+  </section>
 </main>
-
 <dialog id="dlg">
   <div class="sheet stack" style="--s:16px">
     <div class="spread" style="align-items:flex-start">
@@ -67,12 +78,11 @@
     </div>
     <div id="d-screen"></div>
     <div class="row">
-      <a class="btn primary" id="d-dl" download>Download .bin</a>
-      <a class="btn" id="d-raw" target="_blank" rel="noopener">View raw</a>
+      <a class="btn primary" href="buy.html">Buy Geedo</a>
+      <a class="btn" id="d-page">Its page</a>
     </div>
   </div>
 </dialog>
-
 <footer>
   <div class="wrap foot">
     <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
@@ -94,41 +104,17 @@
 <script src="assets/geedo.js"></script>
 <script>
 (async () => {
-  const { Screen, loadBin, manifest, pretty } = window.Geedo;
+  const { Screen, loadBin, manifest, pretty, isSystem, LIBRARY } = window.Geedo;
+  for (const el of document.querySelectorAll('[data-library]')) el.textContent = LIBRARY;
   const grid = document.getElementById('grid');
-  const none = document.getElementById('none');
 
+  // The Hub carries two sneak peeks (and his boot screens, which are not shown).
   let anims = [];
-  try { anims = (await manifest()).animations || []; }
+  try { anims = ((await manifest()).animations || []).filter(a => !isSystem(a)); }
   catch (e) { grid.innerHTML = '<div class="empty">Could not reach the Hub.</div>'; return; }
+  if (!anims.length) { grid.innerHTML = '<div class="empty">No sneak peeks just now.</div>'; return; }
 
-  document.getElementById('n-anims').textContent = anims.length;
-
-  // Category buttons come from the data, so a new category on the Hub turns up
-  // here without anyone editing this file.
-  const cats = [...new Set(anims.map(a => a.category).filter(Boolean))].sort();
-  const bar = document.getElementById('filters');
-  let active = 'all';
-  const mkChip = (val, label) => {
-    const b = document.createElement('button');
-    b.className = 'chip'; b.textContent = label; b.dataset.cat = val;
-    b.setAttribute('aria-pressed', val === 'all');
-    b.onclick = () => {
-      active = val;
-      bar.querySelectorAll('button.chip').forEach(x =>
-        x.setAttribute('aria-pressed', x.dataset.cat === val));
-      apply();
-    };
-    return b;
-  };
-  bar.prepend(...[mkChip('all', 'All'), ...cats.map(c => mkChip(c, pretty(c)))]);
-
-  // Build every card up front, then show/hide. Rebuilding on each keystroke
-  // would throw away decoded frames and re-fetch, which is both slower and
-  // visibly restarts every animation mid-loop.
   grid.replaceChildren();
-  const cards = [];
-
   for (const a of anims) {
     const fig = document.createElement('figure');
     fig.className = 'anim';
@@ -142,48 +128,23 @@
     cap.querySelector('h3').textContent = pretty(a.name);
     fig.append(holder, cap);
     grid.append(fig);
-
-    const card = { el: fig, data: a, hay: `${a.name} ${a.id} ${a.category || ''} ${a.author || ''}`.toLowerCase() };
-    cards.push(card);
-
     loadBin(a.file).then(anim => {
       const s = new Screen(anim, { scale: 2 });
       s.el.style.width = '100%';
       fig.replaceChild(s.el, holder);
-      card.anim = anim;
       const open = () => show(a, anim);
       fig.onclick = open;
       fig.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
-    }).catch(() => {
-      fig.style.opacity = '.45';
-    });
+    }).catch(() => { fig.style.opacity = '.45'; });
   }
-
-  const q = document.getElementById('q');
-  function apply(){
-    const term = q.value.trim().toLowerCase();
-    let shown = 0;
-    for (const c of cards) {
-      const ok = (active === 'all' || c.data.category === active) &&
-                 (!term || c.hay.includes(term));
-      c.el.hidden = !ok;
-      if (ok) shown++;
-    }
-    none.hidden = shown > 0;
-  }
-  q.addEventListener('input', apply);
 
   const dlg = document.getElementById('dlg');
   let big = null;
   function show(a, anim){
     document.getElementById('d-name').textContent = pretty(a.name);
     document.getElementById('d-meta').textContent =
-      `${pretty(a.category) || 'Animation'} · ${anim.frames.length} frames · ${anim.fps} fps` +
-      `${anim.loop ? ' · loops' : ''}${anim.pingpong ? ' · ping-pong' : ''} · ${(a.size/1024).toFixed(1)} KB`;
-    const dl = document.getElementById('d-dl');
-    dl.href = 'animations/' + a.file;
-    dl.download = a.id + '.bin';
-    document.getElementById('d-raw').href = 'animations/' + a.file;
+      `${a.category === 'task' ? 'A task: his eyes are his own, drawn live over it' : pretty(a.category) || 'Animation'} · ${anim.frames.length} frames · ${anim.fps} fps`;
+    document.getElementById('d-page').href = `animation.html?id=${encodeURIComponent(a.id)}`;
     if (big) big.destroy();
     big = new Screen(anim, { scale: 4 });
     big.el.style.width = '100%';

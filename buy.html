@@ -65,6 +65,10 @@
   .feat .screen{border:0;border-radius:12px;aspect-ratio:2/1}
   .feat .screen canvas{width:100%!important}
   .feat figcaption{padding:clamp(14px,1.6vw,20px) 4px 4px;font-size:clamp(18px,1.7vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  /* the rest of his library: built into him, and played nowhere else */
+  .feat .locked{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:0 clamp(16px,2vw,24px);color:#fff}
+  .feat .locked strong{font-size:clamp(34px,4vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .feat .locked span{font-size:14px;color:#c8c8c8}
 
   /* what the app changes, as the things you would reach for */
   .knobs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
@@ -168,11 +172,11 @@
 <section class="wrap">
   <h2 class="h1 head">A life of his own.</h2>
   <div class="feats">
-    <figure class="feat"><div class="screen blank" data-anim="activities_coffee"></div><figcaption>Always up to something.</figcaption></figure>
-    <figure class="feat"><div class="screen blank" data-anim="activities_stargazing"></div><figcaption>New animations arrive on their own.</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-anim="task_campfire"></div><figcaption>Always up to something.</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-anim="task_dj"></div><figcaption>New animations arrive on their own.</figcaption></figure>
+    <figure class="feat"><a class="screen locked" href="browse.html"><strong>+<span data-library-more>146</span></strong><span>only on him</span></a><figcaption><span data-library>148</span> animations, built in.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_connecting_to_wifi"></div><figcaption>Joins your WiFi once.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_update_animation"></div><figcaption>Updates himself.</figcaption></figure>
-    <figure class="feat"><div class="screen blank" data-anim="activities_napping"></div><figcaption>Naps while you are away.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_charging"></div><figcaption>Charges over USB-C.</figcaption></figure>
   </div>
 </section>
@@ -182,7 +186,7 @@
   <div class="pair">
     <div class="panel2 dark">
       <h3>Draw him<br>a new face.</h3>
-      <div class="editor"><div class="screen blank" data-anim="activities_chill_glasses" data-scale="4"></div></div>
+      <div class="editor"><div class="screen blank" data-example="blink_eyes" data-scale="4"></div></div>
       <div><a class="btn primary" href="studio/index.html">Open Studio</a></div>
     </div>
     <div class="panel2">
@@ -220,7 +224,7 @@
         <div><dt>Power</dt><dd>Rechargeable battery, USB-C</dd></div>
         <div><dt>Sound</dt><dd>Soft chirps, three volumes, or off</dd></div>
         <div><dt>Button</dt><dd>One. Tap it to pet him.</dd></div>
-        <div><dt>Animations</dt><dd><span id="count">57</span> free on the Hub, more in packs</dd></div>
+        <div><dt>Animations</dt><dd><span data-library>148</span> built in, more in secret packs</dd></div>
       </dl>
     </div>
     <div>
@@ -234,9 +238,9 @@
           <p>Home WiFi on 2.4 GHz, a USB-C cable to charge him, and a phone, once, to tell him your WiFi.
              Networks with a login page, like a school's or a hotel's, will not work.</p></details>
         <details><summary>Are the animations free?</summary>
-          <p>Everything on the Hub is free and arrives by itself. Packs are extra sets that open with a code.</p></details>
+          <p>Yes. Every Geedo comes with <span data-library>148</span> animations built in, on both his faces, and new ones arrive by themselves. Packs are extra sets that open with a code.</p></details>
         <details><summary>Does he work without WiFi?</summary>
-          <p>Yes. He keeps what he has downloaded and plays it anywhere.</p></details>
+          <p>Yes. Everything he does is on him, so he plays it anywhere.</p></details>
       </div>
     </div>
   </div>
@@ -392,14 +396,25 @@
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
   }).catch(() => {});
 
+  // ---- his library: how many animations every Geedo carries (assets/geedo.js)
+  for (const el of document.querySelectorAll('[data-library]')) el.textContent = window.Geedo.LIBRARY;
+  for (const el of document.querySelectorAll('[data-library-more]')) el.textContent = window.Geedo.LIBRARY - 2;
+
+  // ---- the Studio's own example on the canvas under the editor's grid
+  for (const slot of document.querySelectorAll('[data-example]')) {
+    fetch(`animations/examples/${slot.dataset.example}.geedo.json`).then(r => r.json()).then(ex => {
+      if (!ex.frames || !ex.frames.length) return;
+      const face = { frames: ex.frames, fps: ex.fps || 6, loop: ex.loop !== false, pingpong: !!ex.pp };
+      slot.replaceWith(new Screen(face, { scale: +slot.dataset.scale || 2 }).el);
+    }).catch(() => {});
+  }
+
   // ---- his screens ---------------------------------------------------------
   manifest().then(async m => {
     const anims = m.animations || [], byId = id => anims.find(a => a.id === id);
-    const isSystem = a => /hello_geedo|boot|update|error|charging|low_battery|failed|connecting|turning/.test(a.id);
-    const n = anims.filter(a => !isSystem(a)).length;
-    if (n) $('count').textContent = n;
 
-    const wave = byId('activities_helloo') || byId('activities_waking_up');
+    // He is at his DJ decks, on the screen in the picture.
+    const wave = byId('task_dj') || byId('task_campfire');
     if (wave) loadBin(wave.file).then(anim => glass.replaceChildren(new Screen(anim, { scale: 1 }).el)).catch(() => {});
 
     for (const slot of document.querySelectorAll('[data-anim]')) {

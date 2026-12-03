@@ -58,6 +58,13 @@
   .shot .screen canvas{width:100%!important}
   .shot:hover .screen{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
   .shot b{display:block;margin-top:12px;font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* the rest of his library: built into him, and played nowhere else */
+  .shot.more{grid-column:span 2;display:flex;flex-direction:column}
+  .shot.more .locked{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#000;color:#fff;
+    border:1px solid #000;border-radius:12px;padding:clamp(16px,2.2vw,28px);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .shot.more .locked strong{font-size:clamp(34px,4.2vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .shot.more .locked span{font-size:15px;line-height:1.45;color:#c8c8c8;max-width:40ch}
+  .shot.more:hover .locked{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
 
   /* what he is like: six lines, a rule over each */
   .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(18px,4vw,56px);list-style:none;margin:0;padding:0}
@@ -126,7 +133,7 @@
 <section class="wrap">
   <div class="head">
     <h2 class="h1">Always up to something.</h2>
-    <a class="btn" href="browse.html">All animations</a>
+    <a class="btn" href="browse.html">What he does</a>
   </div>
   <div class="gallery" id="gallery"><div class="empty" style="grid-column:1/-1">Loading the Hub…</div></div>
 </section>
@@ -157,7 +164,7 @@
       </div>
     </div>
     <div class="panel2">
-      <h3>Free packs,<br>and secret ones.</h3>
+      <h3>Secret packs,<br>with a code.</h3>
       <div class="boxart" id="boxart">
         <img src="assets/box.svg" alt="A Geedo animation pack: a box with his screen on the front" width="240" height="224" style="width:100%;height:auto">
         <div class="box-screen" id="box-live" aria-hidden="true"></div>
@@ -262,21 +269,21 @@
   const byId = id => anims.find(a => a.id === id);
   const shown = anims.filter(a => !isSystem(a));
 
-  // He waves.
-  const hero = byId('activities_helloo') || byId('activities_waking_up') || shown[0];
+  // He sits by his campfire.
+  const hero = byId('task_campfire') || shown[0];
   if (hero) {
     try { glass.replaceChildren(new Screen(await loadBin(hero.file), { scale: 1 }).el); } catch (e) {}
   }
 
-  // What he does: four of them, each a link to its own page.
+  // What he does: the two sneak peeks the Hub carries. Everything else is
+  // built into him (firmware v70), and only he plays it.
   const gallery = document.getElementById('gallery');
-  const picks = ['coffee', 'dj', 'stargazing', 'cat']
-    .map(n => byId('activities_' + n)).filter(Boolean);
+  const picks = ['task_campfire', 'task_dj'].map(byId).filter(Boolean);
   for (const a of shown) {
-    if (picks.length >= 4) break;
-    if (!picks.includes(a) && a.category !== 'eating' && a !== hero) picks.push(a);
+    if (picks.length >= 2) break;
+    if (!picks.includes(a)) picks.push(a);
   }
-  const loaded = await Promise.all(picks.slice(0, 4).map(a => loadBin(a.file).then(anim => ({ a, anim }), () => null)));
+  const loaded = await Promise.all(picks.map(a => loadBin(a.file).then(anim => ({ a, anim }), () => null)));
   gallery.replaceChildren();
   for (const it of loaded) {
     if (!it) continue;
@@ -289,18 +296,29 @@
   }
   if (!gallery.children.length)
     gallery.innerHTML = '<div class="empty" style="grid-column:1/-1">Could not reach the Hub just now.</div>';
+  else {
+    const more = document.createElement('a');
+    more.className = 'shot more';
+    more.href = 'browse.html';
+    more.innerHTML = `<div class="locked"><strong>+${window.Geedo.LIBRARY - gallery.children.length}</strong>
+      <span>more, built into every Geedo: his tasks, the weather, the sea, and the whole Doodle face.</span></div>
+      <b>Only on him</b>`;
+    gallery.append(more);
+  }
 
-  // The pack box: something from the shelf plays on the screen on its front.
-  const boxed = byId('activities_waking_up') || shown.find(a => !picks.includes(a) && a !== hero);
+  // The pack box: the other sneak peek plays on the screen on its front.
+  const boxed = byId('task_dj') || shown.find(a => a !== hero);
   if (boxed) {
     try { document.getElementById('box-live').replaceChildren(new Screen(await loadBin(boxed.file), { scale: 1 }).el); } catch (e) {}
   }
 
-  // The studio's canvas: a face made of big squares, under the editor's grid.
-  const drawn = byId('activities_chill_glasses') || shown.find(a => !picks.includes(a) && a !== hero && a !== boxed);
-  if (drawn) {
-    try { document.getElementById('editor').replaceChildren(new Screen(await loadBin(drawn.file), { scale: 4 }).el); } catch (e) {}
-  }
+  // The studio's canvas: a face made of big squares, under the editor's grid -
+  // the Studio's own example, his eyes blinking.
+  try {
+    const ex = await (await fetch('animations/examples/blink_eyes.geedo.json')).json();
+    const face = { frames: ex.frames, fps: ex.fps || 6, loop: ex.loop !== false, pingpong: !!ex.pp };
+    if (face.frames && face.frames.length) document.getElementById('editor').replaceChildren(new Screen(face, { scale: 4 }).el);
+  } catch (e) {}
 })();
 </script>
 </body>

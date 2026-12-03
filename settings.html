@@ -389,8 +389,8 @@ no password needed!</div></div></div>
       </article>
 
       <article class="card wide" id="c-kinds">
-        <div class="k">What he gets up to</div><h2>Everything the Hub offers him, by kind</h2>
-        <p>Switch a kind off and he leaves those alone; open one to choose scene by scene. Nothing changes until you apply.</p>
+        <div class="k">What he gets up to</div><h2>Everything he does, by kind</h2>
+        <p>Switch a kind off and he leaves those alone; open one to choose scene by scene, and &#9654; plays it on him. Nothing changes until you apply.</p>
         <div id="kinds" style="margin-top:8px"><p>Loading the list&hellip;</p></div>
         <div class="apply" id="apply" hidden><span id="apply-say" style="font-size:13px"></span><div class="grow"></div>
           <button class="btn sm ghost" id="apply-undo">Undo</button><button class="btn sm p" id="apply-go">Apply</button></div>
@@ -735,15 +735,32 @@ $('face-seg').onclick = e => {
 };
 
 // ---- what he gets up to
-const KIND = { activities: 'Everyday life', eating: 'Eating', play: 'Play once', hello: 'Hello', cooking: 'Cooking', party: 'Party', making: 'Making', sports: 'Sport', building: 'Building', doodle: 'The Doodle face' };
-function kindOf(a) { const id = a.id.replace(/^doodle_/, ''), pre = id.split('_')[0]; return KIND[pre] || pre.charAt(0).toUpperCase() + pre.slice(1); }
+const KIND = { activities: 'Everyday life', eating: 'Eating', play: 'Play once', hello: 'Hello', cooking: 'Cooking', party: 'Party', making: 'Making', sports: 'Sport', building: 'Building', doodle: 'The Doodle face',
+               task: 'Tasks', weather: 'Weather', ocean: 'Ocean', chest: 'Ocean', diver: 'Ocean', going: 'Ocean', jellyfish: 'Ocean', submarine: 'Ocean' };
+// The Doodle face's own scenes have a word each (doodle_blep, doodle_yawn...): one group, not forty of one.
+function kindOf(a) { const id = a.id.replace(/^doodle_/, ''), pre = id.split('_')[0]; return KIND[pre] || (a.id.startsWith('doodle_') ? KIND.doodle : pre.charAt(0).toUpperCase() + pre.slice(1)); }
 async function loadKinds() {
   const box = $('kinds');
-  const which = info.face === 'doodle' ? 'animations/manifest_doodle.json' : 'animations/manifest.json';
-  try { hubList = (await (await fetch(which, { cache: 'no-store' })).json()).animations.filter(a => !a.id.startsWith('animations_boot')); }
-  catch (e) { box.innerHTML = '<p>Could not read the Hub’s list.</p>'; return; }
+  const names = new Map();                       // what he has unticked: id -> name (SKIPS)
+  if (fw() >= 70) {
+    // From v70 he carries his whole library built in, and the Hub lists only
+    // a sneak peek or two - so the list is his own (ANIMS), not the Hub's.
+    try {
+      const out = await robot.ask('ANIMS', /^GEEDO (END ANIMS|ERR)/, 10000);
+      if (!/^GEEDO END ANIMS/.test(last(out))) throw new Error(last(out));
+      hubList = [];
+      for (const l of out) { const m = l.match(/^GEEDO ANIM (\S+) (\S+) "(.*)"$/); if (m) hubList.push({ id: m[1], name: m[3] || m[1], onHim: true }); }
+    } catch (e) { box.innerHTML = '<p>Could not ask him what he carries.</p>'; return; }
+  } else {
+    const which = info.face === 'doodle' ? 'animations/manifest_doodle.json' : 'animations/manifest.json';
+    try { hubList = (await (await fetch(which, { cache: 'no-store' })).json()).animations.filter(a => !a.id.startsWith('animations_boot')); }
+    catch (e) { box.innerHTML = '<p>Could not read the Hub’s list.</p>'; return; }
+  }
   skipped = new Set();
-  if (fw() >= 37) { try { const out = await robot.ask('SKIPS', /^GEEDO END SKIPS/, 8000); for (const l of out) { const m = l.match(/^GEEDO SKIP (\S+)/); if (m) skipped.add(m[1]); } } catch (e) {} }
+  if (fw() >= 37) { try { const out = await robot.ask('SKIPS', /^GEEDO END SKIPS/, 8000); for (const l of out) { const m = l.match(/^GEEDO SKIP (\S+)(?: "(.*)")?/); if (m) { skipped.add(m[1]); names.set(m[1], m[2] || m[1]); } } } catch (e) {} }
+  // Something unticked that never came down (a Hub scene he was told to leave
+  // alone) is not on him to list - but it is still his choice to undo.
+  if (fw() >= 70) for (const [id, name] of names) if (!hubList.some(a => a.id === id) && id.startsWith('doodle_') === (info.face === 'doodle')) hubList.push({ id, name });
   pending = new Map(); drawKinds();
 }
 const want = id => pending.has(id) ? !pending.get(id) : !skipped.has(id);
@@ -766,13 +783,26 @@ function drawKinds() {
       const l = document.createElement('label'), c = document.createElement('input');
       c.type = 'checkbox'; c.checked = want(a.id); c.disabled = old; c.onchange = () => { setWant(a, c.checked); drawKinds(); };
       l.append(c, document.createTextNode(a.name));
-      if (a.file) {                                        // watch it first: it plays on his screen, up on the stage
+      if (a.file || a.onHim) {                             // watch it first: it plays on his screen, up on the stage
         const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'pv'; pv.innerHTML = '&#9654;';
         pv.title = 'Watch it on him'; pv.setAttribute('aria-label', 'Watch ' + a.name);
         pv.onclick = async e => {
           e.preventDefault();
           for (const o of box.querySelectorAll('.pv.on')) o.classList.remove('on');
-          pv.classList.add('on'); menu.say(a.name + ', on his screen');
+          pv.classList.add('on');
+          if (a.onHim) {
+            // v70: the page has no file of it - he plays it on his own screen (ANIM).
+            let out = [];
+            try { out = await robot.ask(`ANIM ${a.id}`, /^GEEDO (OK|ERR) ANIM/, 4000); } catch (err) {}
+            const why = (last(out).match(/^GEEDO ERR ANIM (\S+)/) || [])[1];
+            menu.say(ok(out) ? a.name + ', on his own screen now'
+              : why === 'asleep' ? 'He is asleep - wake him to watch it'
+              : why === 'busy' ? 'He is busy just now - try again in a moment'
+              : 'He could not play that one');
+            setTimeout(() => pv.classList.remove('on'), ok(out) ? 6000 : 1200);
+            return;
+          }
+          menu.say(a.name + ', on his screen');
           await spin.play(a.file); pv.classList.remove('on');
         };
         l.append(pv);
@@ -1261,7 +1291,7 @@ const spin = (() => {
     slot.replaceWith(box); box.removeAttribute('style'); onStage = false; cam = { x: 0, y: 0, z: 1 }; place();
     return ok;
   }
-  // his screen: the OG eyes as the firmware draws them, or a Doodle scene from the Hub, with blinks and glances
+  // his screen: the OG eyes as the firmware draws them, or the Doodle face (assets/doodle_face.bin), with blinks and glances
   const octx = oled.getContext('2d'), oimg = octx.createImageData(128, 64);
   let face = 'og', anim = null, animI = 0, animAt = 0, blinkAt = performance.now() + 2500, glance = [0, 0], glanceAt = 0, perkAt = -1e9, drawn = '', asleep = false;
   function rrect(d, x0, y0, x1, y1, r) {
@@ -1323,7 +1353,7 @@ const spin = (() => {
   async function setFace(which) {
     face = which === 'doodle' ? 'doodle' : 'og';
     if (face === 'og') { anim = null; drawn = ''; return; }
-    try { const a = await window.Geedo.loadBin('packs/doodle/bin/doodle_nod.bin'); if (face === 'doodle') { anim = a; animI = 0; animAt = 0; paint(a.frames[0].pixels); } } catch (e) { anim = null; }
+    try { const a = await window.Geedo.loadBin('../assets/doodle_face.bin'); if (face === 'doodle') { anim = a; animI = 0; animAt = 0; paint(a.frames[0].pixels); } } catch (e) { anim = null; }
   }
   function setSleep(on) { asleep = !!on; drawn = ''; oled.classList.toggle('dim', asleep); }
   const metaP = (async () => {

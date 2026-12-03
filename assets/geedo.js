@@ -98,14 +98,15 @@ const unpackGda1 = unpack;                   // the old name, for anything still
 
 /* A task scene (flags bit 2, firmware v57) has no eyes of its own: the robot
    draws his live, smaller, up at the top, looking down at what he is doing.
-   The page puts the same pair over every frame - 36 x 20 since firmware v64
-   (30 x 18 before), centres 42 apart, rows 3..22 - with a ring of black round
-   each, and a blink once a loop. */
+   The page puts the same pair over every frame - 36 x 22 since firmware v68
+   (36 x 20 from v64, 30 x 18 before), centres 42 apart, rows 2..23 as he
+   looks down at the scene - with a ring of black round each, and a blink
+   once a loop. */
 function taskEyes(frames){
   const n = frames.length, blinkAt = Math.floor(n * 0.7);
   frames.forEach((fr, k) => {
     const shut = n > 6 && (k === blinkAt || k === blinkAt + 1);
-    const h = shut ? 4 : 20, top = 13 - (h >> 1), r = shut ? 2 : 8;
+    const h = shut ? 4 : 22, top = 13 - (h >> 1), r = shut ? 2 : 8;
     for (const cx of [43, 85]){
       const x0 = cx - 18, x1 = cx + 17, y1 = top + h - 1;
       for (let y = top - 1; y <= y1 + 1; y++)

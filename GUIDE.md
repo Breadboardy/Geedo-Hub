@@ -202,6 +202,21 @@ doing.
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
 
+## The weather where you are (firmware v68)
+
+If you've given Geedo a place for the weather, his face follows the sky
+there. Behind his eyes, now and then: rain falling, a storm with little
+flickers of lightning at the edges (never a flash), fog drifting past, the
+sun in a corner, stars on a clear night, clouds going over, heat shimmer
+on a hot day, frost in the corners when it's freezing - and snow, as
+before. And he reacts to it: a raindrop lands on his eye and he shakes it
+off; on a warm sunny day his **pixel sunglasses** drop down and he's very
+cool about it; in the cold he shivers; in the heat he wilts; thunder makes
+him jump; in fog he squints and peers about. He does it when the weather
+changes, and every so often while it lasts - never at night.
+
+His eyes during tasks are a little taller too.
+
 ## His menu, and Desk Copter (firmware v67)
 
 **Double-tap his button** and his menu opens: a card for each thing he can

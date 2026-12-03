@@ -216,6 +216,10 @@ On **My Geedo**, *What he gets up to* lists what he carries — he tells the
 page himself over the cable — and **&#9654;** beside one plays it on his own
 screen. Untick a kind, or a single scene, and he leaves it alone.
 
+The Weather scenes follow the weather where he is, if you have given him a
+place: now and then he plays Sunshine on a sunny day, Rain when it rains,
+Storm in a storm and Snow when it snows.
+
 New animations still arrive by themselves, and packs still open with a
 code. There is room beside his library for a task pack.
 

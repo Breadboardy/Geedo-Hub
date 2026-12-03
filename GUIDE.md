@@ -426,6 +426,21 @@ the time comes from. What each one sends out says nothing about anyone: no
 name, no owner, no place — only that a Geedo is there, how he feels and
 what he's doing. A switch for it on the My Geedo page is coming.
 
+**They play together (firmware v72).** A couple of minutes after two
+Geedos meet, they play a game - rock paper scissors, or a laser battle -
+and again every half hour or so. Each screen shows only its own Geedo: put
+them side by side the way the arrow on the title says, and the two screens
+are the two players. In the laser battle a shot leaves one screen and
+lands on the other. Click his button during a game to cheer him on (a
+heart). The one who loses says GOOD GAME! and smiles. There is a
+competitive mode too, with longer matches and each Geedo's record on his
+screen.
+
+**They feel together.** When one Geedo is sad - he misses you - or
+frightened by a storm, his friend feels it too for a moment, and then asks
+him for a game to cheer them both up. When one is delighted, a little of
+it rubs off.
+
 ## He remembers you (firmware v59)
 
 His mood lasts a day; this lasts. Every day you're there — a pet, a game, a

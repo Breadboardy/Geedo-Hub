@@ -428,7 +428,10 @@ what he's doing. A switch for it on the My Geedo page is coming.
 
 **They play together (firmware v72).** A couple of minutes after two
 Geedos meet, they play a game - rock paper scissors, or a laser battle -
-and again every half hour or so. Each screen shows only its own Geedo: put
+and again every half hour or so. Each Geedo plays as himself, his own face
+and his own little hands: he pumps his fist and throws rock, paper or
+scissors, and above his head it says what he threw; in the laser battle
+his hand is a finger-gun. Each screen shows only its own Geedo: put
 them side by side the way the arrow on the title says, and the two screens
 are the two players. In the laser battle a shot leaves one screen and
 lands on the other. Click his button during a game to cheer him on (a

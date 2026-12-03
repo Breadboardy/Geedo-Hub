@@ -184,7 +184,7 @@ everything else works exactly the same.*
 He keeps busy. Most of the day Geedo is in the middle of a **task** — reading
 a book, fishing, making toast, painting a picture, gaming, playing fetch with
 his dog, a day at the beach — for a minute or two at a time (firmware v57),
-from 45 different tasks (since v58). His own eyes
+from 45 different tasks (since v58), and more in the task packs (v64). His own eyes
 shrink up to the top of the screen while the task fills the rest, and they
 keep doing what eyes do: he watches whatever is moving, blinks, glances up at
 you now and then, and jumps when something happens — a bite on the line, the
@@ -199,6 +199,25 @@ doing.
 
 His eyes work with no WiFi and nothing downloaded, so he's never a blank
 screen.
+
+## Task packs, and bigger eyes at work (firmware v64)
+
+Four packs of new tasks are on the Hub, eight in each: **Sports** (shooting
+hoops, bowling, putting, darts, archery, a skate ramp, penalties,
+ping-pong), **Music** (a piano, a drum kit, a guitar, records, a xylophone,
+a music box, a metronome, karaoke), **Makers** (knitting, sewing, pottery,
+a jigsaw, a train set, a paper plane, a bird feeder, a kite) and **Games**
+(dominoes, a house of cards, a marble run, a puzzle cube, a claw machine,
+solitaire, dice, a spinning top). Each one opens with a code, like the other
+packs. Once a pack is on him he works at its tasks like his others, at the
+times of day they suit — karaoke and solitaire in the evening, the music box
+and the records as he winds down for bed.
+
+He has room for one task pack beside everything that comes free. For a
+second one, remove a pack on his page first.
+
+His eyes are bigger while he works, too: nearly as wide as his normal eyes,
+and as tall as the space above a task allows.
 
 ## Doodle style (firmware v63)
 

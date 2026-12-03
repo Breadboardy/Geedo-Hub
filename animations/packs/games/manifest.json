@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "games",
+  "name": "Games Pack",
+  "rarity": "uncommon",
+  "published_at": "2026-12-03",
+  "author": "Geedo",
+  "note": "Dominoes, a house of cards, a marble run, a puzzle cube, the claw machine, solitaire, dice and a spinning top",
+  "animations": [
+    {
+      "id": "task_dominoes",
+      "name": "Dominoes",
+      "file": "bin/task_dominoes.bin",
+      "size": 5865,
+      "hash": "f21ccd3b",
+      "sha256": "f21ccd3bee99753701c31af32f439c284167b8be9fe3518a81ee62965f8df3f0",
+      "frames": 31
+    },
+    {
+      "id": "task_cardhouse",
+      "name": "House of cards",
+      "file": "bin/task_cardhouse.bin",
+      "size": 4002,
+      "hash": "0b95ea67",
+      "sha256": "0b95ea671ae6a7978f2beb1cafddf46b672f00f0ee49e38653299f81506817e2",
+      "frames": 43
+    },
+    {
+      "id": "task_marblerun",
+      "name": "Marble run",
+      "file": "bin/task_marblerun.bin",
+      "size": 5912,
+      "hash": "00040b2c",
+      "sha256": "00040b2cb31ffa2214e8baf9dd18c43d56d332668058e81fe39090c8d2280030",
+      "frames": 42
+    },
+    {
+      "id": "task_cube",
+      "name": "Puzzle cube",
+      "file": "bin/task_cube.bin",
+      "size": 3482,
+      "hash": "b0eef016",
+      "sha256": "b0eef01650336a271e63cfc0bdcc59ecad184cbbb4ce311565fe85ef38c4a32a",
+      "frames": 30
+    },
+    {
+      "id": "task_clawmachine",
+      "name": "Claw machine",
+      "file": "bin/task_clawmachine.bin",
+      "size": 11393,
+      "hash": "49a6ca55",
+      "sha256": "49a6ca55d0c8d540784e3a7c3f5c2af1edf78350172c2f75570b4d8a6a78125a",
+      "frames": 48
+    },
+    {
+      "id": "task_solitaire",
+      "name": "Solitaire",
+      "file": "bin/task_solitaire.bin",
+      "size": 11777,
+      "hash": "cc59ffae",
+      "sha256": "cc59ffae2943f857704e0e64039b8de09a7813f5949dc7f72c4c1147fb747833",
+      "frames": 41
+    },
+    {
+      "id": "task_dice",
+      "name": "Dice",
+      "file": "bin/task_dice.bin",
+      "size": 2206,
+      "hash": "47e426fa",
+      "sha256": "47e426fa20c8a21ec91a22c95c5851c5e7a34a3bed950d85b8646396781f1f6b",
+      "frames": 49
+    },
+    {
+      "id": "task_spinningtop",
+      "name": "Spinning top",
+      "file": "bin/task_spinningtop.bin",
+      "size": 4002,
+      "hash": "3a687535",
+      "sha256": "3a687535c423305d6edc5f4cac809b1aa7d4d5debc564ed91b276ed601ea45a8",
+      "frames": 42
+    }
+  ]
+}

@@ -211,8 +211,10 @@ up, stall, and build up again before the big CHOO; his hiccups jolt him with
 no warning at all; when he dozes off, his eyelids get heavier with every
 blink. Even just looking around, a big look gets a little wind-up and
 sometimes a blink on the way, the way a cartoon character turns its head.
-All 25 of his acts were redone like this, with their sounds moved to match,
-and the Doodle face plays its versions on the same new timing.
+All 25 of his acts were redone like this, with their sounds moved to match —
+and since firmware v66 the Doodle face moves the same way: its whole face
+squashes and stretches, hops and springs, its dots pop wide and settle, and
+its blinks have a half-shut frame either side, like a pen-drawn cartoon.
 
 ## Task packs, and bigger eyes at work (firmware v64)
 

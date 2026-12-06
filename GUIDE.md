@@ -186,7 +186,7 @@ everything else works exactly the same.*
 He keeps busy. Most of the day Geedo is in the middle of a **task** — reading
 a book, fishing, making toast, painting a picture, gaming, playing fetch with
 his dog, a day at the beach — for a minute or two at a time (firmware v57),
-from 45 different tasks (since v58), and more in the task packs (v64). His own eyes
+from a whole set of different tasks (since v58), and more in the task packs (v64). His own eyes
 shrink up to the top of the screen while the task fills the rest, and they
 keep doing what eyes do: he watches whatever is moving, blinks, glances up at
 you now and then, and jumps when something happens — a bite on the line, the

@@ -15,13 +15,11 @@
   figure.anim:hover .screen{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
   figure.anim h3{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #d-meta{margin-top:6px;font-size:13.5px;color:var(--mute)}
-  .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(18px,3vw,40px);list-style:none;margin:0;padding:0}
-  .kinds li{border-top:1px solid var(--ink);padding-top:16px}
-  .kinds b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1}
-  .kinds h3{margin-top:10px;font-size:17px;font-weight:600;letter-spacing:-.015em}
-  .kinds p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--mute)}
-  @media (max-width:860px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:480px){.kinds{grid-template-columns:1fr}}
+  .colours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
+  .colours li{text-align:center}
+  .colours img{display:block;width:100%;height:auto;aspect-ratio:1}
+  .colours span{display:block;margin-top:-4px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  @media (max-width:560px){.colours{grid-template-columns:repeat(2,minmax(0,1fr))}}
   dialog{border:0;padding:0;background:0;max-width:none;max-height:none}
   dialog::backdrop{background:rgba(4,5,7,.86);backdrop-filter:blur(8px)}
   .sheet{background:var(--bg);border:var(--pen);border-radius:var(--wobble-box);box-shadow:var(--pencil-lift);
@@ -53,13 +51,16 @@
   <div class="grid" id="grid" style="margin-top:clamp(26px,3.4vw,40px)"><div class="empty">Loading the Hub…</div></div>
 
   <section style="margin-top:clamp(56px,7vw,96px)">
-    <h2 class="h1" style="margin-bottom:clamp(22px,3vw,34px)">Built into him</h2>
-    <ul class="kinds">
-      <li><b>45</b><h3>Tasks</h3><p>A minute or two busy at something - cooking, fishing, a DJ set, the stars - with his own eyes watching it. Which he picks depends on the time of day.</p></li>
-      <li><b>5</b><h3>Weather</h3><p>Sunshine, rain, snow, a storm and wind.</p></li>
-      <li><b>88</b><h3>The Doodle face</h3><p>Switch him to his Doodle face and it is all drawn in pen, with scenes only that face has.</p></li>
+    <h2 class="h1" style="margin-bottom:clamp(14px,2vw,22px)">In colour</h2>
+    <ul class="colours">
+      <li><img src="assets/cases/case_snow.png" alt="Geedo in a white case, his eyes on his screen" loading="lazy"><span>Snow</span></li>
+      <li><img src="assets/cases/case_midnight.png" alt="Geedo in a black case, looking pleased" loading="lazy"><span>Midnight</span></li>
+      <li><img src="assets/cases/case_mint.png" alt="Geedo in a mint green case, wearing his Doodle face" loading="lazy"><span>Mint</span></li>
+      <li><img src="assets/cases/case_coral.png" alt="Geedo in a coral case, his eyes on his screen" loading="lazy"><span>Coral</span></li>
+      <li><img src="assets/cases/case_sunny.png" alt="Geedo in a yellow case, his Doodle face grinning" loading="lazy"><span>Sunny</span></li>
+      <li><img src="assets/cases/case_sky.png" alt="Geedo in a sky blue case, his eyes on his screen" loading="lazy"><span>Sky</span></li>
     </ul>
-    <p class="small mute" style="margin-top:clamp(22px,3vw,30px)">On top of those he has his own moves, drawn live, and new animations still reach him over his WiFi.</p>
+    <p class="small mute" style="margin-top:clamp(18px,2.6vw,26px)">Renders of his case in colour. Whatever he wears, he has his tasks, the weather, his Doodle face and his own moves, drawn live.</p>
     <div class="row" style="margin-top:24px">
       <a class="btn primary" href="buy.html">Buy Geedo</a>
       <a class="btn" href="packs.html">Secret packs</a>

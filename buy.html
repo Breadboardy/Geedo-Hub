@@ -174,7 +174,7 @@
   <div class="feats">
     <figure class="feat"><div class="screen blank" data-anim="task_campfire"></div><figcaption>Always up to something.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="task_dj"></div><figcaption>New animations arrive on their own.</figcaption></figure>
-    <figure class="feat"><a class="screen locked" href="browse.html"><strong>+<span data-library-more>136</span></strong><span>only on him</span></a><figcaption><span data-library>138</span> animations, built in.</figcaption></figure>
+    <figure class="feat"><a class="screen locked" href="browse.html"><strong>+lots</strong><span>only on him</span></a><figcaption>Loads of animations, built in.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_connecting_to_wifi"></div><figcaption>Joins your WiFi once.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_update_animation"></div><figcaption>Updates himself.</figcaption></figure>
     <figure class="feat"><div class="screen blank" data-anim="animations_boot_charging"></div><figcaption>Charges over USB-C.</figcaption></figure>
@@ -223,7 +223,7 @@
         <div><dt>Power</dt><dd>Rechargeable battery, USB-C</dd></div>
         <div><dt>Sound</dt><dd>Soft chirps, three volumes, or off</dd></div>
         <div><dt>Button</dt><dd>One. Tap it to pet him.</dd></div>
-        <div><dt>Animations</dt><dd><span data-library>138</span> built in, more in secret packs</dd></div>
+        <div><dt>Animations</dt><dd>Loads built in, more in secret packs</dd></div>
       </dl>
     </div>
     <div>
@@ -237,7 +237,7 @@
           <p>Home WiFi on 2.4 GHz, a USB-C cable to charge him, and a phone, once, to tell him your WiFi.
              Networks with a login page, like a school's or a hotel's, will not work.</p></details>
         <details><summary>Are the animations free?</summary>
-          <p>Yes. Every Geedo comes with <span data-library>138</span> animations built in, on both his faces, and new ones arrive by themselves. Packs are extra sets that open with a code.</p></details>
+          <p>Yes. Every Geedo comes with loads of animations built in, on both his faces, and new ones arrive by themselves. Packs are extra sets that open with a code.</p></details>
         <details><summary>Does he work without WiFi?</summary>
           <p>Yes. Everything he does is on him, so he plays it anywhere.</p></details>
       </div>
@@ -396,8 +396,6 @@
   }).catch(() => {});
 
   // ---- his library: how many animations every Geedo carries (assets/geedo.js)
-  for (const el of document.querySelectorAll('[data-library]')) el.textContent = window.Geedo.LIBRARY;
-  for (const el of document.querySelectorAll('[data-library-more]')) el.textContent = window.Geedo.LIBRARY - 2;
 
   // ---- the Studio's own example on the canvas under the editor's grid
   for (const slot of document.querySelectorAll('[data-example]')) {

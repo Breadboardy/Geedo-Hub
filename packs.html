@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Packs — Geedo</title>
-<meta name="description" content="Themed sets of animations that open on your Geedo with a code, on top of the 138 built into every Geedo.">
+<meta name="description" content="Themed sets of animations that open on your Geedo with a code, on top of the ones built into every Geedo.">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
@@ -82,9 +82,9 @@
 
   <section style="margin-top:clamp(36px,5vw,60px)">
     <div class="built">
-      <b data-library>138</b>
+      <b>Loads</b>
       <div>
-        <h2>animations built into every Geedo</h2>
+        <h2>of animations built into every Geedo</h2>
         <p>The Weather scenes and the whole Doodle face used to be packs. Now every Geedo carries them, with his tasks, from the moment he is switched on. No code needed.</p>
       </div>
     </div>
@@ -181,8 +181,7 @@
 <script src="assets/geedo.js"></script>
 <script>
 (async () => {
-  const { Screen, loadBin, manifest, LIBRARY } = window.Geedo;
-  for (const el of document.querySelectorAll('[data-library]')) el.textContent = LIBRARY;
+  const { Screen, loadBin, manifest } = window.Geedo;
   // The box at the top: a sneak peek plays on its front.
   let m;
   try { m = await manifest(); } catch (e) { return; }

@@ -205,7 +205,7 @@ screen.
 ## His whole library, built in (firmware v70)
 
 Every Geedo now carries all of his animations from the moment he is switched
-on: **138** of them across his two faces — his tasks, the Weather scenes
+on: a whole library of them across his two faces — his tasks, the Weather scenes
 that used to be a pack, and everything his Doodle face does. Nothing
 has to download first, and nothing built in is ever taken off him to make
 room for something else.

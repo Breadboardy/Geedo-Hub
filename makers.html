@@ -92,7 +92,7 @@
     el.querySelector('.avatar').textContent = G.initial(m.name);
     el.querySelector('h3').textContent = m.name;
     if (m.official) el.querySelector('h3').insertAdjacentHTML('beforeend', ' <span class="tag blue">official</span>');
-    el.querySelector('.sub').textContent = m.official ? `${G.LIBRARY} built into every Geedo` : `${m.count} animation${m.count === 1 ? '' : 's'}`;
+    el.querySelector('.sub').textContent = m.official ? 'Built into every Geedo' : `${m.count} animation${m.count === 1 ? '' : 's'}`;
     host.append(el);
     const mini = el.querySelector('.mini');
     for (const a of G.newest(m.anims).slice(0, 3)) {

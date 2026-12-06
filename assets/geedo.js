@@ -470,13 +470,8 @@ function motion(){
 }
 try { motion(); } catch (e) { document.documentElement.classList.remove('motion'); }
 
-/* How many animations every Geedo carries built in (firmware v70): his whole
-   library, both faces, boot screens left out. The Hub plays two of them as
-   sneak peeks; the rest only he plays. The source repo's tests check this
-   against the library the flash station writes. */
-const LIBRARY = 138;
 
-window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT, LIBRARY,
+window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT,
                  all, isSystem, newest, ago, datestr, isNew, kb, param, makers, makerHref, initial, card, bigScreen,
                  OFFICIAL, official };
 })();

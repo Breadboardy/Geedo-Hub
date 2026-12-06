@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What he does — Geedo</title>
-<meta name="description" content="What Geedo gets up to: two sneak peeks, playing the same files he plays, and the 138 animations built into every Geedo.">
+<meta name="description" content="What Geedo gets up to: two sneak peeks, playing the same files he plays, and the animations built into every Geedo.">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
@@ -48,7 +48,7 @@
 
 <main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
   <h1 class="h1">What he does</h1>
-  <p class="lead" style="margin-top:14px">Every Geedo comes with <span data-library>138</span> animations built in, across his two faces.
+  <p class="lead" style="margin-top:14px">Every Geedo comes with a whole library of animations built in, across his two faces.
     A sneak peek or two plays here, from the same files he plays. The rest only he plays.</p>
   <div class="grid" id="grid" style="margin-top:clamp(26px,3.4vw,40px)"><div class="empty">Loading the Hub…</div></div>
 
@@ -103,8 +103,7 @@
 <script src="assets/geedo.js"></script>
 <script>
 (async () => {
-  const { Screen, loadBin, manifest, pretty, isSystem, LIBRARY } = window.Geedo;
-  for (const el of document.querySelectorAll('[data-library]')) el.textContent = LIBRARY;
+  const { Screen, loadBin, manifest, pretty, isSystem } = window.Geedo;
   const grid = document.getElementById('grid');
 
   // The Hub carries two sneak peeks (and his boot screens, which are not shown).

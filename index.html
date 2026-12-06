@@ -269,27 +269,29 @@
   const byId = id => anims.find(a => a.id === id);
   const shown = anims.filter(a => !isSystem(a));
 
-  // He sits by his campfire.
-  const hero = byId('task_campfire') || shown[0];
-  if (hero) {
-    try { glass.replaceChildren(new Screen(await loadBin(hero.file), { scale: 1 }).el); } catch (e) {}
+  // His own eyes, idling, as his firmware draws them (assets/og_eyes.bin) -
+  // or, if that cannot be had, his campfire.
+  try { glass.replaceChildren(new Screen(await loadBin('../assets/og_eyes.bin'), { scale: 1 }).el); }
+  catch (e) {
+    const hero = byId('task_campfire') || shown[0];
+    if (hero) { try { glass.replaceChildren(new Screen(await loadBin(hero.file), { scale: 1 }).el); } catch (e2) {} }
   }
 
-  // What he does: the two sneak peeks the Hub carries. Everything else is
-  // built into him (firmware v70), and only he plays it.
+  // What he does: his two faces idling (assets/, drawn by his firmware) and
+  // a sneak peek the Hub carries. Everything else is built into him
+  // (firmware v70), and only he plays it.
   const gallery = document.getElementById('gallery');
-  const picks = ['task_campfire', 'task_dj'].map(byId).filter(Boolean);
-  for (const a of shown) {
-    if (picks.length >= 2) break;
-    if (!picks.includes(a)) picks.push(a);
-  }
+  const faces = [{ id: '', name: 'His eyes', file: '../assets/og_eyes.bin' },
+                 { id: '', name: 'The Doodle face', file: '../assets/doodle_fidgets.bin' }];
+  const peek = byId('task_campfire') || shown[0];
+  const picks = peek ? [faces[0], peek, faces[1]] : faces;
   const loaded = await Promise.all(picks.map(a => loadBin(a.file).then(anim => ({ a, anim }), () => null)));
   gallery.replaceChildren();
   for (const it of loaded) {
     if (!it) continue;
     const link = document.createElement('a');
     link.className = 'shot';
-    link.href = `animation.html?id=${encodeURIComponent(it.a.id)}`;
+    link.href = it.a.id ? `animation.html?id=${encodeURIComponent(it.a.id)}` : 'browse.html';
     link.append(new Screen(it.anim, { scale: 2 }).el,
                 Object.assign(document.createElement('b'), { textContent: pretty(it.a.name) }));
     gallery.append(link);

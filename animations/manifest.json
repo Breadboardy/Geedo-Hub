@@ -23,11 +23,11 @@
       "category": "task",
       "author": "Geedo",
       "file": "bin/task_dj.bin",
-      "size": 8036,
-      "hash": "48e71198",
+      "size": 10128,
+      "hash": "40ad3ba2",
       "visibility": "public",
       "frames": 32,
-      "sha256": "48e71198804825f94cd47a59c934a86bb44b93fdcf51b3d324c85fbf8701535a",
+      "sha256": "40ad3ba2823c5c16d392690a7cc671644378b780b262bfc132782d58dc0714d2",
       "published_at": "2026-12-01"
     },
     {

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geedo's firmware — Geedo</title>
+<meta name="description" content="Put Geedo's own firmware on him over a USB cable, from the browser: an update, or the way back after a sketch of your own. His WiFi, animations and packs stay.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  [hidden]{display:none!important}
+  .hero{padding-block:clamp(36px,5vw,72px) clamp(8px,2vw,20px)}
+  .hero .lead{margin-top:18px}
+  .fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:22px}
+  .fw b{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em}
+  .tag.warn{background:#fff3d6;color:#7a5200}
+  .panel h2{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;margin:0 0 8px}
+  .panel .actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+  .said{margin:16px 0 0;font-size:16px;line-height:1.55;max-width:60ch}
+  .said.bad{color:#a40000}
+  .said.good{color:#0a6b2c;font-weight:600}
+  .bar{height:10px;border-radius:999px;background:var(--bg-soft);overflow:hidden;margin-top:18px}
+  .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+  .log{font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--mute);background:var(--bg-soft);border-radius:12px;
+       padding:12px 14px;margin-top:16px;max-height:180px;overflow:auto;white-space:pre-wrap}
+  .ok-check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;max-width:60ch}
+  .ok-check input{margin-top:4px}
+  .facts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,3vw,36px);margin-top:8px}
+  .facts2 h3{font-size:18px;letter-spacing:-.02em;margin:0 0 6px}
+  .facts2 p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1 class="display">His own<br>firmware.</h1>
+    <p class="lead">Plug Geedo into this computer with a USB cable and this page puts his firmware on him:
+      the newest one, or his own again after you have put a sketch of yours on him with the Arduino IDE.
+      His WiFi, his animations, his packs and his name stay where they are.</p>
+    <div class="fw" id="fw" hidden><b id="fw-name"></b><span class="mute" id="fw-built"></span><span class="tag warn" id="fw-test" hidden>test build</span></div>
+  </header>
+
+  <section class="panel" id="no-serial" hidden>
+    <h2>This needs Chrome or Edge on a computer.</h2>
+    <p class="said">The page talks to Geedo over the USB cable (Web Serial), which only Chrome, Edge and
+      other Chromium browsers on Windows, macOS, Linux and ChromeOS can do. Phones and tablets cannot.</p>
+  </section>
+
+  <section class="panel" id="no-fw" hidden>
+    <h2>No firmware here yet.</h2>
+    <p class="said" id="no-fw-why">There is no firmware published on this page at the moment.</p>
+  </section>
+
+  <section class="panel" id="go" hidden>
+    <h2 id="go-title">Plug him in.</h2>
+    <p class="said" id="go-say">Wake him with a tap on his button, plug him into this computer, and press Connect.
+      In the list that comes up he is the <b>USB JTAG/serial debug unit</b>.</p>
+    <label class="ok-check" id="newer-ok" hidden><input type="checkbox" id="newer-box"> <span>Yes, put the older one on him.</span></label>
+    <div class="actions">
+      <button class="btn primary" id="connect">Connect</button>
+      <button class="btn primary" id="write" hidden></button>
+      <button class="btn" id="other" hidden>A different Geedo</button>
+    </div>
+    <div class="bar" id="bar" hidden><i id="bar-fill"></i></div>
+    <div class="log" id="log" hidden></div>
+  </section>
+
+  <section>
+    <div class="facts2">
+      <div><h3>What it writes</h3><p>His bootloader, his partition table and the firmware itself, at the
+        places they have always been. Nothing else on him is touched: not his WiFi, and not the part of him
+        that holds his animations, packs, name and settings.</p></div>
+      <div><h3>A sketch of your own</h3><p>Putting your own code on him from the Arduino IDE is fine, and this
+        brings him back. Leave <b>Erase All Flash Before Sketch Upload</b> off, and do not use the file system
+        in your sketch: either one wipes his animations, and this page does not put them back.</p></div>
+      <div><h3>If he does not show up</h3><p>He has to be awake: tap his button. Try another cable - some only
+        charge. If a sketch of yours stopped his USB working, hold the BOOT button inside him while you plug
+        him in, and press Connect again.</p></div>
+      <div><h3>What is sent</h3><p>Nothing about you or him leaves this computer. The page downloads his
+        firmware from this site, checks it, and writes it down the cable.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="flash.html">Firmware</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script type="module">
+import { ESPLoader, Transport } from './assets/vendor/esptool-js-0.7.1/esptool.js';
+import { CHIP, ESPRESSIF_VID, checkManifest, checkBytes, parseInfo, situation, overall, md5, sha256 } from './assets/flasher_core.js';
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let manifest = null, port = null, busy = false, sit = null;
+
+function say(text, kind = '') { const p = $('go-say'); p.textContent = text; p.className = 'said' + (kind ? ' ' + kind : ''); }
+function log(text) { const l = $('log'); l.hidden = false; l.textContent += text + '\n'; l.scrollTop = l.scrollHeight; }
+function progress(f) { $('bar').hidden = false; $('bar-fill').style.width = Math.round(f * 100) + '%'; }
+
+// ---- what is published here -----------------------------------------------------
+async function loadManifest() {
+  let m;
+  try {
+    const r = await fetch('flash/manifest.json', { cache: 'no-store' });
+    if (!r.ok) return false;
+    m = await r.json();
+  } catch (e) { return false; }
+  const c = checkManifest(m);
+  if (!c.ok) { $('no-fw-why').textContent = 'The firmware published here is not right (' + c.why + '), so this page will not write it.'; return false; }
+  manifest = { ...m, parts: c.parts };
+  $('fw').hidden = false;
+  $('fw-name').textContent = 'Firmware ' + m.name;
+  $('fw-built').textContent = m.built ? 'built ' + m.built : '';
+  $('fw-test').hidden = !m.test_keys;
+  return true;
+}
+
+// ---- who he is: INFO, on a port nobody else has open ------------------------------
+async function askWho(p) {
+  let reader = null, writer = null, info = null;
+  try {
+    await p.open({ baudRate: 115200 });
+    writer = p.writable.getWriter();
+    reader = p.readable.getReader();
+    await sleep(1500);                                   // opening the port can restart him: let him finish
+    const dec = new TextDecoder();
+    let buf = '';
+    for (let tries = 0; tries < 2 && !info; tries++) {
+      await writer.write(new TextEncoder().encode('\nINFO\n'));
+      const until = Date.now() + 2000;
+      while (!info && Date.now() < until) {
+        const r = await Promise.race([reader.read(), sleep(until - Date.now()).then(() => ({ late: true }))]);
+        if (r.late || r.done) break;
+        buf += dec.decode(r.value, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const kv = parseInfo(buf.slice(0, i).replace(/\r$/, ''));
+          buf = buf.slice(i + 1);
+          if (kv) info = kv;
+        }
+      }
+    }
+  } catch (e) {
+    info = null;
+  } finally {
+    try { if (reader) { await reader.cancel(); reader.releaseLock(); } } catch (e) {}
+    try { if (writer) writer.releaseLock(); } catch (e) {}
+    try { await p.close(); } catch (e) {}
+  }
+  return info;
+}
+
+async function connect(pick) {
+  if (busy) return;
+  try {
+    port = pick ? await navigator.serial.requestPort({ filters: [{ usbVendorId: ESPRESSIF_VID }] }) : port;
+  } catch (e) { return; }                               // the list was closed: nothing chosen
+  busy = true;
+  $('connect').disabled = true;
+  say('Asking him who he is...');
+  const info = await askWho(port);
+  busy = false;
+  $('connect').disabled = false;
+  sit = situation(info, manifest);
+  $('go-title').textContent = info ? 'He is here.' : 'Something is plugged in.';
+  say(sit.say, sit.kind === 'newer' ? 'bad' : '');
+  $('newer-ok').hidden = !sit.ask;
+  $('newer-box').checked = false;
+  $('connect').hidden = true;
+  $('other').hidden = false;
+  $('write').hidden = false;
+  $('write').textContent = 'Put ' + manifest.name + ' on him';
+  $('write').disabled = sit.ask;
+}
+
+// ---- the writing ---------------------------------------------------------------------
+async function fetchParts() {
+  const out = [];
+  for (const p of manifest.parts) {
+    const r = await fetch(p.file, { cache: 'no-store' });
+    if (!r.ok) throw new Error('could not download ' + p.file);
+    const data = new Uint8Array(await r.arrayBuffer());
+    if (data.length !== p.size || (await sha256(data)) !== p.sha256) throw new Error(p.role + ' did not download whole - try again');
+    const why = checkBytes(p.role, data);
+    if (why) throw new Error(why);
+    out.push({ data, address: p.offset });
+  }
+  return out;
+}
+
+async function write() {
+  if (busy || !port) return;
+  busy = true;
+  window.onbeforeunload = () => 'He is being written to.';
+  for (const id of ['write', 'other']) $(id).disabled = true;
+  $('log').textContent = '';
+  progress(0);
+  let transport = null, loader = null, wrote = false;
+  try {
+    say('Downloading ' + manifest.name + ' and checking it...');
+    const files = await fetchParts();
+    log('downloaded ' + files.map(f => f.data.length).reduce((a, b) => a + b, 0) + ' bytes, all four parts check out');
+    say('Putting him where he can be written to...');
+    transport = new Transport(port, false);
+    loader = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200,
+      terminal: { clean() {}, write() {}, writeLine: s => log(s) } });
+    await loader.main();
+    if (loader.chip.CHIP_NAME !== CHIP) throw new Error('that is an ' + loader.chip.CHIP_NAME + ', not a Geedo (' + CHIP + ') - nothing was written');
+    say('Writing ' + manifest.name + '. Leave the cable in.');
+    const sizes = files.map(f => f.data.length);
+    await loader.writeFlash({ fileArray: files, flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep',
+      eraseAll: false, compress: true, calculateMD5Hash: md5,
+      reportProgress: (i, w) => progress(overall(sizes, i, w)) });
+    wrote = true;
+    progress(1);
+    await loader.after('hard_reset');
+  } catch (e) {
+    say((wrote ? 'Written, but he did not restart by himself: unplug him and plug him in again. ' : 'That did not work: ' + (e && e.message ? e.message : e) +
+         '. Nothing he keeps was touched - plug him in again and press the button to try once more.'), wrote ? '' : 'bad');
+    log(String(e && e.stack || e));
+  }
+  try { if (transport) await transport.disconnect(); } catch (e) {}
+  window.onbeforeunload = null;
+  if (wrote) await confirmAfter();
+  busy = false;
+  for (const id of ['write', 'other']) $(id).disabled = false;
+}
+
+// After a restart his USB comes back as a new connection: find him again and ask.
+async function confirmAfter() {
+  say('Written. He is restarting...');
+  for (let t = 0; t < 8; t++) {
+    await sleep(2500);
+    let ports = [];
+    try { ports = await navigator.serial.getPorts(); } catch (e) {}
+    for (const p of ports) {
+      const i = p.getInfo ? p.getInfo() : {};
+      if (i.usbVendorId !== undefined && i.usbVendorId !== ESPRESSIF_VID) continue;
+      const info = await askWho(p);
+      if (info && +info.fw === manifest.version) {
+        port = p;
+        say('Done: he has ' + manifest.name + ', and everything he knew.', 'good');
+        return;
+      }
+    }
+  }
+  say('Written. If his eyes are on his screen he is fine - this page just could not ask him. If not, unplug him and plug him in again.');
+}
+
+// ---- start ---------------------------------------------------------------------------
+if (!('serial' in navigator)) {
+  $('no-serial').hidden = false;
+} else if (!(await loadManifest())) {
+  $('no-fw').hidden = false;
+} else {
+  $('go').hidden = false;
+  $('connect').onclick = () => connect(true);
+  $('other').onclick = () => { $('write').hidden = true; $('newer-ok').hidden = true; connect(true); };
+  $('newer-box').onchange = e => { $('write').disabled = !e.target.checked; };
+  $('write').onclick = write;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Code your own — Geedo</title>
+<meta name="description" content="Put a sketch of your own on Geedo with the Arduino IDE: his screen, his button and his buzzer, five examples to start from, and the way back to his own firmware.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .hero{padding-block:clamp(36px,5vw,72px) clamp(8px,2vw,20px)}
+  .hero .lead{margin-top:18px}
+  .hero .actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .sec-title{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin:0 0 8px}
+  .sec-sub{margin:0 0 22px;color:var(--mute);max-width:62ch;line-height:1.6}
+  section.tight{padding-block:clamp(28px,4vw,56px)}
+
+  .rules{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;gap:16px;
+         grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .rules li{counter-increment:r;position:relative;padding-left:44px;line-height:1.55}
+  .rules li::before{content:counter(r);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:999px;
+         background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+  .rules b{display:block;margin-bottom:2px}
+  .rules span{color:var(--mute);font-size:15px}
+
+  .steps-list{margin:0;padding-left:1.4em;display:grid;gap:10px;line-height:1.6;max-width:70ch}
+  .steps-list b{font-weight:650}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+  table.pins{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+  table.pins th,table.pins td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.pins tr:last-child td{border-bottom:0}
+  table.pins th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--bg-soft);font-weight:600}
+  table.pins td.pin{font-family:var(--mono);font-weight:600;white-space:nowrap}
+  .pins-note{margin:14px 0 0;color:var(--mute);font-size:15px}
+  @media (max-width:640px){
+    table.pins{min-width:0}
+    table.pins thead{display:none}
+    table.pins tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+    table.pins tr:last-child{border-bottom:0}
+    table.pins td{padding:0;border:0}
+    table.pins td:first-child{font-weight:600}
+    table.pins td:nth-child(3){grid-column:1 / -1;color:var(--mute);font-size:14.5px}
+  }
+
+  code,.mono{font-family:var(--mono);font-size:.92em;background:var(--bg-soft);padding:1px 5px;border-radius:6px}
+  pre code{background:none;padding:0;font-size:inherit}
+
+  .examples{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+  .ex{border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .ex .screen img{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+  .ex h3{margin:0;font-size:19px;letter-spacing:-.02em}
+  .ex p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+  .ex details{margin-top:auto}
+  .ex summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
+  .ex pre{margin:8px 0 0;max-height:360px;overflow:auto;background:var(--bg-soft);border-radius:12px;padding:12px 14px;
+          font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre}
+  .ex .row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .ex .row-actions .btn{padding:6px 12px;font-size:14px}
+
+  .back{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+  .back p{margin:0;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1 class="display">Write your<br>own code.</h1>
+    <p class="lead">Geedo has an ESP32-C3 inside. With the free Arduino IDE you can put a sketch of your own on him:
+      draw on his screen, read his button, play his buzzer. When you're done, the
+      <a href="flash.html">Firmware page</a> puts Geedo back, with his animations, WiFi and name still there.</p>
+    <div class="actions">
+      <a class="btn primary" href="code/geedo-examples.zip" download>Download the examples</a>
+      <a class="btn" href="flash.html">Put Geedo back</a>
+    </div>
+  </header>
+
+  <section class="tight">
+    <h2 class="sec-title">Five rules</h2>
+    <p class="sec-sub">They keep him safe, and make sure he's still himself when you put his own firmware back.</p>
+    <ol class="rules">
+      <li><b>Keep <code>partitions.csv</code> beside your sketch.</b>
+        <span>Every example has one. Copy it into each new sketch you make: it keeps his memory laid out the way
+        his own firmware expects.</span></li>
+      <li><b>Don't erase him.</b>
+        <span>Leave <i>Tools &gt; Erase All Flash Before Sketch Upload</i> off, and don't use LittleFS or SPIFFS.
+        His animations, packs and settings live there.</span></li>
+      <li><b>Keep him plugged in.</b>
+        <span>His own firmware is what switches him off before his battery runs flat. Your sketch doesn't, so
+        leave the cable in while it's on him.</span></li>
+      <li><b>Keep his buzzer quiet.</b>
+        <span>Use the <code>note()</code> from the examples, with a volume of 255 or less out of 1023. Never
+        <code>tone()</code>: it plays at half power, more than his buzzer is made for.</span></li>
+      <li><b>Be kind to eyes.</b>
+        <span>Don't flash the whole screen on and off quickly.</span></li>
+    </ol>
+  </section>
+
+  <section class="tight">
+    <h2 class="sec-title">Set up the Arduino IDE</h2>
+    <p class="sec-sub">Once, on a Windows, Mac or Linux computer.</p>
+    <ol class="steps-list">
+      <li>Install the <b>Arduino IDE</b> (version 2) from <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc</a>.</li>
+      <li>Open the <b>Boards Manager</b>, search <code>esp32</code> and install <b>esp32 by Espressif Systems</b>,
+        version 3.0 or newer.</li>
+      <li>Open the <b>Library Manager</b>, search <code>Adafruit SSD1306</code> and install it. When it asks about
+        the libraries it needs, choose <b>Install All</b>.</li>
+      <li><b>Tools &gt; Board</b>: esp32 &gt; <b>ESP32C3 Dev Module</b>.</li>
+      <li><b>Tools &gt; USB CDC On Boot</b>: <b>Enabled</b>.</li>
+      <li>Tap his button so he's awake, plug him in, and pick him in <b>Tools &gt; Port</b>. He shows up as a
+        <b>USB JTAG/serial debug unit</b>.</li>
+      <li>Open an example (<b>File &gt; Open</b>, then its <code>.ino</code> file) and press <b>Upload</b>.</li>
+    </ol>
+  </section>
+
+  <section class="tight">
+    <h2 class="sec-title">His wiring</h2>
+    <p class="sec-sub">Everything your code can use. The pins are the ESP32-C3's GPIO numbers.</p>
+    <div class="table-wrap">
+      <table class="pins">
+        <thead><tr><th>Part</th><th>Pin</th><th>How to use it</th></tr></thead>
+        <tbody>
+          <tr><td>Screen, data (SDA)</td><td class="pin">GPIO 4</td><td><code>Wire.begin(4, 5);</code></td></tr>
+          <tr><td>Screen, clock (SCL)</td><td class="pin">GPIO 5</td><td>The same <code>Wire.begin(4, 5);</code></td></tr>
+          <tr><td>Screen</td><td class="pin">0x3C</td><td>An SSD1306, 128 × 64 pixels, one colour, at I²C address <code>0x3C</code>.</td></tr>
+          <tr><td>His button</td><td class="pin">GPIO 3</td><td><code>pinMode(3, INPUT_PULLUP);</code> It reads <code>LOW</code> while pressed.</td></tr>
+          <tr><td>His buzzer</td><td class="pin">GPIO 10</td><td>A passive buzzer: <code>ledcAttach</code>, <code>ledcChangeFrequency</code> and
+            <code>ledcWrite</code>, with the volume at most 255 out of 1023.</td></tr>
+          <tr><td>BOOT button, inside him</td><td class="pin">GPIO 9</td><td>Only for getting him back if an upload won't go:
+            hold it while you plug him in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pins-note">Use only these pins. Everything else on his board is his own.</p>
+  </section>
+
+  <section class="tight">
+    <h2 class="sec-title">Five examples</h2>
+    <p class="sec-sub">Each one is short and explained line by line. The pictures are what each one shows on his screen.
+      <a href="code/geedo-examples.zip" download>Download all five</a>, with their <code>partitions.csv</code>.</p>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <section class="tight">
+    <h2 class="sec-title">Putting Geedo back</h2>
+    <div class="back">
+      <p>Open the <a href="flash.html">Firmware page</a> in Chrome or Edge, plug him in and press <b>Connect</b>. His own
+        firmware goes back on, and his WiFi, animations, packs and name are all still there.</p>
+      <p>If his USB doesn't show up because a sketch stopped it working, hold the <b>BOOT</b> button inside him while you
+        plug him in, then press Connect again.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="flash.html">Firmware</a>
+      <a href="code.html">Code</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script>
+(() => {
+  const EXAMPLES = [
+    { dir: '01_Hello',    title: 'Hello',    pic: '01_Hello.png',
+      say: 'Puts a message on his screen. Change the words, upload again, and see.' },
+    { dir: '02_Button',   title: 'Button',   pic: '02_Button.gif',
+      say: 'Counts how many times you press his button, and shows a dot while you hold it.' },
+    { dir: '03_Beep',     title: 'Beep',     pic: '03_Beep.gif',
+      say: 'Press his button and he plays a little tune, quietly, the safe way.' },
+    { dir: '04_Eyes',     title: 'Eyes',     pic: '04_Eyes.gif',
+      say: 'Two eyes that look around and blink by themselves. Press for happy eyes.' },
+    { dir: '05_Reaction', title: 'Reaction', pic: '05_Reaction.gif',
+      say: 'A game: wait for GO!, then press as fast as you can. He remembers your best.' },
+  ];
+  const host = document.getElementById('examples');
+  for (const ex of EXAMPLES) {
+    const src = `code/examples/${ex.dir}/${ex.dir}.ino`;
+    const card = document.createElement('article');
+    card.className = 'ex';
+    card.innerHTML = `
+      <div class="screen"><img width="256" height="128" alt=""></div>
+      <h3></h3>
+      <p></p>
+      <details>
+        <summary>Show the code</summary>
+        <pre><code>Loading…</code></pre>
+        <div class="row-actions">
+          <button class="btn copy" type="button">Copy</button>
+          <a class="btn" download>Download .ino</a>
+        </div>
+      </details>`;
+    const img = card.querySelector('img');
+    img.src = `code/img/${ex.pic}`;
+    img.alt = `${ex.title}, on his screen`;
+    card.querySelector('h3').textContent = ex.title;
+    card.querySelector('p').textContent = ex.say;
+    card.querySelector('a[download]').href = src;
+    const code = card.querySelector('pre code');
+    const details = card.querySelector('details');
+    let loaded = false;
+    details.addEventListener('toggle', async () => {
+      if (!details.open || loaded) return;
+      loaded = true;
+      try {
+        const r = await fetch(src);
+        if (!r.ok) throw new Error(r.status);
+        code.textContent = await r.text();
+      } catch (e) {
+        code.textContent = 'Could not load the code. It is in the download above.';
+        loaded = false;
+      }
+    });
+    const copy = card.querySelector('.copy');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = 'Copied';
+      } catch (e) {
+        copy.textContent = 'Select it and copy';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+    });
+    host.append(card);
+  }
+})();
+</script>
+</body>
+</html>

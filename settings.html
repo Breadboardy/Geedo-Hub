@@ -159,14 +159,6 @@ pre.log{margin:14px 0 0;max-height:160px;overflow:auto;background:#000;color:#bd
 details.said{margin:0 0 clamp(36px,5vw,64px)}
 details.said summary{color:var(--mute);font-weight:400}
 
-/* ---- setting him up, for the first time */
-.setup .head{margin-bottom:12px}
-.setup .sub{max-width:60ch;margin:0 0 clamp(24px,3vw,36px);font-size:clamp(16px,1.4vw,18px);line-height:1.55}
-.setup .step p b{color:var(--text);font-weight:600}
-/* what his screen says while he waits to be set up */
-.says{font-family:var(--mono);font-size:12px;line-height:1.55;background:#000;color:#fff;border-radius:12px;padding:14px 16px;white-space:pre;
-      margin-top:14px;overflow-x:auto;max-width:300px}
-
 /* ---- the visual menu: his parts are the menu. Tap one, or a chip, and he lifts off the page onto a stage, turns
    to show it and the camera moves in, while its settings slide in beside him (below him on a phone) */
 html.locked,html.locked body{overflow:hidden}
@@ -310,21 +302,6 @@ html.locked,html.locked body{overflow:hidden}
 
 <main class="wrap">
 
-  <section class="setup">
-    <h2 class="h1 head">Setting him up<br>without a computer.</h2>
-    <p class="sub mute">He only needs your WiFi once. If you have him plugged in, tap his radio, or WiFi, up top instead.</p>
-    <div class="steps">
-      <div class="step"><div><h3>Switch him on</h3><p>His boot animation plays, and if he has never been set up he asks for it.</p>
-        <div class="says">Hi! Let's set me up:
-1. phone WiFi list
-2. join this one:
-   [ GEEDO-Setup ]
-no password needed!</div></div></div>
-      <div class="step"><div><h3>Join GEEDO-Setup on your phone</h3><p>No password. A page opens by itself: pick your home network, type its password, save. If nothing pops up, browse to <b>192.168.4.1</b>.</p></div></div>
-      <div class="step"><div><h3>That's it</h3><p>He connects, fetches his scenes and comes alive. Changed your WiFi? Plug him in here and give him the new one under WiFi.</p></div></div>
-    </div>
-  </section>
-
   <div id="panel" hidden data-still>
     <!-- every setting, kept here out of sight: the visual menu moves the ones for a part into its sheet and puts them back after -->
     <div class="grid" id="store" hidden>
@@ -461,6 +438,7 @@ no password needed!</div></div></div>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
       <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
       <a href="settings.html">My Geedo</a>
       <a href="unlock.html">Redeem</a>
       <a href="GUIDE.md">Guide</a>

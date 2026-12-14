@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level maker — Geedo</title>
+<meta name="description" content="Draw a Desk Rush level, play it right here with Geedo's own game, and send it down the cable to your Geedo.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .maker{display:grid;gap:18px;margin-top:clamp(22px,3vw,34px)}
+  .box{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);box-shadow:var(--pencil);padding:clamp(16px,2.4vw,24px)}
+  .settings{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .settings label{display:grid;gap:6px;font-size:13.5px;font-weight:500}
+  .settings .wide{grid-column:1 / -1}
+  #palette{display:flex;flex-wrap:wrap;gap:8px}
+  .tool{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border:var(--pen);border-radius:12px;background:var(--bg-lift);
+        font:inherit;font-size:13px;color:var(--text);cursor:pointer}
+  .tool.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tool.on canvas{filter:invert(1)}
+  .scroll{overflow-x:auto;padding-bottom:6px;margin-top:14px}
+  #grid{display:block;touch-action:pan-x;cursor:crosshair;image-rendering:pixelated}
+  .gridbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .verdict{padding:10px 12px;border-radius:12px;background:var(--bg-soft);margin-top:12px}
+  .verdict.good{outline:2px solid var(--good)}
+  #player{text-align:center}
+  #screen{width:min(512px,100%);aspect-ratio:2;image-rendering:pixelated;border-radius:14px;background:#06090f;touch-action:none;cursor:pointer;
+          border:3px solid var(--ink)}
+  .key{font-family:var(--mono);font-size:12px;padding:1px 6px;border:1px solid var(--line-bright);border-radius:6px}
+  .legend{display:grid;gap:4px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <h1 class="h1">Desk Rush level maker</h1>
+  <p class="lead" style="margin-top:14px">Draw a course for mini Geedo, play it right here with his own game, and send it down the cable to your Geedo.</p>
+
+  <div class="maker">
+    <section class="box">
+      <div class="settings">
+        <label>Name <input class="field" id="name" maxlength="20" spellcheck="false"></label>
+        <label>Speed <span class="small mute"><span id="speed-n">32</span> - slow 24, fast 48</span>
+          <input type="range" id="speed" min="24" max="48" step="1"></label>
+        <label>Tune pace <span class="small mute">ticks a note: 2 busy, 8 slow</span> <input class="field" type="number" id="step" min="2" max="8"></label>
+        <label class="wide">Tune <span class="small mute">c6 to e7, c#6 is a sharp, - is a rest, :2 makes a note longer, | is only for your eyes</span>
+          <input class="field" id="tune" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <section class="box">
+      <div id="palette" role="toolbar" aria-label="What to draw"></div>
+      <div class="scroll"><canvas id="grid" aria-label="The course: six rows, the shelf at the top, the desk at the bottom"></canvas></div>
+      <div class="gridbar">
+        <span class="small mute"><span id="cols-n">80</span> columns. The grey ones are his run-up. Red underneath: too busy there.</span>
+        <span class="row"><button class="btn" type="button" id="shorter">Shorter</button><button class="btn" type="button" id="longer">Longer</button>
+          <button class="btn plain" type="button" id="clear">Clear</button></span>
+      </div>
+      <p class="small verdict" id="verdict" role="status">Loading his game…</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" type="button" id="play">Play it here</button>
+        <button class="btn" type="button" id="send">Send to my Geedo</button>
+        <button class="btn" type="button" id="save">Save it</button>
+        <label class="btn">Open… <input type="file" id="open" accept=".txt,text/plain" hidden></label>
+        <button class="btn plain" type="button" id="example">Start from an example</button>
+      </div>
+      <p class="small mute" id="send-say" role="status" style="margin-top:10px"></p>
+    </section>
+
+    <section class="box" id="player" hidden>
+      <canvas id="screen" width="128" height="64" aria-label="Desk Rush, playing your level"></canvas>
+      <p class="small" id="pstat" role="status" style="margin-top:10px"></p>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <span class="small mute">His button: <span class="key">space</span>, a click, or a tap on the screen</span>
+        <button class="btn" type="button" id="mute">Sound off</button>
+        <button class="btn" type="button" id="stop">Back to drawing</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="h3">How it works</h2>
+      <div class="legend small mute">
+        <p><b>HOP</b> - every run starts here. His button jumps him; held, he hops again as he lands.</p>
+        <p><b>FLY gate</b> - held he rises, let go he sinks.</p>
+        <p><b>FLIP gate</b> - a press turns his gravity over: he runs along under the shelf.</p>
+        <p><b>ZIP gate</b> - held he climbs, let go he dives: a zig-zag.</p>
+        <p>Erasers and rulers are solid: he runs on them and bumps into them. Points and hanging points send him back to the start.</p>
+        <p>A spring throws him half as high again as a hop. Every level needs at least 40 columns.</p>
+        <p>Too much on the screen at once is not allowed: it keeps his screen from ever flashing.</p>
+        <p>Saved levels are plain text files. Send one to your Geedo with his cable (firmware v85 or newer), in Chrome or Edge.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script src="assets/geedolink.js"></script>
+<script src="assets/rushmaker.js"></script>
+</body>
+</html>

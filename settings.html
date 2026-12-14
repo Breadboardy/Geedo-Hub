@@ -326,6 +326,8 @@ html.locked,html.locked body{overflow:hidden}
         <div style="margin-top:12px"><input class="range" type="range" id="bright" min="0" max="100" step="5" value="80" aria-label="Brightness"></div>
         <div class="opt" style="margin-top:14px;padding-bottom:0"><div class="g"><div class="k">StandBy</div><b>A clock while he charges</b><span>Plugged in and napping, he shows the time instead of his pillow - big, dim, and moved a little every minute so it never burns in. He needs to have been on his WiFi to know the time.</span></div>
           <button class="sw" id="standby" role="switch" aria-checked="false" aria-label="StandBy"></button></div>
+        <div class="opt" style="margin-top:14px;padding-bottom:0"><div class="g"><div class="k">Glow</div><b>His light breathes and feels</b><span>His face slowly brightens and fades as he breathes, goes softer when he is sleepy or low, and lights up when you pet him. Never brighter than the setting above. <span id="gl-say"></span></span></div>
+          <button class="sw" id="glow" role="switch" aria-checked="true" aria-label="Glow"></button></div>
       </article>
 
       <article class="card" id="c-focus">
@@ -589,6 +591,7 @@ class Demo {
                   standby: s.standby, lowpower: s.lowpower };
     if (s.fw >= 49) this.info.dash = String(s.dash || 0);   // v49: his Desk Dash record
     if (s.fw >= 67) this.info.copter = String(s.copter || 0);   // v67: and his Desk Copter one
+    if (s.fw >= 90) this.info.glow = s.glow === 'off' ? 'off' : '92';   // v90: the light of his face
     return this.info;
   }
   async ask(cmd) {
@@ -604,6 +607,7 @@ class Demo {
       case 'WAKE': s.state = 'awake'; out = ['GEEDO OK WAKE']; break;
       case 'SOUND': if (arg) s.sound = arg; out = [`GEEDO OK SOUND ${s.sound}`]; break;
       case 'BRIGHT': if (arg) s.bright = Math.max(0, Math.min(100, +arg)); out = [`GEEDO OK BRIGHT ${s.bright}`]; break;
+      case 'GLOW': if (arg === 'on' || arg === 'off') s.glow = arg; out = [`GEEDO OK GLOW ${s.glow || 'on'} now=92% contrast=190 bright=207`]; break;
       case 'VOLUME': if (arg) s.vol = arg; out = [`GEEDO OK VOLUME ${s.vol}`]; break;
       case 'FOCUS': if (arg) { [s.focus, s.focusMins] = [rest[0], +(rest[1] || 0)]; if (s.focus === 'sleep') s.state = 'asleep'; else if (s.state === 'asleep' && s.focus !== 'study') s.state = 'awake'; }
                     out = [`GEEDO OK FOCUS ${s.focus} ${s.focusMins}`]; break;
@@ -698,6 +702,9 @@ async function refresh() {
   $('bright').disabled = !v42; $('bright').title = need;
   $('br-say').textContent = !v42 ? 'Brightness needs firmware v42.' : info.lowpower && info.lowpower !== 'off' && +info.bright > 30 ? 'Held at 30% while Low Power Mode is on.' : '';
   const sb = $('standby'); sb.setAttribute('aria-checked', String(info.standby === 'on')); sb.disabled = !v42; sb.title = need;
+  const gl = $('glow'), v90 = (+info.fw || 0) >= 90 && info.glow !== undefined;
+  gl.setAttribute('aria-checked', String(v90 && info.glow !== 'off')); gl.disabled = !v90;
+  $('gl-say').textContent = v90 ? '' : 'Glow needs firmware v90.';
   for (const b of $('vol-seg').querySelectorAll('button')) { b.setAttribute('aria-pressed', String(b.dataset.vol === (info.vol || 'medium'))); b.disabled = !v42; }
   const [fcMode, fcLeft] = (info.focus || 'off').split(':');
   for (const b of $('fc-seg').querySelectorAll('button')) { b.setAttribute('aria-pressed', String(b.dataset.fc === fcMode)); b.disabled = !v42; }
@@ -900,6 +907,7 @@ $('bright').oninput = e => { clearTimeout(brightTimer); brightTimer = setTimeout
   const out = await robot.ask('BRIGHT ' + e.target.value, /^GEEDO (OK|ERR) BRIGHT/);
   if (!ok(out)) $('br-say').textContent = GeedoLink.why(last(out));
 }), 300); };
+$('glow').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, () => robot.ask('GLOW ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) GLOW/)); };
 $('standby').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, () => robot.ask('STANDBY ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) STANDBY/)); };
 $('vol-seg').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;

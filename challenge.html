@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing challenge — Geedo</title>
+<meta name="description" content="A drawing challenge for Geedo: a theme, draw something for him in the Studio, and see what everyone drew.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .now{background:var(--ink);color:#fff;border-radius:var(--wobble-box);padding:clamp(24px,4vw,44px);display:grid;gap:14px;margin-top:clamp(22px,3vw,34px)}
+  .now .when{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd}
+  .now h2{font-size:clamp(34px,6vw,60px);letter-spacing:-.04em;line-height:.95}
+  .now p{color:#d6d6d6;max-width:60ch;line-height:1.55}
+  .now .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+  .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:clamp(26px,3vw,38px)}
+  .steps div{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);padding:18px 20px;box-shadow:var(--pencil)}
+  .steps .n{display:block;font-size:28px;font-weight:700;letter-spacing:-.03em}
+  .entries{margin-top:16px}
+  .entry-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+  .past{display:grid;gap:22px;margin-top:16px}
+  .crown{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <h1 class="h1">Drawing challenge</h1>
+  <p class="lead" style="margin-top:14px">A theme, a few weeks to draw it, and everything people drew for it in one place. A favourite gets built into every Geedo, with its maker's name on it.</p>
+
+  <section id="now-box"></section>
+
+  <div class="steps">
+    <div><span class="n">1</span>Draw it in the <a href="studio/index.html">Studio</a>: 128 by 64 pixels, as many frames as you like up to 96.</div>
+    <div><span class="n">2</span>Press <b>Publish</b>, signed in with your Geedo account, and tick <b>Enter it in the drawing challenge</b>.</div>
+    <div><span class="n">3</span>A person looks at every drawing first - it has to be your own and kind. Once it is on the Hub, it shows up here.</div>
+  </div>
+
+  <section style="margin-top:clamp(36px,5vw,56px)">
+    <h2 class="h2" id="entries-title">Everyone's drawings</h2>
+    <div class="feed entries" id="entries"></div>
+  </section>
+
+  <section id="past-box" style="margin-top:clamp(36px,5vw,56px)" hidden>
+    <h2 class="h2">Past challenges</h2>
+    <div class="past" id="past"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script src="assets/hub.js"></script>
+<script src="assets/hearts.js"></script>
+<script>
+(async () => {
+  const G = window.Geedo, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const day = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  const today = new Date().toISOString().slice(0, 10);
+  const [{ list, winners }, all] = await Promise.all([G.challenges(), G.all().catch(() => ({ anims: [] }))]);
+  const byStart = [...list].sort((a, b) => b.starts.localeCompare(a.starts));
+  const now = byStart.find(c => c.starts <= today && today <= c.ends);
+  const next = [...list].filter(c => c.starts > today).sort((a, b) => a.starts.localeCompare(b.starts))[0];
+  const past = byStart.filter(c => c.ends < today);
+  const entriesOf = c => G.newest(all.anims.filter(a => a.challenge === c.id));
+
+  function cardWithHeart(a) {
+    const wrap = document.createElement('div');
+    const card = G.card(a);
+    const foot = document.createElement('div');
+    foot.className = 'entry-foot';
+    foot.innerHTML = `${winners.has(a.id) ? '<span class="crown">♛ winner</span>' : '<span></span>'}<button class="heart" type="button" hidden></button>`;
+    foot.querySelector('.heart').dataset.heart = a.id;
+    wrap.append(card, foot);
+    return wrap;
+  }
+
+  const box = $('now-box');
+  const show = now || next;
+  if (show) {
+    const left = Math.round((new Date(show.ends + 'T23:59:59') - new Date()) / 86400000);
+    box.innerHTML = `<div class="now" id="${esc(show.id)}">
+      <div class="when">${now ? `Now · until ${day(show.ends)} · ${left <= 0 ? 'last day' : left === 1 ? '1 day left' : left + ' days left'}` : `Next · from ${day(show.starts)}`}</div>
+      <h2>${esc(show.title)}</h2>
+      <p>${esc(show.theme)}</p>
+      ${now ? `<div class="row"><a class="btn primary" href="studio/index.html?challenge=${encodeURIComponent(show.id)}">Draw for it in the Studio</a></div>` : ''}
+    </div>`;
+  } else box.innerHTML = '<div class="now"><h2>Back soon</h2><p>There is no challenge on right now. The next one will be here.</p></div>';
+
+  const cur = now || (past[0] && !next ? past[0] : null);
+  const entries = cur ? entriesOf(cur) : [];
+  $('entries-title').textContent = cur ? `Everyone's drawings for ${cur.title}` : "Everyone's drawings";
+  if (entries.length) $('entries').replaceChildren(...entries.map(cardWithHeart));
+  else $('entries').innerHTML = `<p class="small mute">${now ? 'None yet. Yours could be the first.' : 'Nothing to show yet.'}</p>`;
+
+  const old = past.filter(c => c !== cur);
+  if (old.length) {
+    $('past-box').hidden = false;
+    for (const c of old) {
+      const sec = document.createElement('section');
+      sec.id = c.id;
+      const e = entriesOf(c);
+      sec.innerHTML = `<h3 class="h3">${esc(c.title)} <span class="small mute">${day(c.starts)} - ${day(c.ends)} · ${e.length} drawing${e.length === 1 ? '' : 's'}</span></h3>
+        <p class="small mute" style="margin-top:4px">${esc(c.theme)}</p><div class="feed entries"></div>`;
+      const win = e.filter(a => winners.has(a.id)), rest = e.filter(a => !winners.has(a.id));
+      sec.querySelector('.feed').replaceChildren(...[...win, ...rest].map(cardWithHeart));
+      $('past').append(sec);
+    }
+  }
+  if (window.GeedoHearts) GeedoHearts.fill();
+})();
+</script>
+</body>
+</html>

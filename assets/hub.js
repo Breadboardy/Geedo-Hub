@@ -120,9 +120,10 @@ async function logout() { try { await call('POST', '/logout', {}, true); } catch
 async function password(old, next) { const s = read(); if (!s) throw new HubError('sign-in'); await call('POST', '/password', { key: await stretch(s.name, old), next: await stretch(s.name, next) }, true); }
 async function remove(pass) { const s = read(); if (!s) throw new HubError('sign-in'); await call('POST', '/delete', { key: await stretch(s.name, pass) }, true); keep(null); }
 const free = name => call('GET', '/maker?name=' + encodeURIComponent(cleanName(name)));
-async function publish({ name, bytes, remix_of }) {
+async function publish({ name, bytes, remix_of, challenge }) {
   const body = { name: String(name || '').trim(), rules: true, bin: base64(bytes) };
   if (remix_of) body.remix_of = remix_of;
+  if (challenge) body.challenge = challenge;
   return call('POST', '/publish', body, true);
 }
 const mine = async () => (await call('GET', '/mine', undefined, true)).items;

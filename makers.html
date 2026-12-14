@@ -60,6 +60,7 @@
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
       <a href="code.html">Code</a>
       <a href="rush.html">Levels</a>
@@ -83,6 +84,7 @@
 
   host.replaceChildren();
   const makers = G.makers(all.anims.filter(a => !G.isSystem(a)));
+  const { winners } = await G.challenges();
   for (const m of makers) {
     const el = document.createElement('a');
     el.className = 'person' + (m.official ? ' official' : '');
@@ -95,6 +97,8 @@
     el.querySelector('h3').textContent = m.name;
     if (m.official) el.querySelector('h3').insertAdjacentHTML('beforeend', ' <span class="tag blue">official</span>');
     el.querySelector('.sub').textContent = m.official ? 'Built into every Geedo' : `${m.count} animation${m.count === 1 ? '' : 's'}`;
+    const won = G.badges(m, winners);
+    if (won.length) el.querySelector('.sub').after(G.badgeRow(won));
     host.append(el);
     const mini = el.querySelector('.mini');
     for (const a of G.newest(m.anims).slice(0, 3)) {

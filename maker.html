@@ -60,6 +60,7 @@
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
       <a href="code.html">Code</a>
       <a href="rush.html">Levels</a>
@@ -101,6 +102,10 @@
   $('sub').textContent = `${mine.length} animation${mine.length === 1 ? '' : 's'}`
     + (packs.size ? ` · ${packs.size} pack${packs.size === 1 ? '' : 's'}` : '');
   $('feed').replaceChildren(...G.newest(mine).map(a => G.card(a)));
+  // (v2) what they have earned, from what they have made
+  const { winners } = await G.challenges();
+  const b = G.badges({ name, anims: mine, official: name === G.OFFICIAL }, winners);
+  if (b.length) $('sub').after(G.badgeRow(b));
 })();
 </script>
 </body>

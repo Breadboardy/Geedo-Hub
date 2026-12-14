@@ -322,6 +322,50 @@ function makers(anims){
     .sort((x, y) => (y.official - x.official) || y.count - x.count || x.name.localeCompare(y.name));
 }
 const makerHref = name => `maker.html?name=${encodeURIComponent(name)}`;
+
+/* A maker's badges: earned by what they have made, so there is nothing to
+   keep but the animations themselves. `winners` is the set of animation ids
+   picked in a drawing challenge (animations/challenges.json). The team's
+   own work has none - they are for the people drawing for him. */
+const BADGES = [
+  ['first',   '✎', 'First drawing',    'Their first animation is on the Hub'],
+  ['five',    '★', 'Five drawings',    'Five animations on the Hub'],
+  ['ten',     '★★', 'Ten drawings',    'Ten animations on the Hub'],
+  ['remix',   '⟲', 'Remixer',          'Made something new from somebody else\'s animation'],
+  ['entered', '❄', 'Challenge entry',  'Drew for a drawing challenge'],
+  ['winner',  '♛', 'Challenge winner', 'Picked as the best of a drawing challenge'],
+];
+function badges(m, winners = new Set()){
+  if (!m || m.official) return [];
+  const a = m.anims || [], have = new Set();
+  if (a.length >= 1) have.add('first');
+  if (a.length >= 5) have.add('five');
+  if (a.length >= 10) have.add('ten');
+  if (a.some(x => x.remix_of)) have.add('remix');
+  if (a.some(x => x.challenge)) have.add('entered');
+  if (a.some(x => winners.has(x.id))) have.add('winner');
+  if (have.has('ten')) have.delete('five');
+  return BADGES.filter(b => have.has(b[0])).map(([key, icon, label, title]) => ({ key, icon, label, title }));
+}
+function badgeRow(list){
+  const row = document.createElement('div');
+  row.className = 'badges';
+  for (const b of list){
+    const el = document.createElement('span');
+    el.className = 'badge ' + b.key; el.title = b.title;
+    el.textContent = `${b.icon} ${b.label}`;
+    row.append(el);
+  }
+  return row;
+}
+// The challenges, and the ids of their winners.
+async function challenges(){
+  try {
+    const j = await (await fetch(ROOT + 'animations/challenges.json', { cache: 'no-cache' })).json();
+    const list = Array.isArray(j.challenges) ? j.challenges : [];
+    return { list, winners: new Set(list.map(c => c.winner).filter(Boolean)) };
+  } catch (e) { return { list: [], winners: new Set() }; }
+}
 const initial = name => (name || '?').trim().charAt(0);
 
 /* ---- a card: one animation on a page ---------------------------------------
@@ -473,5 +517,6 @@ try { motion(); } catch (e) { document.documentElement.classList.remove('motion'
 
 window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT,
                  all, isSystem, newest, ago, datestr, isNew, kb, param, makers, makerHref, initial, card, bigScreen,
+                 badges, badgeRow, challenges,
                  OFFICIAL, official };
 })();

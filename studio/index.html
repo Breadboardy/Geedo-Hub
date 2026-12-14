@@ -543,6 +543,7 @@
       <label class="chk"><input type="checkbox" class="rule"> I drew this myself. It's not a character from a game, a film or a show.</label>
       <label class="chk"><input type="checkbox" class="rule"> It's kind. Nothing rude, mean or scary; kids watch these screens.</label>
       <label class="chk"><input type="checkbox" class="rule"> I know a person looks at it first and might say no.</label>
+      <label class="chk" id="pubChalRow" hidden><input type="checkbox" id="pubChal"> Enter it in the drawing challenge: <b id="pubChalName"></b></label>
       <div id="pubHand">
         <div class="step" id="pubStep1"><span class="n">1</span><div><h3>Save the file</h3>
           <p>Your animation as a <code>.geedo.json</code> file, ready to hand in.</p>
@@ -1102,6 +1103,7 @@ function pubShow(mode){
   $('pubNeed').hidden=mode!=='need';$('pubForm').hidden=mode!=='hand'&&mode!=='go';$('pubDone').hidden=mode!=='done';
   $('pubHand').hidden=mode!=='hand';$('pubMakerRow').hidden=mode!=='hand';$('pubByRow').hidden=mode!=='go';$('pubSend').hidden=mode!=='go';
   $('pubErr').hidden=true;
+  $('pubChalRow').hidden=mode!=='go'||!CHALLENGE;      // a challenge entry needs the account (the GitHub form cannot carry it)
   $('pubIntro').textContent=mode==='go'
     ?'A person looks at every animation before it goes out to the robots. Yours waits for that look, and you are told either way.'
     :'A person looks at every animation before it goes out to the robots, so publishing is two steps: save the file, then hand it in. It takes a minute, and you are told either way.';
@@ -1132,7 +1134,7 @@ async function pubSend(){
   const name=$('pubName').value.trim(),btn=$('pubSend'),err=$('pubErr');
   err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
   try{
-    await Hub.publish({name,bytes:encodeGda2(),remix_of:REMIX_OF});
+    await Hub.publish({name,bytes:encodeGda2(),remix_of:REMIX_OF,challenge:($('pubChal').checked&&CHALLENGE)?CHALLENGE.id:''});
     $('projName').value=name;pubShow('done');
   }catch(e){
     if(e.code==='sign-in'){pubShow('need');return}
@@ -1351,6 +1353,21 @@ $('btnCommunity').onclick=openCommunity;
    by the site's decoder; what lands on the canvas is exactly what the robot
    shows. The project remembers what it started from, so the Hub can say so. */
 let REMIX_OF='';
+// The drawing challenge going on now (animations/challenges.json), if any:
+// Publish offers to enter it - ticked already when the Studio was opened
+// from the challenge page (?challenge=<id>).
+let CHALLENGE=null;
+(async()=>{
+  try{
+    const j=await (await fetch('../animations/challenges.json',{cache:'no-cache'})).json();
+    const today=new Date().toISOString().slice(0,10);
+    CHALLENGE=(j.challenges||[]).find(c=>c.starts<=today&&today<=c.ends)||null;
+  }catch(e){}
+  if(!CHALLENGE)return;
+  $('pubChalName').textContent=CHALLENGE.title;
+  $('pubChalRow').hidden=pubMode!=='go';
+  if(new URLSearchParams(location.search).get('challenge')===CHALLENGE.id)$('pubChal').checked=true;
+})();
 async function openAnim(file,id){
   const drawn=frames.length>1||frames[0].pixels.some(v=>v);
   if(drawn&&!confirm('Open it here? The drawing you have now is replaced - save it first if you want to keep it.'))return false;

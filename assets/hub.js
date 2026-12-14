@@ -33,6 +33,11 @@
      publish({ name, bytes, remix_of })  -> { id }       bytes: the robot's file, as the Studio exports it
      mine()                      -> [{ id, name, at, state, note, anim, frames, fps }]
      withdraw(id)
+     shop()                      -> { mode: 'test'|'closed', packs: [{ pack, in_stock }] }   (no sign-in needed)
+     order(pack)                 -> { order: { id, pack, code, at, paid } }   test shop: no money, one a pack an account
+     orders()                    -> [{ id, pack, code, at, paid }]
+     hearts(ids)                 -> { hearts: { id: n }, mine: [id] }          (signed in: which are yours)
+     heart(anim, on)             -> { anim, hearts, on }
      say(error)                  a sentence for a person, for anything thrown here            */
 (() => {
 'use strict';
@@ -122,6 +127,12 @@ async function publish({ name, bytes, remix_of }) {
 }
 const mine = async () => (await call('GET', '/mine', undefined, true)).items;
 const withdraw = id => call('POST', '/withdraw', { id }, true);
+// The test shop (no money) and hearts.
+const shop = () => call('GET', '/shop', undefined, false);
+const order = pack => call('POST', '/shop/order', { pack }, true);
+const orders = async () => (await call('GET', '/shop/orders', undefined, true)).orders;
+const hearts = ids => call('GET', '/hearts?ids=' + encodeURIComponent(ids.join(',')), undefined, !!read());
+const heart = (anim, on) => call('POST', '/heart', { anim, on: on !== false }, true);
 // Is the session still good? (Signs out here if the server says it is not.)
 async function check() { if (!read() || !api) return null; try { const j = await call('GET', '/me', undefined, true); return { name: j.name, waiting: j.waiting, room: j.room }; } catch (e) { return e.code === 'offline' ? who() : null; } }
 
@@ -154,11 +165,14 @@ function say(e) {
     case 'banned':           return 'This account has been switched off. Ask on the Discord if that looks like a mistake.';
     case 'sign-in':          return 'Sign in again.';
     case 'not-waiting':      return 'That one has already been looked at.';
+    case 'sold-out':         return 'That pack has sold out for now. Try again another day.';
+    case 'shop-closed':      return 'The shop is closed for now.';
     default:                 return 'The Hub’s server is having a moment. Try again in a little while.';
   }
 }
 
 window.GeedoHub = { ready, on: () => !!api, who, check, changed: fn => { listeners.add(fn); return () => listeners.delete(fn); },
                     signup, login, reset, logout, password, remove, free, publish, mine, withdraw, say,
+                    shop, order, orders, hearts, heart,
                     goodName, cleanName, makerKey, root: ROOT };
 })();

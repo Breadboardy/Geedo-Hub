@@ -106,6 +106,10 @@
 <script src="assets/geedo.js"></script>
 <script>
 const codeInput=document.getElementById('code');
+// A code handed over from the shop or a gift card (#code=...): after the #,
+// so it is never sent to any server, and taken off the address at once.
+(()=>{const c=new URLSearchParams(location.hash.slice(1)).get('code');
+  if(c){codeInput.value=c.toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);}})();
 const statusEl=document.getElementById('status');
 const result=document.getElementById('result');
 

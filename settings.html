@@ -245,6 +245,13 @@ html.locked,html.locked body{overflow:hidden}
 @media (max-width:819px){.hero{background:radial-gradient(70% 34% at 50% 24%,#1c1c1c 0%,#0b0b0b 52%,#000 84%)}}
 @media (max-width:700px){.hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.picks{columns:1}}
 @media (prefers-reduced-motion:reduce){.focus .veil,.sheet,.fback,.him .hd,.him .hd.on,.spot .xr{transition:none}}
+  /* v59-v90 cards */
+  .card.needs{opacity:.55}
+  .bag{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .bag li{border:1.5px dashed var(--line-bright);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;gap:2px}
+  .bag li b{font-size:14px;text-transform:capitalize}
+  .bag li span{color:var(--mute)}
+  .bag li.got{border-style:solid;background:var(--bg-soft)}
 </style>
 </head>
 <body>
@@ -348,6 +355,57 @@ html.locked,html.locked body{overflow:hidden}
           <span id="bed-say"></span></div></div>
         <div class="opt"><div class="g"><div class="k">Where he lives</div><b>His time zone</b><span>So mornings are mornings and nights are quiet.</span>
           <select class="field" id="tz" aria-label="Time zone" style="margin-top:8px"></select><span id="tz-say"></span></div></div>
+      </article>
+
+      <article class="card" id="c-helper">
+        <div class="k">Timers, alarms, reminders</div><h2>He keeps time for you</h2>
+        <p>A timer or an alarm rings for a minute or until you tap him, even at night. A reminder is a gentle chime by day.</p>
+        <div class="row" style="margin-top:10px;gap:8px"><input class="field" id="tm-min" type="number" min="1" max="600" value="25" aria-label="Timer minutes" style="width:5.5em">
+          <span style="color:var(--mute);font-size:13px">min</span><input class="field" id="tm-label" maxlength="12" placeholder="tea" aria-label="What for" style="flex:1;min-width:6em">
+          <button class="btn sm" id="tm-go">Start a timer</button></div>
+        <div class="row" style="margin-top:8px;gap:8px"><input class="field" id="al-time" type="time" value="07:30" aria-label="Alarm time" style="width:auto">
+          <select class="field" id="al-days" aria-label="Which days" style="width:auto"><option value="daily">every day</option><option value="weekdays">weekdays</option><option value="weekends">weekends</option><option value="once">once</option></select>
+          <input class="field" id="al-label" maxlength="12" placeholder="wake up" aria-label="What for" style="flex:1;min-width:6em"><button class="btn sm" id="al-go">Set an alarm</button></div>
+        <div class="row" style="margin-top:8px;gap:8px"><span style="color:var(--mute);font-size:13px">every</span><input class="field" id="rm-min" type="number" min="15" max="600" value="60" aria-label="Reminder every so many minutes" style="width:5.5em">
+          <span style="color:var(--mute);font-size:13px">min</span><input class="field" id="rm-label" maxlength="12" placeholder="drink water" aria-label="What to remind" style="flex:1;min-width:6em"><button class="btn sm" id="rm-go">Remind me</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm ghost" id="tm-off">Timers off</button><button class="btn sm ghost" id="al-off">Alarms off</button><button class="btn sm ghost" id="rm-off">Reminders off</button></div>
+        <p id="hp-say"></p>
+      </article>
+
+      <article class="card" id="c-days">
+        <div class="k">His days</div><h2>Birthdays and holidays</h2>
+        <p>On his birthday and on holidays his good morning is that day's, and little things drift around his eyes.</p>
+        <div class="row" style="margin-top:10px;gap:8px"><span style="font-size:13.5px">His birthday</span><input class="field" id="bd-date" type="date" aria-label="His birthday" style="width:auto"><button class="btn sm" id="bd-go">Save</button></div>
+        <div class="opt" style="margin-top:10px"><div class="g"><div class="k">Holidays</div><b>His days in the year</b><span>New Year, Valentine's, Halloween, Christmas.</span></div>
+          <button class="sw" id="hol" role="switch" aria-checked="true" aria-label="Holidays"></button></div>
+        <div class="row" style="gap:8px"><select class="field" id="hol-try" aria-label="A day to try" style="width:auto"><option value="halloween">Halloween</option><option value="christmas">Christmas</option><option value="valentines">Valentine's</option><option value="new-year">New Year</option><option value="birthday">his birthday</option></select>
+          <button class="btn sm" id="hol-go">Show it for a minute</button></div>
+        <p id="days-say"></p>
+      </article>
+
+      <article class="card" id="c-moves">
+        <div class="k">Play with him</div><h2>Moves and voice</h2>
+        <p>Make him move, or say something in his beepy voice.</p>
+        <div class="row" style="margin-top:10px;gap:6px" id="mv-row"></div>
+        <div class="row" style="margin-top:8px;gap:6px" id="vc-row"></div>
+        <p id="mv-say"></p>
+      </article>
+
+      <article class="card" id="c-motion">
+        <div class="k">Motion sensor</div><h2>Tap him, tilt him, pick him up</h2>
+        <p>On board rev 4.6 and newer: a tap jolts him a bit, a double tap wakes him from a nap, picked up he is surprised, shaken he is dizzy, and tilted his eyes slide downhill. <span id="mo-say"></span></p>
+        <div class="opt" style="margin-top:6px"><div class="g"><div class="k">Reacting</div><b>He feels what happens to him</b></div>
+          <button class="sw" id="mo-on" role="switch" aria-checked="true" aria-label="Motion reactions"></button></div>
+        <div class="g" style="margin-top:6px"><div class="k">How hard a tap must be</div>
+          <input class="range" type="range" id="mo-ths" min="500" max="3500" step="250" value="1250" aria-label="Tap strength"></div>
+        <div class="row" style="justify-content:space-between;font-size:12px;color:var(--dim)"><span>a gentle tap</span><span>a firm one</span></div>
+        <div class="row"><button class="btn sm ghost" id="mo-flip">His eyes slide uphill? Turn it round</button></div>
+      </article>
+
+      <article class="card" id="c-bag">
+        <div class="k">His backpack</div><h2>Snacks he has found</h2>
+        <p id="bag-say">Eight snacks hide in his backpack. Each one is found by doing something with him.</p>
+        <ul class="bag" id="bag-list"></ul>
       </article>
 
       <article class="card" id="c-findme">
@@ -507,7 +565,7 @@ class Demo {
   constructor() {
     this.isDemo = true;
     const now = Math.floor(Date.now() / 1000), trouble = location.hash === '#demo-wifi', hot = location.hash === '#demo-hot';
-    this.s = { id: 'DEMO01', fw: 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
+    this.s = { id: 'DEMO01', fw: location.hash === '#demo-v90' ? 90 : 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
                mood: 70, build: 'normal', reset: 'power-on', up: 900, ble: 'advertising', skips: new Map(), packList: [], bed: 22, wake: 7, name: '',
                wifi: trouble ? 'not-found' : 'resting', net: 'Aardvark', synced: String(trouble ? now - 3 * 86400 - 600 : now - 600),
                ota: trouble ? 'failed:40:W40960' : 'none',
@@ -577,6 +635,17 @@ class Demo {
                            `GEEDO END CHECK ${s.heat === 'ok' && s.pins === 'ok' ? 'ok' : 'look'}`]; break;
       case 'RADIO': out = ['GEEDO OK RADIO on 192.168.1.42']; break;
       case 'OFF': out = ['GEEDO OK OFF']; break;
+      // v59-v90, for the cards that drive them (#demo-v90 shows them)
+      case 'TIMER': out = [arg === 'off' ? 'GEEDO OK TIMER off' : `GEEDO OK TIMER ${rest[0]}:00 ${rest.slice(1).join(' ')}`.trim()]; break;
+      case 'ALARM': out = [arg === 'off' ? 'GEEDO OK ALARM none' : `GEEDO OK ALARM ${arg}`]; break;
+      case 'REMIND': out = [arg === 'off' ? 'GEEDO OK REMIND none' : `GEEDO OK REMIND ${arg} (in ${rest[0]})`]; break;
+      case 'BIRTHDAY': if (arg) s.bday = arg; out = [`GEEDO OK BIRTHDAY ${s.bday || '-'}`]; break;
+      case 'HOLIDAYS': if (rest[0] === 'on' || rest[0] === 'off') s.hol = rest[0]; out = [`GEEDO OK HOLIDAYS ${s.hol || 'on'} today=${rest[0] === 'try' ? rest[1] : 'none'}`]; break;
+      case 'MOVE': out = [`GEEDO OK MOVE ${arg}`]; break;
+      case 'SAY': out = [`GEEDO OK SAY ${arg}`]; break;
+      case 'MOTION': if (rest[0] === 'on' || rest[0] === 'off') s.motion = rest[0]; if (rest[0] === 'ths') s.ths = +rest[1]; if (rest[0] === 'flip') s.flip = !s.flip;
+        out = [`GEEDO OK MOTION ${s.motion || 'on'} ths=${s.ths || 1250} flip=${s.flip ? 1 : 0} x=-30 y=984 z=170 tilt=0 taps=12 lifts=3 shakes=1`]; break;
+      case 'BAG': out = ['GEEDO BAG 2/8 found=COOKIE,COCOA']; break;
       default: out = ['GEEDO ERR ' + verb + ' unknown'];
     }
     for (const l of out) say(l, true);
@@ -845,6 +914,69 @@ $('find-me').onclick = e => act(e.target, async () => {
 });
 $('lowpower').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') === 'false'; act(sw, () => robot.ask('LOWPOWER ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) LOWPOWER/)); };
 
+
+// ---- v59-v90 by buttons: timers, alarms, reminders, his days, moves and voice, the motion sensor, his backpack
+const need = (min, card) => { const el = $(card); if (!el) return false; const okv = fw() >= min; el.classList.toggle('needs', !okv);
+  el.querySelectorAll('button,input,select').forEach(x => x.disabled = !okv); if (!okv) el.title = `needs firmware v${min}`; return okv; };
+const sayIn = (id, out, good) => { $(id).textContent = ok(out) ? good(last(out)) : GeedoLink.why(last(out)); };
+const word = v => String(v || '').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 12);
+$('tm-go').onclick = e => act(e.target, async () => { const m = Math.max(1, Math.min(600, +$('tm-min').value || 25)); const out = await robot.ask(`TIMER ${m}${word($('tm-label').value) ? ' ' + word($('tm-label').value) : ''}`, /^GEEDO (OK|ERR) TIMER/); sayIn('hp-say', out, () => `A ${m}-minute timer is going.`); });
+$('tm-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('TIMER off', /^GEEDO (OK|ERR) TIMER/), () => 'Timers off.'));
+$('al-go').onclick = e => act(e.target, async () => { const t = $('al-time').value || '07:30'; const out = await robot.ask(`ALARM ${t} ${$('al-days').value}${word($('al-label').value) ? ' ' + word($('al-label').value) : ''}`, /^GEEDO (OK|ERR) ALARM/); sayIn('hp-say', out, () => `Alarm set for ${t}, ${$('al-days').selectedOptions[0].textContent}.`); });
+$('al-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('ALARM off', /^GEEDO (OK|ERR) ALARM/), () => 'Alarms off.'));
+$('rm-go').onclick = e => act(e.target, async () => { const m = Math.max(15, Math.min(600, +$('rm-min').value || 60)); const w = word($('rm-label').value) || 'drink water'; const out = await robot.ask(`REMIND ${m} ${w}`, /^GEEDO (OK|ERR) REMIND/); sayIn('hp-say', out, () => `Every ${m} minutes, by day: "${w}!"`); });
+$('rm-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('REMIND off', /^GEEDO (OK|ERR) REMIND/), () => 'Reminders off.'));
+$('bd-go').onclick = e => act(e.target, async () => { const d = $('bd-date').value; if (!d) { $('days-say').textContent = 'Pick a day first.'; return; }
+  sayIn('days-say', await robot.ask('BIRTHDAY ' + d.slice(5), /^GEEDO (OK|ERR) BIRTHDAY/), () => 'Saved: he will know when it is.'); });
+$('hol').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, async () => { const out = await robot.ask('HOLIDAYS ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) HOLIDAYS/); if (ok(out)) sw.setAttribute('aria-checked', to); }); };
+$('hol-go').onclick = e => act(e.target, async () => sayIn('days-say', await robot.ask('HOLIDAYS try ' + $('hol-try').value, /^GEEDO (OK|ERR) HOLIDAYS/), () => 'Look at him: it is ' + $('hol-try').selectedOptions[0].textContent + ' for a minute.'));
+for (const [m, label] of [['hop', 'Hop'], ['nod', 'Nod'], ['shake', 'Shake'], ['bounce', 'Bounce'], ['wobble', 'Wobble'], ['lean', 'Lean'], ['shiver', 'Shiver'], ['droop', 'Droop'], ['jolt', 'Jolt']]) {
+  const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = label; b.dataset.mv = m;
+  b.onclick = () => act(b, async () => { const out = await robot.ask('MOVE ' + m, /^GEEDO (OK|ERR) MOVE/); if (!ok(out)) $('mv-say').textContent = GeedoLink.why(last(out)); });
+  $('mv-row').append(b);
+}
+for (const [v, label] of [['hello', 'Hello'], ['happy', 'Happy'], ['excited', 'Excited'], ['curious', 'Curious'], ['sleepy', 'Sleepy'], ['sad', 'Sad'], ['yes', 'Yes'], ['no', 'No']]) {
+  const b = document.createElement('button'); b.className = 'btn sm ghost'; b.textContent = '♪ ' + label;
+  b.onclick = () => act(b, async () => { const out = await robot.ask('SAY ' + v, /^GEEDO (OK|ERR) SAY/); if (!ok(out)) $('mv-say').textContent = GeedoLink.why(last(out)); });
+  $('vc-row').append(b);
+}
+async function readMotion() {
+  if (!need(90, 'c-motion')) return;
+  const out = await robot.ask('MOTION', /^GEEDO (OK|ERR) MOTION/);
+  if (!ok(out)) { $('mo-say').textContent = /no-sensor/.test(last(out)) ? 'His board has no motion sensor (it came in rev 4.6).' : GeedoLink.why(last(out));
+    $('c-motion').querySelectorAll('button,input').forEach(x => x.disabled = true); return; }
+  const l = last(out), num = k => +((l.match(new RegExp(k + '=(-?\\d+)')) || [])[1] || 0);
+  $('mo-on').setAttribute('aria-checked', / on /.test(l + ' ') ? 'true' : 'false');
+  $('mo-ths').value = num('ths') || 1250;
+  $('mo-say').textContent = `So far: ${num('taps')} taps, ${num('lifts')} lifts, ${num('shakes')} shakes.`;
+}
+$('mo-on').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, async () => { await robot.ask('MOTION ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) MOTION/); await readMotion(); }); };
+$('mo-ths').onchange = e => act(e.target, async () => { await robot.ask('MOTION ths ' + e.target.value, /^GEEDO (OK|ERR) MOTION/); await readMotion(); });
+$('mo-flip').onclick = e => act(e.target, async () => { await robot.ask('MOTION flip', /^GEEDO (OK|ERR) MOTION/); await readMotion(); $('mo-say').textContent += ' Turned round: tilt him to check.'; });
+const SNACKS = [['COOKIE', 'Pet me 2000 times'], ['TACO', 'Score 600 in Desk Dash'], ['DONUT', 'Score 60 in Desk Copter'], ['WATERMELON', 'Finish all my Desk Rush levels'],
+  ['ICE-CREAM', 'Beat Stapler Jaws with no crash'], ['LOLLIPOP', 'Score 300 in Desk Dash on Halloween'], ['COCOA', 'Become my best friend'], ['CAKE', 'Be my friend for a whole year']];
+async function readBag() {
+  if (!need(89, 'c-bag')) return;
+  const out = await robot.ask('BAG', /^GEEDO (BAG|ERR BAG)/);
+  const l = last(out), found = new Set(((l.match(/(?:found|new)=(\S+)/) || [])[1] || '').split(',').filter(Boolean));
+  for (const m of l.matchAll(/(?:found|new)=(\S+)/g)) m[1].split(',').forEach(x => found.add(x));
+  $('bag-say').textContent = `${found.size} of ${SNACKS.length} found. Found ones he eats now and then; the others are a clue.`;
+  $('bag-list').replaceChildren(...SNACKS.map(([n, clue]) => { const li = document.createElement('li'); const got = found.has(n);
+    li.className = got ? 'got' : ''; li.innerHTML = got ? `<b>${n.replace('-', ' ').toLowerCase()}</b><span>found</span>` : `<b>?</b><span></span>`;
+    if (!got) li.querySelector('span').textContent = clue; return li; }));
+}
+async function readDays() {
+  if (!need(59, 'c-days')) return;
+  const h = await robot.ask('HOLIDAYS', /^GEEDO (OK|ERR) HOLIDAYS/);
+  if (ok(h)) $('hol').setAttribute('aria-checked', / on /.test(last(h) + ' ') ? 'true' : 'false');
+}
+async function readMore() {
+  need(59, 'c-helper'); need(59, 'c-moves');
+  try { await readDays(); } catch (e) {}
+  try { await readMotion(); } catch (e) {}
+  try { await readBag(); } catch (e) {}
+}
+
 // ---- where he lives
 const ZONES = [['pacific', 'Pacific (Los Angeles, Vancouver)'], ['mountain', 'Mountain (Denver)'], ['arizona', 'Arizona'], ['central', 'Central (Chicago, Mexico City)'],
   ['eastern', 'Eastern (New York, Toronto)'], ['alaska', 'Alaska'], ['hawaii', 'Hawaii'], ['uk', 'United Kingdom'], ['ireland', 'Ireland'],
@@ -1090,7 +1222,7 @@ async function greet(r, demo) {
     if (r.onGone !== undefined) r.onGone = () => gone();
     if (!demo) spin.twirl();
     drawWaiting();
-    await Promise.all([loadKinds(), readMood(), readTz(), readBedtime(), readName(), listPacks(), checkUpdate()]);
+    await Promise.all([loadKinds(), readMood(), readTz(), readBedtime(), readName(), listPacks(), checkUpdate(), readMore()]);
   } catch (e) {
     state.textContent = why(e);
     try { await r.close(); } catch (_) {}
@@ -1367,11 +1499,11 @@ const menu = (() => {
     all: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
   };
   const PARTS = {
-    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-kinds', 'c-packs'],
+    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-moves', 'c-bag', 'c-kinds', 'c-packs'],
               about: 'His eyes or a Doodle, how he feels, and every scene he plays, on 128 by 64 glowing pixels.', does: 'switch his face, set his mood and choose his scenes' },
-    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-focus'],
+    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-motion', 'c-focus'],
               about: 'A tap pets him. From here you can send him to sleep, wake him, or switch him off.', does: 'send him to sleep, wake him or switch him off' },
-    buzzer: { chip: 'Sound', k: 'His speaker', t: 'Sound and his clock', cards: ['c-sound', 'c-findme'],
+    buzzer: { chip: 'Sound', k: 'His speaker', t: 'Sound and his clock', cards: ['c-sound', 'c-helper', 'c-days', 'c-findme'],
               about: 'His beeps and songs, and the clock that tells him when it is night.', does: 'quieten him and set his clock' },
     wifi:   { chip: 'WiFi', k: 'His radio', t: 'WiFi and his own page', cards: ['c-wifi', 'c-page'],
               about: 'The network he checks in on for new scenes, and the page he serves on it.', does: 'change his WiFi and open his own page' },
@@ -1504,7 +1636,7 @@ $('demo').onclick = async () => {
   await greet(new Demo(), true);
 };
 const known = GeedoLink.supported ? await GeedoLink.known() : [];
-if (/^#demo(-wifi|-hot)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button
+if (/^#demo(-wifi|-hot|-v90)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button; #demo-v90: the newest cards
 else if (known.length) await greet(known[0], false);
 else if (GeedoLink.supported || GeedoBle.supported) state.textContent = 'Find him, then tap any part of him.';
 })();

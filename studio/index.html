@@ -248,6 +248,7 @@
     .tiny .lead{margin:18px 0 28px}
     .tiny-foot{display:block}
   }
+#btnLive.on{background:#1a7f37;color:#fff;border-color:#1a7f37}
 </style>
 </head>
 <body>
@@ -290,6 +291,7 @@
     <span class="pill" id="statusPill">1 frame · 8 fps</span>
     <div class="group">
       <button id="btnExport" class="ghost">Export</button>
+      <button id="btnLive" class="ghost" title="Show what you draw on his screen as you draw it (his cable, Chrome or Edge)">Live on Geedo</button>
       <button id="btnSend">Try on Geedo</button>
       <button id="btnPublish" class="primary">Publish</button>
       <button id="btnAccount" class="ghost" hidden>Sign in</button>
@@ -707,6 +709,7 @@ function pix(x,y){return curFrame().pixels[y*W+x]}
 function setPix(x,y,c){if(x<0||y<0||x>=W||y>=H)return;curFrame().pixels[y*W+x]=c}
 
 function renderCanvas(){
+  liveNote();
   ctx.clearRect(0,0,W,H);
   const img=ctx.createImageData(W,H),p=curFrame().pixels;
   for(let i=0;i<W*H;i++){const v=p[i]?255:0;img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}
@@ -1042,6 +1045,41 @@ async function doSend(){
       :'He said no: '+m+'.';
   }finally{go.disabled=false;if(link){try{await link.close()}catch(e){}}}
 }
+
+/* -------- live on his screen (FRAME, firmware v31 and newer) --------
+   The frame being drawn, on his real screen as it is drawn: FRAME <base64 of
+   his 1024-byte page>, his ACK before the next, a fresh copy every 1.5 s so he
+   keeps it up (he holds a frame 3 s), and DONE to give him his face back.
+   He applies his own flash rule to it, live: a frame that would make his
+   screen strobe is not drawn, and he says so. */
+let live=null,liveBusy=false,liveDirty=false,liveAt=0,liveTold=false;
+function liveNote(){if(live)liveDirty=true}
+async function liveToggle(){
+  const btn=document.getElementById('btnLive');
+  if(live){const l=live;live=null;btn.classList.remove('on');btn.textContent='Live on Geedo';
+    try{await l.ask('DONE',/^GEEDO (OK|ERR) DONE/,3000)}catch(e){}try{await l.close()}catch(e){};toast('His face is his own again');return}
+  if(!window.GeedoLink||!GeedoLink.supported){toast('Live needs his cable, in Chrome or Edge on a computer');return}
+  let l=null;
+  try{
+    l=(await GeedoLink.known())[0]||await GeedoLink.pick();
+    await l.open();await l.hello();
+    live=l;liveDirty=true;liveTold=false;btn.classList.add('on');btn.textContent='Live: on';
+    toast('Live: what you draw is on his screen');
+  }catch(e){if(l){try{await l.close()}catch(_){}}toast(/No port selected/i.test(e.message||'')?'No Geedo picked':'Could not open his cable: '+(e.message||e))}
+}
+setInterval(async()=>{
+  if(!live||liveBusy)return;
+  if(!liveDirty&&performance.now()-liveAt<1500)return;
+  liveBusy=true;liveDirty=false;liveAt=performance.now();
+  try{
+    const out=await live.ask('FRAME '+GeedoLink.b64(packFrameC(curFrame().pixels)),/^GEEDO (OK|ERR) FRAME/,3000,'FRAME (this frame)');
+    const last=out[out.length-1]||'';
+    if(/too-flashy/.test(last)&&!liveTold){liveTold=true;toast('He would not show that change: it flashes too much at once')}
+  }catch(e){const l=live;live=null;const b=document.getElementById('btnLive');b.classList.remove('on');b.textContent='Live on Geedo';try{if(l)await l.close()}catch(_){}toast('Lost him - Live is off')}
+  liveBusy=false;
+},120);
+document.getElementById('btnLive').onclick=liveToggle;
+addEventListener('beforeunload',()=>{if(live){try{live._send('DONE\n')}catch(e){}}});
 
 /* -------- the robot's flash rule --------
    A big flash is a frame-to-frame swing of more than a quarter of the screen;

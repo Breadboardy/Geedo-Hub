@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help — Geedo</title>
+<meta name="description" content="Quick fixes for Geedo: setting him up, his WiFi, charging, packs and updates.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .qa{display:grid;gap:12px;margin-top:clamp(22px,3vw,34px)}
+  .qa details{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);box-shadow:var(--pencil);padding:16px 20px}
+  .qa details:nth-child(2n){border-radius:var(--wobble-box-2)}
+  .qa summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}
+  .qa summary::before{content:'+';display:inline-block;width:1.2em;font-family:var(--mono);color:var(--mute)}
+  .qa details[open] summary::before{content:'−'}
+  .qa details p,.qa details ul,.qa details table{margin-top:10px;line-height:1.6;max-width:70ch}
+  .qa table{border-collapse:collapse;font-size:14px}
+  .qa td{padding:5px 12px 5px 0;vertical-align:top}
+  .qa code{font-family:var(--mono);font-size:.92em}
+  .ver{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin-top:clamp(22px,3vw,30px)}
+  .ver h2{font-size:22px;letter-spacing:-.02em}
+  .ver .when{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ver ul{margin:10px 0 0;padding-left:1.1em;line-height:1.65;max-width:72ch}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <h1 class="h1">Help</h1>
+  <p class="lead" style="margin-top:14px">Something not working? Most things have a quick fix. Tap a question to open it.</p>
+
+  <h2 class="h2" style="margin-top:clamp(30px,4vw,44px)">Setting him up</h2>
+  <div class="qa">
+    <details><summary>The camera does not offer to join from the QR code</summary>
+      <p>Get a little closer, about a hand's width away, and hold still: the code is small. Or join <b>GEEDO-Setup</b> from your phone's WiFi list. Some phones hide networks with no internet, so turn WiFi off and on again, or look in the full list. His setup network stays open while a phone is on it and for ten minutes after; switch him off and on to open it again.</p></details>
+    <details><summary>The setup page does not open</summary>
+      <p>Type <b>192.168.4.1</b> into your browser's address bar, not a search box. If it still will not load, your phone is probably sending it over mobile data: turn mobile data off for a minute and try again. His screen says this too.</p></details>
+    <details><summary>He says the WiFi password is wrong</summary>
+      <p>Type it again on the same page: you do not have to start over. Passwords are at least 8 characters, and capital letters matter.</p></details>
+    <details><summary>He joined before, but not since the WiFi password changed</summary>
+      <p>Give him the new one on <a href="settings.html">My Geedo</a>, over his USB cable: WiFi, then the network and its password.</p></details>
+  </div>
+
+  <h2 class="h2" style="margin-top:clamp(30px,4vw,44px)">Day to day</h2>
+  <div class="qa">
+    <details><summary>His screen says <code>Fetch FAILED</code> or <code>check HUB</code></summary>
+      <p>He is on your WiFi but cannot reach the Hub. Usually the internet is down, or the network has a login page (a school, a café, a hotel), which blocks him. He needs an ordinary home network. He keeps trying by himself.</p></details>
+    <details><summary>His screen is blank or frozen</summary>
+      <p>Switch him off and on: hold his button ten seconds, let go at <b>NIGHT NIGHT</b>, then tap him awake. Nothing he has is lost.</p></details>
+    <details><summary>How do I open his menu, or play a game?</summary>
+      <p>Double-tap his button for his menu. Tap for the next card, and hold until the bar fills to pick one. Pet him for about five seconds, take your hand away, and he asks <b>Wanna play?</b>: click once to play.</p></details>
+    <details><summary>He is not charging</summary>
+      <p>Use a USB-C cable, in a phone charger or a computer. His charge light glows while he charges and goes out when he is full.</p></details>
+    <details><summary>He is too quiet, or too loud</summary>
+      <p>On <a href="settings.html">My Geedo</a>: Sound, then Volume. He is quiet by himself at night, and you can set when his night starts.</p></details>
+  </div>
+
+  <h2 class="h2" style="margin-top:clamp(30px,4vw,44px)">Packs, codes and the shop</h2>
+  <div class="qa">
+    <details><summary>Where do I type a pack code?</summary>
+      <p>On <a href="unlock.html">Redeem</a>, or in the Pack code box of his setup page.</p></details>
+    <details><summary>The shop says it is a test</summary>
+      <p>It is: no money is taken while we try it out, and each account can have one code for each pack. Always ask a grown-up before buying anything.</p></details>
+  </div>
+
+  <h2 class="h2" style="margin-top:clamp(30px,4vw,44px)">Updates</h2>
+  <div class="qa">
+    <details><summary>His screen says <code>Update failed</code> with a code</summary>
+      <p>He tried to install an update and something went wrong. He keeps trying by himself, so usually you can just wait. The code says where it broke:</p>
+      <table>
+        <tr><td><code>D404</code></td><td>the update file is not on the server</td></tr>
+        <tr><td><code>D-1</code> or another negative number</td><td>he could not reach the server: a WiFi or internet hiccup</td></tr>
+        <tr><td><code>S…</code></td><td>the server sent an empty file</td></tr>
+        <tr><td><code>F…</code></td><td>no room to get the update ready</td></tr>
+        <tr><td><code>W…</code></td><td>the connection dropped mid-download</td></tr>
+        <tr><td><code>C…</code></td><td>the downloaded file failed its check</td></tr>
+      </table></details>
+    <details><summary>I put my own code on him and want his firmware back</summary>
+      <p>The <a href="flash.html">Firmware page</a> puts his own firmware back over the cable. His animations, WiFi and name stay.</p></details>
+  </div>
+
+  <p class="small mute" style="margin-top:clamp(30px,4vw,44px)">Still stuck? Ask in <b>#support</b> on the <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>, or read the full <a href="GUIDE.md">Guide</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+</body>
+</html>

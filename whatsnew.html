@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's new — Geedo</title>
+<meta name="description" content="What each new version of Geedo's firmware brings, in plain words.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .qa{display:grid;gap:12px;margin-top:clamp(22px,3vw,34px)}
+  .qa details{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);box-shadow:var(--pencil);padding:16px 20px}
+  .qa details:nth-child(2n){border-radius:var(--wobble-box-2)}
+  .qa summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}
+  .qa summary::before{content:'+';display:inline-block;width:1.2em;font-family:var(--mono);color:var(--mute)}
+  .qa details[open] summary::before{content:'−'}
+  .qa details p,.qa details ul,.qa details table{margin-top:10px;line-height:1.6;max-width:70ch}
+  .qa table{border-collapse:collapse;font-size:14px}
+  .qa td{padding:5px 12px 5px 0;vertical-align:top}
+  .qa code{font-family:var(--mono);font-size:.92em}
+  .ver{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin-top:clamp(22px,3vw,30px)}
+  .ver h2{font-size:22px;letter-spacing:-.02em}
+  .ver .when{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ver ul{margin:10px 0 0;padding-left:1.1em;line-height:1.65;max-width:72ch}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <h1 class="h1">What's new</h1>
+  <p class="lead" style="margin-top:14px">What each new version of his firmware brings, in plain words. <a href="settings.html">My Geedo</a> shows which one your Geedo has; a new version reaches him by himself once it is released.</p>
+
+  <section class="ver"><div class="when">v90</div><h2>He feels what happens to him</h2><ul>
+    <li>On boards from rev 4.6, which have a motion sensor: a tap jolts him a bit, a double tap wakes him from a nap, he looks surprised when you pick him up, goes dizzy when you shake him, and his eyes slide downhill when you tilt him.</li>
+    <li>He no longer looks up the weather, so he keeps no location. His weather scenes still play now and then.</li></ul></section>
+
+  <section class="ver"><div class="when">v89</div><h2>A new menu, an easier setup, and a backpack</h2><ul>
+    <li>His menu is wooden signs, each with a picture of what it does.</li>
+    <li>Setting him up: scan a QR code on his screen, then his own page lists your WiFi networks. His screen says how it is going, and a wrong password is just typed again.</li>
+    <li>He says hello with a wave, and once he is online he shows you how his button works.</li>
+    <li>A backpack of eight snacks, each found by doing something with him. Hold one in his menu and he eats it.</li>
+    <li>He chews his food, his eyes react while he is busy, and he hops when he finishes something.</li>
+    <li>New game screens, and three more Desk Rush levels.</li></ul></section>
+
+  <section class="ver"><div class="when">v88</div><h2>His own personality</h2><ul>
+    <li>Every Geedo grows a character of his own that shapes what he likes doing.</li></ul></section>
+
+  <section class="ver"><div class="when">v87</div><h2>His closet</h2><ul>
+    <li>Outfits and accessories for both faces, chosen from his menu and unlocked as you become friends.</li></ul></section>
+
+  <section class="ver"><div class="when">v86</div><h2>Moods</h2><ul>
+    <li>Now and then he is bored, sad or grumpy for a while, and a pet cheers him up.</li></ul></section>
+
+  <section class="ver"><div class="when">v85</div><h2>Desk Rush</h2><ul>
+    <li>A one-button obstacle course along his desk, a level at a time, to a tune. Make your own levels with the <a href="rush.html">level maker</a>.</li></ul></section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+</body>
+</html>

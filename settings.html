@@ -247,11 +247,10 @@ html.locked,html.locked body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.focus .veil,.sheet,.fback,.him .hd,.him .hd.on,.spot .xr{transition:none}}
   /* v59-v90 cards */
   .card.needs{opacity:.55}
-  .bag{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-  .bag li{border:1.5px dashed var(--line-bright);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;gap:2px}
-  .bag li b{font-size:14px;text-transform:capitalize}
-  .bag li span{color:var(--mute)}
-  .bag li.got{border-style:solid;background:var(--bg-soft)}
+  .steps{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+  .steps div{border:1.5px solid var(--line-bright);border-radius:12px;padding:8px 10px;display:grid;gap:2px}
+  .steps b{font-size:20px}
+  .steps span{color:var(--mute);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -404,10 +403,11 @@ html.locked,html.locked body{overflow:hidden}
         <div class="row"><button class="btn sm ghost" id="mo-flip">His eyes slide uphill? Turn it round</button></div>
       </article>
 
-      <article class="card" id="c-bag">
-        <div class="k">His backpack</div><h2>Snacks he has found</h2>
-        <p id="bag-say">Eight snacks hide in his backpack. Each one is found by doing something with him.</p>
-        <ul class="bag" id="bag-list"></ul>
+      <article class="card" id="c-walk">
+        <div class="k">His walks</div><h2>Steps he has counted</h2>
+        <p>On board rev 4.6 and newer: pick <b>WALK</b> in his menu, carry him, and he counts your steps - a cheer every hundred. A click ends the walk. <span id="wk-say"></span></p>
+        <div class="steps"><div><b id="wk-today">-</b><span>today</span></div><div><b id="wk-best">-</b><span>his best day</span></div><div><b id="wk-total">-</b><span>every step</span></div></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm" id="wk-go">Start a walk on his screen</button></div>
       </article>
 
       <article class="card" id="c-findme">
@@ -569,7 +569,7 @@ class Demo {
   constructor() {
     this.isDemo = true;
     const now = Math.floor(Date.now() / 1000), trouble = location.hash === '#demo-wifi', hot = location.hash === '#demo-hot';
-    this.s = { id: 'DEMO01', fw: location.hash === '#demo-v90' ? 90 : 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
+    this.s = { id: 'DEMO01', fw: /^#demo-v9[01]$/.test(location.hash) ? 91 : 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
                mood: 70, build: 'normal', reset: 'power-on', up: 900, ble: 'advertising', skips: new Map(), packList: [], bed: 22, wake: 7, name: '',
                wifi: trouble ? 'not-found' : 'resting', net: 'Aardvark', synced: String(trouble ? now - 3 * 86400 - 600 : now - 600),
                ota: trouble ? 'failed:40:W40960' : 'none',
@@ -641,7 +641,7 @@ class Demo {
                            `GEEDO END CHECK ${s.heat === 'ok' && s.pins === 'ok' ? 'ok' : 'look'}`]; break;
       case 'RADIO': out = ['GEEDO OK RADIO on 192.168.1.42']; break;
       case 'OFF': out = ['GEEDO OK OFF']; break;
-      // v59-v90, for the cards that drive them (#demo-v90 shows them)
+      // v59-v91, for the cards that drive them (#demo-v91 shows them)
       case 'TIMER': out = [arg === 'off' ? 'GEEDO OK TIMER off' : `GEEDO OK TIMER ${rest[0]}:00 ${rest.slice(1).join(' ')}`.trim()]; break;
       case 'ALARM': out = [arg === 'off' ? 'GEEDO OK ALARM none' : `GEEDO OK ALARM ${arg}`]; break;
       case 'REMIND': out = [arg === 'off' ? 'GEEDO OK REMIND none' : `GEEDO OK REMIND ${arg} (in ${rest[0]})`]; break;
@@ -651,7 +651,7 @@ class Demo {
       case 'SAY': out = [`GEEDO OK SAY ${arg}`]; break;
       case 'MOTION': if (rest[0] === 'on' || rest[0] === 'off') s.motion = rest[0]; if (rest[0] === 'ths') s.ths = +rest[1]; if (rest[0] === 'flip') s.flip = !s.flip;
         out = [`GEEDO OK MOTION ${s.motion || 'on'} ths=${s.ths || 1250} flip=${s.flip ? 1 : 0} x=-30 y=984 z=170 tilt=0 taps=12 lifts=3 shakes=1`]; break;
-      case 'BAG': out = ['GEEDO BAG 2/8 found=COOKIE,COCOA']; break;
+      case 'WALK': out = [arg === 'start' ? 'GEEDO OK WALK start' : 'GEEDO OK WALK on=0 steps=0 today=2318 best=6104 total=41275 sensor=1']; break;
       default: out = ['GEEDO ERR ' + verb + ' unknown'];
     }
     for (const l of out) say(l, true);
@@ -925,7 +925,7 @@ $('find-me').onclick = e => act(e.target, async () => {
 $('lowpower').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') === 'false'; act(sw, () => robot.ask('LOWPOWER ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) LOWPOWER/)); };
 
 
-// ---- v59-v90 by buttons: timers, alarms, reminders, his days, moves and voice, the motion sensor, his backpack
+// ---- v59-v91 by buttons: timers, alarms, reminders, his days, moves and voice, the motion sensor, his walks
 const need = (min, card) => { const el = $(card); if (!el) return false; const okv = fw() >= min; el.classList.toggle('needs', !okv);
   el.querySelectorAll('button,input,select').forEach(x => x.disabled = !okv); if (!okv) el.title = `needs firmware v${min}`; return okv; };
 const sayIn = (id, out, good) => { $(id).textContent = ok(out) ? good(last(out)) : GeedoLink.why(last(out)); };
@@ -963,18 +963,18 @@ async function readMotion() {
 $('mo-on').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, async () => { await robot.ask('MOTION ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) MOTION/); await readMotion(); }); };
 $('mo-ths').onchange = e => act(e.target, async () => { await robot.ask('MOTION ths ' + e.target.value, /^GEEDO (OK|ERR) MOTION/); await readMotion(); });
 $('mo-flip').onclick = e => act(e.target, async () => { await robot.ask('MOTION flip', /^GEEDO (OK|ERR) MOTION/); await readMotion(); $('mo-say').textContent += ' Turned round: tilt him to check.'; });
-const SNACKS = [['COOKIE', 'Pet me 2000 times'], ['TACO', 'Score 600 in Desk Dash'], ['DONUT', 'Score 60 in Desk Copter'], ['WATERMELON', 'Finish all my Desk Rush levels'],
-  ['ICE-CREAM', 'Beat Stapler Jaws with no crash'], ['LOLLIPOP', 'Score 300 in Desk Dash on Halloween'], ['COCOA', 'Become my best friend'], ['CAKE', 'Be my friend for a whole year']];
-async function readBag() {
-  if (!need(89, 'c-bag')) return;
-  const out = await robot.ask('BAG', /^GEEDO (BAG|ERR BAG)/);
-  const l = last(out), found = new Set(((l.match(/(?:found|new)=(\S+)/) || [])[1] || '').split(',').filter(Boolean));
-  for (const m of l.matchAll(/(?:found|new)=(\S+)/g)) m[1].split(',').forEach(x => found.add(x));
-  $('bag-say').textContent = `${found.size} of ${SNACKS.length} found. Found ones he eats now and then; the others are a clue.`;
-  $('bag-list').replaceChildren(...SNACKS.map(([n, clue]) => { const li = document.createElement('li'); const got = found.has(n);
-    li.className = got ? 'got' : ''; li.innerHTML = got ? `<b>${n.replace('-', ' ').toLowerCase()}</b><span>found</span>` : `<b>?</b><span></span>`;
-    if (!got) li.querySelector('span').textContent = clue; return li; }));
+async function readWalk() {
+  if (!need(91, 'c-walk')) return;
+  const out = await robot.ask('WALK', /^GEEDO (OK|ERR) WALK/);
+  const l = last(out), num = k => +((l.match(new RegExp(k + '=(\\d+)')) || [])[1] || 0);
+  if (!ok(out)) { $('wk-say').textContent = GeedoLink.why(l); return; }
+  const many = n => n.toLocaleString();
+  $('wk-today').textContent = many(num('today')); $('wk-best').textContent = many(num('best')); $('wk-total').textContent = many(num('total'));
+  if (!num('sensor')) { $('wk-say').textContent = 'His board has no motion sensor (it came in rev 4.6), so he cannot count steps.'; $('wk-go').disabled = true; }
+  else $('wk-say').textContent = num('on') ? `A walk is on: ${many(num('steps'))} steps so far.` : '';
 }
+$('wk-go').onclick = e => act(e.target, async () => { const out = await robot.ask('WALK start', /^GEEDO (OK|ERR) WALK/);
+  $('wk-say').textContent = ok(out) ? 'Look at his screen: carry him and walk. A click ends it.' : GeedoLink.why(last(out)); });
 async function readDays() {
   if (!need(59, 'c-days')) return;
   const h = await robot.ask('HOLIDAYS', /^GEEDO (OK|ERR) HOLIDAYS/);
@@ -984,7 +984,7 @@ async function readMore() {
   need(59, 'c-helper'); need(59, 'c-moves');
   try { await readDays(); } catch (e) {}
   try { await readMotion(); } catch (e) {}
-  try { await readBag(); } catch (e) {}
+  try { await readWalk(); } catch (e) {}
 }
 
 // ---- where he lives
@@ -1509,9 +1509,9 @@ const menu = (() => {
     all: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
   };
   const PARTS = {
-    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-moves', 'c-bag', 'c-kinds', 'c-packs'],
+    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-moves', 'c-kinds', 'c-packs'],
               about: 'His eyes or a Doodle, how he feels, and every scene he plays, on 128 by 64 glowing pixels.', does: 'switch his face, set his mood and choose his scenes' },
-    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-motion', 'c-focus'],
+    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-motion', 'c-walk', 'c-focus'],
               about: 'A tap pets him. From here you can send him to sleep, wake him, or switch him off.', does: 'send him to sleep, wake him or switch him off' },
     buzzer: { chip: 'Sound', k: 'His speaker', t: 'Sound and his clock', cards: ['c-sound', 'c-helper', 'c-days', 'c-findme'],
               about: 'His beeps and songs, and the clock that tells him when it is night.', does: 'quieten him and set his clock' },
@@ -1646,7 +1646,7 @@ $('demo').onclick = async () => {
   await greet(new Demo(), true);
 };
 const known = GeedoLink.supported ? await GeedoLink.known() : [];
-if (/^#demo(-wifi|-hot|-v90)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button; #demo-v90: the newest cards
+if (/^#demo(-wifi|-hot|-v90|-v91)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button; #demo-v91 (or -v90): the newest cards
 else if (known.length) await greet(known[0], false);
 else if (GeedoLink.supported || GeedoBle.supported) state.textContent = 'Find him, then tap any part of him.';
 })();

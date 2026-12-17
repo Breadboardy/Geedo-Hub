@@ -98,24 +98,28 @@ const unpackGda1 = unpack;                   // the old name, for anything still
 
 /* A task scene (flags bit 2, firmware v57) has no eyes of its own: the robot
    draws his live, smaller, up at the top, looking down at what he is doing.
-   The page puts the same pair over every frame - 21 x 22 since firmware v90,
-   round rather than squashed (36 x 22 from v68, 36 x 20 from v64, 30 x 18
-   before), centres 38 apart, rows 2..23 as he looks down at the scene - with
-   a ring of black round each, and a blink once a loop. */
+   The page puts the same pair over every frame - since firmware v92 the
+   dome he eats his snacks with, 34 x 14: a round top, straight sides, a flat
+   bottom (21 x 22 and round in v90-91, 36 x 22 from v68, 30 x 18 before),
+   centres 38 apart, rows 4..17 - with a ring of black round each, and a
+   blink once a loop. */
 function taskEyes(frames){
   const n = frames.length, blinkAt = Math.floor(n * 0.7);
   frames.forEach((fr, k) => {
     const shut = n > 6 && (k === blinkAt || k === blinkAt + 1);
-    const h = shut ? 4 : 22, top = 13 - (h >> 1), r = shut ? 2 : 10;
+    const h = shut ? 3 : 14, top = shut ? 14 : 4, r = shut ? 1 : 10, y1 = top + h - 1;
     for (const cx of [45, 83]){
-      const x0 = cx - 10, x1 = cx + 10, y1 = top + h - 1;
+      const x0 = cx - 17, x1 = x0 + 33;
       for (let y = top - 1; y <= y1 + 1; y++)
         for (let x = x0 - 1; x <= x1 + 1; x++)
           if (x >= 0 && x < W && y >= 0 && y < H) fr.pixels[y * W + x] = 0;
       for (let y = top; y <= y1; y++)
         for (let x = x0; x <= x1; x++){
-          const dx = Math.max(x0 + r - x, x - (x1 - r), 0), dy = Math.max(top + r - y, y - (y1 - r), 0);
-          if (dx * dx + dy * dy <= r * r) fr.pixels[y * W + x] = 1;
+          const dx = Math.max(x0 + r - x, x - (x1 - r), 0), dy = Math.max(top + r - y, 0);
+          if (dx * dx + dy * dy > r * r) continue;                 // the round top, straight sides
+          const ex = Math.max(x0 + 2 - x, x - (x1 - 2)), ey = y - (y1 - 2);
+          if (ex > 0 && ey > 0 && ex * ex + ey * ey > 4) continue;  // the flat bottom's corners, softened
+          fr.pixels[y * W + x] = 1;
         }
     }
   });

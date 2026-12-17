@@ -91,7 +91,7 @@ function unpack(bytes){
       frames.push({ pixels, dur: bytes[8 + f] || 1 });
     }
   }
-  if (flags & 4) taskEyes(frames);           // a task scene: his eyes go over it, as on him
+  if (flags & 4) taskEyes(frames, (flags >> 3 & 3) === 3);   // a task scene: his eyes go over it, as on him
   return { frames, fps, loop: !!(flags & 1), pingpong: !!(flags & 2), task: !!(flags & 4) };
 }
 const unpackGda1 = unpack;                   // the old name, for anything still calling it
@@ -103,10 +103,10 @@ const unpackGda1 = unpack;                   // the old name, for anything still
    bottom (21 x 22 and round in v90-91, 36 x 22 from v68, 30 x 18 before),
    centres 38 apart, rows 4..17 - with a ring of black round each, and a
    blink once a loop. */
-function taskEyes(frames){
+function taskEyes(frames, doze){
   const n = frames.length, blinkAt = Math.floor(n * 0.7);
   frames.forEach((fr, k) => {
-    const shut = n > 6 && (k === blinkAt || k === blinkAt + 1);
+    const shut = doze || (n > 6 && (k === blinkAt || k === blinkAt + 1));   // a nap (flags bits 3-4 = 3): shut, as on him
     const h = shut ? 3 : 14, top = shut ? 14 : 4, r = shut ? 1 : 10, y1 = top + h - 1;
     for (const cx of [45, 83]){
       const x0 = cx - 17, x1 = x0 + 33;

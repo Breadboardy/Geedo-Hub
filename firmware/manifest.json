@@ -1,10 +1,8 @@
 {
-  "version": 40,
-  "name": "v40",
-  "url": "firmware/geedo_v40.bin",
-  "url_c3": "firmware/geedo_c3_v40.bin",
-  "sig": "MEYCIQCi7Qhldz8skn2qPYeCuGXbceixcyJ+aAopKS/+CtX7EwIhAKaaAxIZZqRni7/Nifpu2oowph+KDf4euP0X5e8J1qBc",
-  "sig_c3": "MEYCIQC1t7+yTtntub7yp4aGM6d1MFmNjCmVnoqXNEng/CZJggIhAJXiVyrax441Ul5H7mtK6oY2UDxjqaNFeya0kvjmvZeB",
+  "version": 94,
+  "name": "v94",
+  "url_c3": "firmware/geedo_c3_v94.bin",
+  "sig_c3": "MEUCICE1V/kZBDfbEf/l4z4ReDtlgspi4ZWSEzQy6tSk4SmrAiEAm3Ahpvzb+ILgk0tzrnzfR7jU8z2n5t2c37z0JkZKMio=",
   "rollout": 100,
-  "notes": "TEST-SIGNED for the robots flashed with the test keys; built 2026-11-15 from bae73b1"
+  "notes": "TEST-SIGNED for the robots flashed with the test keys; built 2026-12-20 from bf80afa"
 }

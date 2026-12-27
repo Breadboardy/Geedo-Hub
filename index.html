@@ -61,7 +61,7 @@
   .shot b{display:block;margin-top:12px;font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* the rest of his library: built into him, and played nowhere else */
   .shot.more{grid-column:span 2;display:flex;flex-direction:column}
-  .shot.more .locked{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base);color:var(--ink);
+  .shot.more .locked{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--ink);
     border:0;border-radius:12px;padding:clamp(16px,2.2vw,28px);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
   .shot.more .locked strong{font-size:clamp(34px,4.2vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
   .shot.more .locked span{font-size:15px;line-height:1.45;color:var(--wood-ink);max-width:40ch}
@@ -308,7 +308,7 @@
     const more = document.createElement('a');
     more.className = 'shot more';
     more.href = 'browse.html';
-    more.innerHTML = `<div class="locked"><strong>+lots</strong>
+    more.innerHTML = `<div class="locked wood"><strong>+lots</strong>
       <span>more, built into every Geedo: his tasks, weather scenes, and the whole Doodle face.</span></div>
       <b>Only on him</b>`;
     gallery.append(more);

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  .now{background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base);color:var(--ink);border-radius:var(--wobble-box);padding:clamp(24px,4vw,44px);display:grid;gap:14px;margin-top:clamp(22px,3vw,34px)}
+  .now{color:var(--ink);border-radius:var(--wobble-box);padding:clamp(24px,4vw,44px);display:grid;gap:14px;margin-top:clamp(22px,3vw,34px)}
   .now .when{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--wood-ink)}
   .now h2{font-size:clamp(34px,6vw,60px);letter-spacing:-.04em;line-height:.95}
   .now p{color:var(--wood-ink);max-width:60ch;line-height:1.55}
@@ -116,13 +116,13 @@
   const show = now || next;
   if (show) {
     const left = Math.round((new Date(show.ends + 'T23:59:59') - new Date()) / 86400000);
-    box.innerHTML = `<div class="now" id="${esc(show.id)}">
+    box.innerHTML = `<div class="now wood" id="${esc(show.id)}">
       <div class="when">${now ? `Now · until ${day(show.ends)} · ${left <= 0 ? 'last day' : left === 1 ? '1 day left' : left + ' days left'}` : `Next · from ${day(show.starts)}`}</div>
       <h2>${esc(show.title)}</h2>
       <p>${esc(show.theme)}</p>
       ${now ? `<div class="row"><a class="btn primary" href="studio/index.html?challenge=${encodeURIComponent(show.id)}">Draw for it in the Studio</a></div>` : ''}
     </div>`;
-  } else box.innerHTML = '<div class="now"><h2>Back soon</h2><p>There is no challenge on right now. The next one will be here.</p></div>';
+  } else box.innerHTML = '<div class="now wood"><h2>Back soon</h2><p>There is no challenge on right now. The next one will be here.</p></div>';
 
   const cur = now || (past[0] && !next ? past[0] : null);
   const entries = cur ? entriesOf(cur) : [];

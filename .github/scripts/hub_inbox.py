@@ -142,6 +142,8 @@ def cmd_file():
                  f"- {len(blob):,} bytes packed · busiest second has {worst} big flash{'es' if worst != 1 else ''} (limit {hub.FLASH_MAX_PER_S})"]
         if data.get('remix_of'):
             lines.append(f"- a remix of `{hub.safe_id(data['remix_of'])[:40]}`")
+        if hub.challenge_of(data):
+            lines.append(f"- entered in the drawing challenge `{hub.challenge_of(data)}`")
         lines.append("- sent from the Studio, signed in as that maker")
         if there and (there.get('author') or '') != who['maker']:
             lines.append(f"- ⚠ **`{aid}` is already an animation by {md(there.get('author') or 'somebody else')}**: "

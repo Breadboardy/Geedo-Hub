@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Geedo — Geedo</title>
 <meta name="description" content="Your Geedo, your way: his face, what he does, how he feels, where he lives. By cable on a PC, no files or code.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="manifest" href="assets/app/manifest.webmanifest">
@@ -19,32 +19,32 @@
 [hidden]{display:none!important}
 
 /* ---- the top: him, and the way to find him */
-.hero{background:radial-gradient(50% 62% at 74% 50%,#1c1c1c 0%,#0b0b0b 46%,#000 78%);color:#fff;
+.hero{background:var(--bg);color:var(--ink);
       margin-top:-61px;padding:calc(61px + clamp(24px,4vw,56px)) 0 clamp(32px,4.4vw,64px);overflow:hidden}
 .hero .in{display:flex;flex-direction:column;gap:clamp(4px,2vw,20px)}
-.hero .bot{position:relative;flex:none;width:min(62vw,250px);margin:0 auto}
-.hero .say{flex:1;min-width:0}
+.hero .bot{position:relative;flex:none;width:min(62vw,250px);margin:0 auto;--desk:calc(70% - 15px);order:2}
+.hero .say{flex:1;min-width:0;position:relative;z-index:1}
 .hero h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.045em;line-height:.98;text-wrap:balance}
-.hero .id{font-family:var(--pixel);font-size:clamp(15px,1.6vw,19px);letter-spacing:.08em;color:#a1a1a1;margin-top:14px}
-.hero #sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46ch;font-size:clamp(16.5px,1.5vw,19px);line-height:1.5;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
+.hero .id{font-family:var(--pixel);font-size:clamp(15px,1.6vw,19px);letter-spacing:.08em;color:var(--mute);margin-top:14px}
+.hero #sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46ch;font-size:clamp(16.5px,1.5vw,19px);line-height:1.5;letter-spacing:-.01em;color:var(--mute)}
 .hero .row{margin-top:clamp(20px,2.4vw,30px)}
-.state{font-size:14px;color:#a1a1a1}
-.hero .tag{background:#1c1c1c;color:#d2d2d2;margin-left:6px}
-.hero .hint{position:relative;z-index:1;text-align:center;font-size:13.5px;color:#8a8a8a;margin-top:2px;min-height:20px;transition:color .2s}
-.hero .hint.said{color:#fff;font-weight:600}
+.state{font-size:14px;color:var(--mute)}
+.hero .tag{background:var(--bg-soft);color:var(--mute);margin-left:6px}
+.hero .hint{position:relative;z-index:1;text-align:center;font-size:13.5px;color:var(--wood-ink);margin-top:2px;min-height:20px;transition:color .2s}
+.hero .hint.said{color:var(--ink);font-weight:600}
 .get{margin:14px 0 0}
-.get button{font:inherit;font-size:14px;color:#a1a1a1;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.get button:hover{color:#fff}
-/* how the top arrives: he comes forward out of the dark, and the words follow */
+.get button{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.get button:hover{color:var(--ink)}
+/* how the top arrives: he comes forward, and the words follow */
 .hero .bot{animation:rv-arrive 2s var(--cine) .1s both}
 .hero .say>*{animation:rv-up 1.1s var(--cine) .3s both}
 /* a word when something needs seeing to: his WiFi, his health */
 .nudge{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:18px;max-width:560px;padding:12px 16px;border-radius:14px;
-       border:1px solid #3d3d3d;border-left:3px solid #f0b429;background:#0d0d0d;color:#fff;font:inherit;font-size:14.5px;line-height:1.45;text-align:left;cursor:pointer;
+       border:1px solid var(--line-bright);border-left:3px solid #f0b429;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.45;text-align:left;cursor:pointer;
        transition:border-color .2s var(--ease)}
-.nudge:hover,.nudge:focus-visible{border-color:#fff #fff #fff #f0b429}
+.nudge:hover,.nudge:focus-visible{border-color:var(--ink) var(--ink) var(--ink) #f0b429}
 .nudge b{font-weight:600}
-.nudge .go{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:#d2d2d2}
+.nudge .go{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:var(--mute)}
 
 /* ---- him, in the round: one view showing at a time, his screen drawn live over the glass, a button on each of his parts */
 .him{position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -52,8 +52,8 @@
 .him img{display:block;width:100%;max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none}
 .him img.f{position:absolute;inset:0;visibility:hidden}
 .him .oled{position:absolute;left:0;top:0;width:128px;height:64px;max-width:none;transform-origin:0 0;image-rendering:pixelated;pointer-events:none;
-           box-shadow:0 0 14px 2px rgba(232,246,255,.32);transition:box-shadow .6s,opacity .6s}
-.him .oled.dim{box-shadow:0 0 6px 0 rgba(232,246,255,.14);opacity:.7}
+           transition:opacity .6s}
+.him .oled.dim{opacity:.7}
 /* in him, bottom to top: the views, the sharp close-up of the one he is showing, his live screen, the spots */
 .him .hd{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .12s;pointer-events:none}
 .him .hd.on{opacity:1;transition:opacity .5s ease}
@@ -70,14 +70,14 @@
 @keyframes ping{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 
 /* ---- what he says about himself, once he is found: four readings, a hairline between */
-.hero .tiles{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3vw,40px);background:#262626;border-color:#262626;
+.hero .tiles{position:relative;z-index:1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3vw,40px);background:var(--line);border-color:var(--line);
              animation:rv-up 1.1s var(--cine) both}
-.hero .tile{background:#000;padding:18px 20px;min-width:0}
-.tile .k{font-size:13px;font-weight:500;color:#8a8a8a}
+.hero .tile{background:#fff;padding:18px 20px;min-width:0}
+.tile .k{font-size:13px;font-weight:500;color:var(--mute)}
 .tile .v{font-family:var(--pixel);font-size:clamp(17px,2vw,24px);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .s{font-size:13px;color:#a1a1a1;margin-top:3px}
+.tile .s{font-size:13px;color:var(--mute);margin-top:3px}
 .tile[data-part]{cursor:pointer;transition:background .2s var(--ease)}
-.tile[data-part]:hover,.tile[data-part]:focus-visible{background:#141414;outline:0}
+.tile[data-part]:hover,.tile[data-part]:focus-visible{background:var(--bg-soft);outline:0}
 
 /* ---- his parts, as a row of chips: on the top, and across the sheet */
 .parts{position:relative;z-index:1;display:flex;gap:8px;margin:clamp(20px,2.4vw,28px) -2px 0;padding:2px 28px 2px 2px;overflow-x:auto;scrollbar-width:none;
@@ -88,14 +88,10 @@
       cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .chip:active{transform:scale(.98)}
 .chip svg,.sh-ic svg,.fback svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.hero .chip{background:transparent;border-color:#3d3d3d;color:#fff}
-.hero .chip:hover{border-color:#fff;color:#fff}
+.hero .chip{background:#fff;border-color:var(--line-bright);color:var(--ink)}
+.hero .chip:hover{border-color:var(--ink)}
 
 /* ---- buttons: the site's, under the names this page gives them */
-.btn.p{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.p:hover{background:#262626;border-color:#262626}
-.dark .btn.p{background:#fff;border-color:#fff;color:#000}
-.dark .btn.p:hover{background:#e4e4e4;border-color:#e4e4e4}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:disabled:active{transform:none}
 .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-bright);background:var(--bg);color:var(--text);cursor:pointer;flex:none;
@@ -159,20 +155,12 @@ pre.log{margin:14px 0 0;max-height:160px;overflow:auto;background:#000;color:#bd
 details.said{margin:0 0 clamp(36px,5vw,64px)}
 details.said summary{color:var(--mute);font-weight:400}
 
-/* ---- setting him up, for the first time */
-.setup .head{margin-bottom:12px}
-.setup .sub{max-width:60ch;margin:0 0 clamp(24px,3vw,36px);font-size:clamp(16px,1.4vw,18px);line-height:1.55}
-.setup .step p b{color:var(--text);font-weight:600}
-/* what his screen says while he waits to be set up */
-.says{font-family:var(--mono);font-size:12px;line-height:1.55;background:#000;color:#fff;border-radius:12px;padding:14px 16px;white-space:pre;
-      margin-top:14px;overflow-x:auto;max-width:300px}
-
 /* ---- the visual menu: his parts are the menu. Tap one, or a chip, and he lifts off the page onto a stage, turns
    to show it and the camera moves in, while its settings slide in beside him (below him on a phone) */
 html.locked,html.locked body{overflow:hidden}
 .focus{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,44%) minmax(0,1fr)}
 .focus .veil{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;
-  background:radial-gradient(64% 46% at 50% 25%,#202020 0%,#0b0b0b 52%,#000 82%)}
+  background:#f7f5f1}
 .focus.on .veil{opacity:1}
 .stage{position:relative;z-index:1;min-width:0;min-height:0}
 .stage .him{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
@@ -199,15 +187,15 @@ html.locked,html.locked body{overflow:hidden}
 @keyframes xarc{0%,100%{opacity:.18}40%{opacity:1}}
 .xr .glow{animation:xglow 3.2s ease-in-out infinite}
 @keyframes xglow{0%,100%{opacity:.5}50%{opacity:1}}
-.fback{position:absolute;z-index:4;left:14px;top:12px;font:inherit;font-size:13.5px;font-weight:600;color:#fff;cursor:pointer;
-       display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 10px;border-radius:999px;background:rgba(0,0,0,.62);border:1px solid #3d3d3d;
+.fback{position:absolute;z-index:4;left:14px;top:12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;
+       display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 10px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--line-bright);
        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .3s .15s,border-color .2s var(--ease)}
-.fback:hover{border-color:#fff}
+.fback:hover{border-color:var(--ink)}
 .focus.on .fback{opacity:1}
 .fhint{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;text-align:center;
-       color:#a1a1a1;font-size:13px;line-height:1.35;pointer-events:none;padding:7px 14px;border-radius:999px;
-       background:rgba(0,0,0,.62);border:1px solid #262626;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.fhint.said{color:#fff;font-weight:600}
+       color:var(--mute);font-size:13px;line-height:1.35;pointer-events:none;padding:7px 14px;border-radius:999px;
+       background:rgba(255,255,255,.88);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fhint.said{color:var(--ink);font-weight:600}
 .sheet{position:relative;z-index:5;display:flex;flex-direction:column;min-height:0;color:var(--text);background:var(--bg);
        border-radius:28px 28px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.4);
        transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.85,.25,1)}
@@ -242,22 +230,26 @@ html.locked,html.locked body{overflow:hidden}
   .sheet{grid-column:1;grid-row:1;border-radius:0;box-shadow:24px 0 60px rgba(0,0,0,.35);transform:translateX(-105%)}
   .sheet::before,.fback{display:none}
   .sh-head{padding:28px 26px 4px}.sh-parts{padding:16px 48px 18px 26px}.sh-body{padding-inline:26px}
-  .focus .veil{background:radial-gradient(46% 54% at 52% 48%,#202020 0%,#0b0b0b 52%,#000 82%)}
 }
 @media (min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:820px){
-  .hero .in{flex-direction:row;align-items:center;gap:clamp(24px,4vw,64px)}
+  .hero .in{flex-direction:row;align-items:flex-start;gap:clamp(24px,4vw,64px)}
   .hero .bot{order:2;width:min(34vw,420px);margin:0}
 }
 @media (min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:819px){.hero{background:radial-gradient(70% 34% at 50% 24%,#1c1c1c 0%,#0b0b0b 52%,#000 84%)}}
 @media (max-width:700px){.hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.picks{columns:1}}
 @media (prefers-reduced-motion:reduce){.focus .veil,.sheet,.fback,.him .hd,.him .hd.on,.spot .xr{transition:none}}
+  /* v59-v90 cards */
+  .card.needs{opacity:.55}
+  .steps{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+  .steps div{border:1.5px solid var(--line-bright);border-radius:12px;padding:8px 10px;display:grid;gap:2px}
+  .steps b{font-size:20px}
+  .steps span{color:var(--mute);font-size:12.5px}
 </style>
 </head>
 <body>
 
-<nav class="nav dark">
+<nav class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
     <div class="grow"></div>
@@ -273,10 +265,10 @@ html.locked,html.locked body{overflow:hidden}
   </div>
 </nav>
 
-<header class="hero dark">
+<header class="hero">
   <div class="wrap">
     <div class="in">
-      <div class="bot">
+      <div class="bot on-desk">
         <div class="him" id="spin" aria-label="Geedo. Drag to turn him; his parts are buttons.">
           <img class="view" id="view" src="assets/app/spin/f00.webp" alt="" width="940" height="997" decoding="async" fetchpriority="high" draggable="false">
           <canvas class="oled" id="oled" width="128" height="64" hidden aria-hidden="true"></canvas>
@@ -310,21 +302,6 @@ html.locked,html.locked body{overflow:hidden}
 
 <main class="wrap">
 
-  <section class="setup">
-    <h2 class="h1 head">Setting him up<br>without a computer.</h2>
-    <p class="sub mute">He only needs your WiFi once. If you have him plugged in, tap his radio, or WiFi, up top instead.</p>
-    <div class="steps">
-      <div class="step"><div><h3>Switch him on</h3><p>His boot animation plays, and if he has never been set up he asks for it.</p>
-        <div class="says">Hi! Let's set me up:
-1. phone WiFi list
-2. join this one:
-   [ GEEDO-Setup ]
-no password needed!</div></div></div>
-      <div class="step"><div><h3>Join GEEDO-Setup on your phone</h3><p>No password. A page opens by itself: pick your home network, type its password, save. If nothing pops up, browse to <b>192.168.4.1</b>.</p></div></div>
-      <div class="step"><div><h3>That's it</h3><p>He connects, fetches his scenes and comes alive. Changed your WiFi? Plug him in here and give him the new one under WiFi.</p></div></div>
-    </div>
-  </section>
-
   <div id="panel" hidden data-still>
     <!-- every setting, kept here out of sight: the visual menu moves the ones for a part into its sheet and puts them back after -->
     <div class="grid" id="store" hidden>
@@ -342,6 +319,8 @@ no password needed!</div></div></div>
         <div style="margin-top:12px"><input class="range" type="range" id="bright" min="0" max="100" step="5" value="80" aria-label="Brightness"></div>
         <div class="opt" style="margin-top:14px;padding-bottom:0"><div class="g"><div class="k">StandBy</div><b>A clock while he charges</b><span>Plugged in and napping, he shows the time instead of his pillow - big, dim, and moved a little every minute so it never burns in. He needs to have been on his WiFi to know the time.</span></div>
           <button class="sw" id="standby" role="switch" aria-checked="false" aria-label="StandBy"></button></div>
+        <div class="opt" style="margin-top:14px;padding-bottom:0"><div class="g"><div class="k">Glow</div><b>His light breathes and feels</b><span>His face slowly brightens and fades as he breathes, goes softer when he is sleepy or low, and lights up when you pet him. Never brighter than the setting above. <span id="gl-say"></span></span></div>
+          <button class="sw" id="glow" role="switch" aria-checked="true" aria-label="Glow"></button></div>
       </article>
 
       <article class="card" id="c-focus">
@@ -371,6 +350,58 @@ no password needed!</div></div></div>
           <span id="bed-say"></span></div></div>
         <div class="opt"><div class="g"><div class="k">Where he lives</div><b>His time zone</b><span>So mornings are mornings and nights are quiet.</span>
           <select class="field" id="tz" aria-label="Time zone" style="margin-top:8px"></select><span id="tz-say"></span></div></div>
+      </article>
+
+      <article class="card" id="c-helper">
+        <div class="k">Timers, alarms, reminders</div><h2>He keeps time for you</h2>
+        <p>A timer or an alarm rings for a minute or until you tap him, even at night. A reminder is a gentle chime by day.</p>
+        <div class="row" style="margin-top:10px;gap:8px"><input class="field" id="tm-min" type="number" min="1" max="600" value="25" aria-label="Timer minutes" style="width:5.5em">
+          <span style="color:var(--mute);font-size:13px">min</span><input class="field" id="tm-label" maxlength="12" placeholder="tea" aria-label="What for" style="flex:1;min-width:6em">
+          <button class="btn sm" id="tm-go">Start a timer</button></div>
+        <div class="row" style="margin-top:8px;gap:8px"><input class="field" id="al-time" type="time" value="07:30" aria-label="Alarm time" style="width:auto">
+          <select class="field" id="al-days" aria-label="Which days" style="width:auto"><option value="daily">every day</option><option value="weekdays">weekdays</option><option value="weekends">weekends</option><option value="once">once</option></select>
+          <input class="field" id="al-label" maxlength="12" placeholder="wake up" aria-label="What for" style="flex:1;min-width:6em"><button class="btn sm" id="al-go">Set an alarm</button></div>
+        <div class="row" style="margin-top:8px;gap:8px"><span style="color:var(--mute);font-size:13px">every</span><input class="field" id="rm-min" type="number" min="15" max="600" value="60" aria-label="Reminder every so many minutes" style="width:5.5em">
+          <span style="color:var(--mute);font-size:13px">min</span><input class="field" id="rm-label" maxlength="12" placeholder="drink water" aria-label="What to remind" style="flex:1;min-width:6em"><button class="btn sm" id="rm-go">Remind me</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm ghost" id="tm-off">Timers off</button><button class="btn sm ghost" id="al-off">Alarms off</button><button class="btn sm ghost" id="rm-off">Reminders off</button></div>
+        <p id="hp-say"></p>
+      </article>
+
+      <article class="card" id="c-days">
+        <div class="k">His days</div><h2>Birthdays and holidays</h2>
+        <p>On his birthday and on holidays his good morning is that day's, and little things drift around his eyes.</p>
+        <div class="row" style="margin-top:10px;gap:8px"><span style="font-size:13.5px">His birthday</span><input class="field" id="bd-date" type="date" aria-label="His birthday" style="width:auto"><button class="btn sm" id="bd-go">Save</button></div>
+        <div class="opt" style="margin-top:10px"><div class="g"><div class="k">Holidays</div><b>His days in the year</b><span>New Year, Valentine's, Halloween, Christmas.</span></div>
+          <button class="sw" id="hol" role="switch" aria-checked="true" aria-label="Holidays"></button></div>
+        <div class="row" style="gap:8px"><select class="field" id="hol-try" aria-label="A day to try" style="width:auto"><option value="halloween">Halloween</option><option value="christmas">Christmas</option><option value="valentines">Valentine's</option><option value="new-year">New Year</option><option value="birthday">his birthday</option></select>
+          <button class="btn sm" id="hol-go">Show it for a minute</button></div>
+        <p id="days-say"></p>
+      </article>
+
+      <article class="card" id="c-moves">
+        <div class="k">Play with him</div><h2>Moves and voice</h2>
+        <p>Make him move, or say something in his beepy voice.</p>
+        <div class="row" style="margin-top:10px;gap:6px" id="mv-row"></div>
+        <div class="row" style="margin-top:8px;gap:6px" id="vc-row"></div>
+        <p id="mv-say"></p>
+      </article>
+
+      <article class="card" id="c-motion">
+        <div class="k">Motion sensor</div><h2>Tap him, tilt him, pick him up</h2>
+        <p>On board rev 4.6 and newer: a tap jolts him a bit, a double tap wakes him from a nap, picked up he is surprised, shaken he is dizzy, and tilted his eyes slide downhill. <span id="mo-say"></span></p>
+        <div class="opt" style="margin-top:6px"><div class="g"><div class="k">Reacting</div><b>He feels what happens to him</b></div>
+          <button class="sw" id="mo-on" role="switch" aria-checked="true" aria-label="Motion reactions"></button></div>
+        <div class="g" style="margin-top:6px"><div class="k">How hard a tap must be</div>
+          <input class="range" type="range" id="mo-ths" min="500" max="3500" step="250" value="1250" aria-label="Tap strength"></div>
+        <div class="row" style="justify-content:space-between;font-size:12px;color:var(--dim)"><span>a gentle tap</span><span>a firm one</span></div>
+        <div class="row"><button class="btn sm ghost" id="mo-flip">His eyes slide uphill? Turn it round</button></div>
+      </article>
+
+      <article class="card" id="c-walk">
+        <div class="k">His walks</div><h2>Steps he has counted</h2>
+        <p>On board rev 4.6 and newer: pick <b>WALK</b> in his menu, carry him, and he counts your steps - a cheer every hundred. A click ends the walk. <span id="wk-say"></span></p>
+        <div class="steps"><div><b id="wk-today">-</b><span>today</span></div><div><b id="wk-best">-</b><span>his best day</span></div><div><b id="wk-total">-</b><span>every step</span></div></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm" id="wk-go">Start a walk on his screen</button></div>
       </article>
 
       <article class="card" id="c-findme">
@@ -460,9 +491,14 @@ no password needed!</div></div></div>
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
       <a href="settings.html">My Geedo</a>
       <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
       <a href="GUIDE.md">Guide</a>
       <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
       <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
@@ -527,7 +563,7 @@ class Demo {
   constructor() {
     this.isDemo = true;
     const now = Math.floor(Date.now() / 1000), trouble = location.hash === '#demo-wifi', hot = location.hash === '#demo-hot';
-    this.s = { id: 'DEMO01', fw: 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
+    this.s = { id: 'DEMO01', fw: /^#demo-v9[01]$/.test(location.hash) ? 91 : 42, anims: 66, packs: '0/4', bat: '4120mV', chg: 'no', face: 'og', mode: 'og', sound: 'on', state: 'awake', tz: 'uk',
                mood: 70, build: 'normal', reset: 'power-on', up: 900, ble: 'advertising', skips: new Map(), packList: [], bed: 22, wake: 7, name: '',
                wifi: trouble ? 'not-found' : 'resting', net: 'Aardvark', synced: String(trouble ? now - 3 * 86400 - 600 : now - 600),
                ota: trouble ? 'failed:40:W40960' : 'none',
@@ -549,6 +585,7 @@ class Demo {
                   standby: s.standby, lowpower: s.lowpower };
     if (s.fw >= 49) this.info.dash = String(s.dash || 0);   // v49: his Desk Dash record
     if (s.fw >= 67) this.info.copter = String(s.copter || 0);   // v67: and his Desk Copter one
+    if (s.fw >= 90) this.info.glow = s.glow === 'off' ? 'off' : '92';   // v90: the light of his face
     return this.info;
   }
   async ask(cmd) {
@@ -564,6 +601,7 @@ class Demo {
       case 'WAKE': s.state = 'awake'; out = ['GEEDO OK WAKE']; break;
       case 'SOUND': if (arg) s.sound = arg; out = [`GEEDO OK SOUND ${s.sound}`]; break;
       case 'BRIGHT': if (arg) s.bright = Math.max(0, Math.min(100, +arg)); out = [`GEEDO OK BRIGHT ${s.bright}`]; break;
+      case 'GLOW': if (arg === 'on' || arg === 'off') s.glow = arg; out = [`GEEDO OK GLOW ${s.glow || 'on'} now=92% contrast=190 bright=207`]; break;
       case 'VOLUME': if (arg) s.vol = arg; out = [`GEEDO OK VOLUME ${s.vol}`]; break;
       case 'FOCUS': if (arg) { [s.focus, s.focusMins] = [rest[0], +(rest[1] || 0)]; if (s.focus === 'sleep') s.state = 'asleep'; else if (s.state === 'asleep' && s.focus !== 'study') s.state = 'awake'; }
                     out = [`GEEDO OK FOCUS ${s.focus} ${s.focusMins}`]; break;
@@ -597,6 +635,17 @@ class Demo {
                            `GEEDO END CHECK ${s.heat === 'ok' && s.pins === 'ok' ? 'ok' : 'look'}`]; break;
       case 'RADIO': out = ['GEEDO OK RADIO on 192.168.1.42']; break;
       case 'OFF': out = ['GEEDO OK OFF']; break;
+      // v59-v91, for the cards that drive them (#demo-v91 shows them)
+      case 'TIMER': out = [arg === 'off' ? 'GEEDO OK TIMER off' : `GEEDO OK TIMER ${rest[0]}:00 ${rest.slice(1).join(' ')}`.trim()]; break;
+      case 'ALARM': out = [arg === 'off' ? 'GEEDO OK ALARM none' : `GEEDO OK ALARM ${arg}`]; break;
+      case 'REMIND': out = [arg === 'off' ? 'GEEDO OK REMIND none' : `GEEDO OK REMIND ${arg} (in ${rest[0]})`]; break;
+      case 'BIRTHDAY': if (arg) s.bday = arg; out = [`GEEDO OK BIRTHDAY ${s.bday || '-'}`]; break;
+      case 'HOLIDAYS': if (rest[0] === 'on' || rest[0] === 'off') s.hol = rest[0]; out = [`GEEDO OK HOLIDAYS ${s.hol || 'on'} today=${rest[0] === 'try' ? rest[1] : 'none'}`]; break;
+      case 'MOVE': out = [`GEEDO OK MOVE ${arg}`]; break;
+      case 'SAY': out = [`GEEDO OK SAY ${arg}`]; break;
+      case 'MOTION': if (rest[0] === 'on' || rest[0] === 'off') s.motion = rest[0]; if (rest[0] === 'ths') s.ths = +rest[1]; if (rest[0] === 'flip') s.flip = !s.flip;
+        out = [`GEEDO OK MOTION ${s.motion || 'on'} ths=${s.ths || 1250} flip=${s.flip ? 1 : 0} x=-30 y=984 z=170 tilt=0 taps=12 lifts=3 shakes=1`]; break;
+      case 'WALK': out = [arg === 'start' ? 'GEEDO OK WALK start' : 'GEEDO OK WALK on=0 steps=0 today=2318 best=6104 total=41275 sensor=1']; break;
       default: out = ['GEEDO ERR ' + verb + ' unknown'];
     }
     for (const l of out) say(l, true);
@@ -632,7 +681,7 @@ async function refresh() {
   const copterBest = /^\d+$/.test(info.copter || '') ? +info.copter : 0;
   $('btn-head').textContent = fw() >= 67 ? 'Pet him, double-tap for his menu, hold ten seconds to switch him off' : fw() >= 49 ? 'Pet him, play with him, hold ten seconds to switch him off' : fw() >= 48 ? 'Press to pet him, hold ten seconds to switch him off' : fw() >= 47 ? 'Press to pet him, hold to switch him off' : 'Tap to pet him, hold to switch him off';
   $('btn-say').textContent = (fw() >= 67
-    ? 'Double-tap his button and his menu opens: a card for each thing he can do, with a picture of it. Tap for the next card; ' + (fw() >= 76 ? 'hold until the bar fills and it starts' : 'hold until the bar fills and let go to pick it') + ' - Desk Dash or Desk Copter, a trick, a party, a timer, the time and the weather, the other face, sound on or off, a nap, or how good friends you are. Leave it a few seconds and he is himself again. '
+    ? 'Double-tap his button and his menu opens: a card for each thing he can do, with a picture of it. Tap for the next card; ' + (fw() >= 76 ? 'hold until the bar fills and it starts' : 'hold until the bar fills and let go to pick it') + ' - Desk Dash or Desk Copter, a trick, a party, a timer, the time, the other face, sound on or off, a nap, or how good friends you are. Leave it a few seconds and he is himself again. '
     : '') + (fw() >= 49
     ? 'Pat him or press on him: his face squashes under your finger and springs back when you let go, and he remembers it. Keep your finger there a second and he melts. Pet him for about five seconds, take your hand away, and he asks PLAY? - click once and you are playing Desk Dash: click to jump, click again in the air to flip, and flip over things for more points.' + (fw() >= 50 ? ' Click when he sparkles for a trick shot: at the top of a jump, and again as he comes round.' : '') + ' Hold his button ten seconds and he switches off: his screen counts the last three down, and letting go there keeps him on. A tap wakes him. His button never touches his WiFi: change that under WiFi, here. Keep patting him for about ten seconds and he sings his song.'
       + (dashBest ? ` His best at Desk Dash so far: ${dashBest}.` : '') + (copterBest ? ` At Desk Copter: ${copterBest}.` : '')
@@ -647,6 +696,9 @@ async function refresh() {
   $('bright').disabled = !v42; $('bright').title = need;
   $('br-say').textContent = !v42 ? 'Brightness needs firmware v42.' : info.lowpower && info.lowpower !== 'off' && +info.bright > 30 ? 'Held at 30% while Low Power Mode is on.' : '';
   const sb = $('standby'); sb.setAttribute('aria-checked', String(info.standby === 'on')); sb.disabled = !v42; sb.title = need;
+  const gl = $('glow'), v90 = (+info.fw || 0) >= 90 && info.glow !== undefined;
+  gl.setAttribute('aria-checked', String(v90 && info.glow !== 'off')); gl.disabled = !v90;
+  $('gl-say').textContent = v90 ? '' : 'Glow needs firmware v90.';
   for (const b of $('vol-seg').querySelectorAll('button')) { b.setAttribute('aria-pressed', String(b.dataset.vol === (info.vol || 'medium'))); b.disabled = !v42; }
   const [fcMode, fcLeft] = (info.focus || 'off').split(':');
   for (const b of $('fc-seg').querySelectorAll('button')) { b.setAttribute('aria-pressed', String(b.dataset.fc === fcMode)); b.disabled = !v42; }
@@ -849,6 +901,7 @@ $('bright').oninput = e => { clearTimeout(brightTimer); brightTimer = setTimeout
   const out = await robot.ask('BRIGHT ' + e.target.value, /^GEEDO (OK|ERR) BRIGHT/);
   if (!ok(out)) $('br-say').textContent = GeedoLink.why(last(out));
 }), 300); };
+$('glow').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, () => robot.ask('GLOW ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) GLOW/)); };
 $('standby').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, () => robot.ask('STANDBY ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) STANDBY/)); };
 $('vol-seg').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
@@ -864,6 +917,69 @@ $('find-me').onclick = e => act(e.target, async () => {
   $('fm-say').textContent = ok(out) ? 'Listen: he is chirping now, for twelve seconds.' : GeedoLink.why(last(out));
 });
 $('lowpower').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') === 'false'; act(sw, () => robot.ask('LOWPOWER ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) LOWPOWER/)); };
+
+
+// ---- v59-v91 by buttons: timers, alarms, reminders, his days, moves and voice, the motion sensor, his walks
+const need = (min, card) => { const el = $(card); if (!el) return false; const okv = fw() >= min; el.classList.toggle('needs', !okv);
+  el.querySelectorAll('button,input,select').forEach(x => x.disabled = !okv); if (!okv) el.title = `needs firmware v${min}`; return okv; };
+const sayIn = (id, out, good) => { $(id).textContent = ok(out) ? good(last(out)) : GeedoLink.why(last(out)); };
+const word = v => String(v || '').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 12);
+$('tm-go').onclick = e => act(e.target, async () => { const m = Math.max(1, Math.min(600, +$('tm-min').value || 25)); const out = await robot.ask(`TIMER ${m}${word($('tm-label').value) ? ' ' + word($('tm-label').value) : ''}`, /^GEEDO (OK|ERR) TIMER/); sayIn('hp-say', out, () => `A ${m}-minute timer is going.`); });
+$('tm-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('TIMER off', /^GEEDO (OK|ERR) TIMER/), () => 'Timers off.'));
+$('al-go').onclick = e => act(e.target, async () => { const t = $('al-time').value || '07:30'; const out = await robot.ask(`ALARM ${t} ${$('al-days').value}${word($('al-label').value) ? ' ' + word($('al-label').value) : ''}`, /^GEEDO (OK|ERR) ALARM/); sayIn('hp-say', out, () => `Alarm set for ${t}, ${$('al-days').selectedOptions[0].textContent}.`); });
+$('al-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('ALARM off', /^GEEDO (OK|ERR) ALARM/), () => 'Alarms off.'));
+$('rm-go').onclick = e => act(e.target, async () => { const m = Math.max(15, Math.min(600, +$('rm-min').value || 60)); const w = word($('rm-label').value) || 'drink water'; const out = await robot.ask(`REMIND ${m} ${w}`, /^GEEDO (OK|ERR) REMIND/); sayIn('hp-say', out, () => `Every ${m} minutes, by day: "${w}!"`); });
+$('rm-off').onclick = e => act(e.target, async () => sayIn('hp-say', await robot.ask('REMIND off', /^GEEDO (OK|ERR) REMIND/), () => 'Reminders off.'));
+$('bd-go').onclick = e => act(e.target, async () => { const d = $('bd-date').value; if (!d) { $('days-say').textContent = 'Pick a day first.'; return; }
+  sayIn('days-say', await robot.ask('BIRTHDAY ' + d.slice(5), /^GEEDO (OK|ERR) BIRTHDAY/), () => 'Saved: he will know when it is.'); });
+$('hol').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, async () => { const out = await robot.ask('HOLIDAYS ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) HOLIDAYS/); if (ok(out)) sw.setAttribute('aria-checked', to); }); };
+$('hol-go').onclick = e => act(e.target, async () => sayIn('days-say', await robot.ask('HOLIDAYS try ' + $('hol-try').value, /^GEEDO (OK|ERR) HOLIDAYS/), () => 'Look at him: it is ' + $('hol-try').selectedOptions[0].textContent + ' for a minute.'));
+for (const [m, label] of [['hop', 'Hop'], ['nod', 'Nod'], ['shake', 'Shake'], ['bounce', 'Bounce'], ['wobble', 'Wobble'], ['lean', 'Lean'], ['shiver', 'Shiver'], ['droop', 'Droop'], ['jolt', 'Jolt']]) {
+  const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = label; b.dataset.mv = m;
+  b.onclick = () => act(b, async () => { const out = await robot.ask('MOVE ' + m, /^GEEDO (OK|ERR) MOVE/); if (!ok(out)) $('mv-say').textContent = GeedoLink.why(last(out)); });
+  $('mv-row').append(b);
+}
+for (const [v, label] of [['hello', 'Hello'], ['happy', 'Happy'], ['excited', 'Excited'], ['curious', 'Curious'], ['sleepy', 'Sleepy'], ['sad', 'Sad'], ['yes', 'Yes'], ['no', 'No']]) {
+  const b = document.createElement('button'); b.className = 'btn sm ghost'; b.textContent = '♪ ' + label;
+  b.onclick = () => act(b, async () => { const out = await robot.ask('SAY ' + v, /^GEEDO (OK|ERR) SAY/); if (!ok(out)) $('mv-say').textContent = GeedoLink.why(last(out)); });
+  $('vc-row').append(b);
+}
+async function readMotion() {
+  if (!need(90, 'c-motion')) return;
+  const out = await robot.ask('MOTION', /^GEEDO (OK|ERR) MOTION/);
+  if (!ok(out)) { $('mo-say').textContent = /no-sensor/.test(last(out)) ? 'His board has no motion sensor (it came in rev 4.6).' : GeedoLink.why(last(out));
+    $('c-motion').querySelectorAll('button,input').forEach(x => x.disabled = true); return; }
+  const l = last(out), num = k => +((l.match(new RegExp(k + '=(-?\\d+)')) || [])[1] || 0);
+  $('mo-on').setAttribute('aria-checked', / on /.test(l + ' ') ? 'true' : 'false');
+  $('mo-ths').value = num('ths') || 1250;
+  $('mo-say').textContent = `So far: ${num('taps')} taps, ${num('lifts')} lifts, ${num('shakes')} shakes.`;
+}
+$('mo-on').onclick = e => { const sw = e.target, to = sw.getAttribute('aria-checked') !== 'true'; act(sw, async () => { await robot.ask('MOTION ' + (to ? 'on' : 'off'), /^GEEDO (OK|ERR) MOTION/); await readMotion(); }); };
+$('mo-ths').onchange = e => act(e.target, async () => { await robot.ask('MOTION ths ' + e.target.value, /^GEEDO (OK|ERR) MOTION/); await readMotion(); });
+$('mo-flip').onclick = e => act(e.target, async () => { await robot.ask('MOTION flip', /^GEEDO (OK|ERR) MOTION/); await readMotion(); $('mo-say').textContent += ' Turned round: tilt him to check.'; });
+async function readWalk() {
+  if (!need(91, 'c-walk')) return;
+  const out = await robot.ask('WALK', /^GEEDO (OK|ERR) WALK/);
+  const l = last(out), num = k => +((l.match(new RegExp(k + '=(\\d+)')) || [])[1] || 0);
+  if (!ok(out)) { $('wk-say').textContent = GeedoLink.why(l); return; }
+  const many = n => n.toLocaleString();
+  $('wk-today').textContent = many(num('today')); $('wk-best').textContent = many(num('best')); $('wk-total').textContent = many(num('total'));
+  if (!num('sensor')) { $('wk-say').textContent = 'His board has no motion sensor (it came in rev 4.6), so he cannot count steps.'; $('wk-go').disabled = true; }
+  else $('wk-say').textContent = num('on') ? `A walk is on: ${many(num('steps'))} steps so far.` : '';
+}
+$('wk-go').onclick = e => act(e.target, async () => { const out = await robot.ask('WALK start', /^GEEDO (OK|ERR) WALK/);
+  $('wk-say').textContent = ok(out) ? 'Look at his screen: carry him and walk. A click ends it.' : GeedoLink.why(last(out)); });
+async function readDays() {
+  if (!need(59, 'c-days')) return;
+  const h = await robot.ask('HOLIDAYS', /^GEEDO (OK|ERR) HOLIDAYS/);
+  if (ok(h)) $('hol').setAttribute('aria-checked', / on /.test(last(h) + ' ') ? 'true' : 'false');
+}
+async function readMore() {
+  need(59, 'c-helper'); need(59, 'c-moves');
+  try { await readDays(); } catch (e) {}
+  try { await readMotion(); } catch (e) {}
+  try { await readWalk(); } catch (e) {}
+}
 
 // ---- where he lives
 const ZONES = [['pacific', 'Pacific (Los Angeles, Vancouver)'], ['mountain', 'Mountain (Denver)'], ['arizona', 'Arizona'], ['central', 'Central (Chicago, Mexico City)'],
@@ -1110,7 +1226,7 @@ async function greet(r, demo) {
     if (r.onGone !== undefined) r.onGone = () => gone();
     if (!demo) spin.twirl();
     drawWaiting();
-    await Promise.all([loadKinds(), readMood(), readTz(), readBedtime(), readName(), listPacks(), checkUpdate()]);
+    await Promise.all([loadKinds(), readMood(), readTz(), readBedtime(), readName(), listPacks(), checkUpdate(), readMore()]);
   } catch (e) {
     state.textContent = why(e);
     try { await r.close(); } catch (_) {}
@@ -1387,11 +1503,11 @@ const menu = (() => {
     all: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
   };
   const PARTS = {
-    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-kinds', 'c-packs'],
+    oled:   { chip: 'Face', k: 'His screen', t: 'Face, mood and scenes', cards: ['c-face', 'c-screen', 'c-focus', 'c-name', 'c-mood', 'c-moves', 'c-kinds', 'c-packs'],
               about: 'His eyes or a Doodle, how he feels, and every scene he plays, on 128 by 64 glowing pixels.', does: 'switch his face, set his mood and choose his scenes' },
-    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-focus'],
+    button: { chip: 'Sleep', k: 'His button', t: 'Pets, naps and lights out', cards: ['c-off', 'c-motion', 'c-walk', 'c-focus'],
               about: 'A tap pets him. From here you can send him to sleep, wake him, or switch him off.', does: 'send him to sleep, wake him or switch him off' },
-    buzzer: { chip: 'Sound', k: 'His speaker', t: 'Sound and his clock', cards: ['c-sound', 'c-findme'],
+    buzzer: { chip: 'Sound', k: 'His speaker', t: 'Sound and his clock', cards: ['c-sound', 'c-helper', 'c-days', 'c-findme'],
               about: 'His beeps and songs, and the clock that tells him when it is night.', does: 'quieten him and set his clock' },
     wifi:   { chip: 'WiFi', k: 'His radio', t: 'WiFi and his own page', cards: ['c-wifi', 'c-page'],
               about: 'The network he checks in on for new scenes, and the page he serves on it.', does: 'change his WiFi and open his own page' },
@@ -1524,10 +1640,11 @@ $('demo').onclick = async () => {
   await greet(new Demo(), true);
 };
 const known = GeedoLink.supported ? await GeedoLink.known() : [];
-if (/^#demo(-wifi|-hot)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button
+if (/^#demo(-wifi|-hot|-v90|-v91)?$/.test(location.hash)) await greet(new Demo(), true);   // #demo-wifi: his WiFi in trouble; #demo-hot: too hot, a damp button; #demo-v91 (or -v90): the newest cards
 else if (known.length) await greet(known[0], false);
 else if (GeedoLink.supported || GeedoBle.supported) state.textContent = 'Find him, then tap any part of him.';
 })();
 </script>
+<script src="assets/workshop.js" defer></script>
 </body>
 </html>

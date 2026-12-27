@@ -505,6 +505,19 @@ pack. Take one off from his page. When one is ready for every Geedo,
 
 ---
 
+## Code your own
+
+Geedo has an ESP32-C3 inside, and you can put a sketch of your own on him
+with the free Arduino IDE: draw on his screen, read his button, play his
+buzzer. The [Code page](code.html) has his wiring, how to set up the
+Arduino IDE, and five examples to start from (a message, a button counter,
+a tune, blinking eyes and a reaction game), each with the `partitions.csv`
+that keeps his animations safe. Keep him plugged in while your code is on
+him, and keep his buzzer quiet (the examples show how).
+
+When you're done, the [Firmware page](flash.html) puts Geedo back, with his
+WiFi, animations, packs and name all still there.
+
 ## The Geedo Discord
 
 Other owners hang out here:

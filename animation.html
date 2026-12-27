@@ -53,7 +53,9 @@
       <div class="actions">
         <a class="btn primary" id="dl" download hidden>Download .bin</a>
         <a class="btn" id="remix" hidden>Open in Studio</a>
+        <button class="heart" type="button" id="heart" hidden></button>
       </div>
+      <p class="small" id="chal" style="margin-top:14px" hidden></p>
       <p class="small" id="remixof" style="margin-top:14px;color:var(--blue-soft)" hidden></p>
     </div>
   </div>
@@ -89,9 +91,14 @@
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
       <a href="settings.html">My Geedo</a>
       <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
       <a href="GUIDE.md">Guide</a>
       <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
       <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
@@ -100,6 +107,8 @@
 </footer>
 
 <script src="assets/geedo.js"></script>
+<script src="assets/hub.js"></script>
+<script src="assets/hearts.js"></script>
 <script>
 (async () => {
   const G = window.Geedo;
@@ -136,6 +145,16 @@
     t.className = 'tag blue'; t.textContent = 'official';
     meta.append(t);
   }
+  // (v2) hearts, and the drawing challenge it was drawn for
+  $('heart').dataset.heart = a.id;
+  if (window.GeedoHearts) GeedoHearts.fill();
+  if (a.challenge) G.challenges().then(({ list, winners }) => {
+    const c = list.find(x => x.id === a.challenge);
+    if (!c) return;
+    $('chal').innerHTML = `${winners.has(a.id) ? '♛ The winner of' : '❄ Drawn for'} the <a href="challenge.html#${encodeURIComponent(c.id)}"></a> drawing challenge`;
+    $('chal').querySelector('a').textContent = c.title;
+    $('chal').hidden = false;
+  });
   if (a.pack) {
     const t = document.createElement('a');
     t.className = 'tag'; t.href = 'packs.html#' + encodeURIComponent(a.pack);
@@ -205,5 +224,6 @@
   }
 })();
 </script>
+<script src="assets/workshop.js" defer></script>
 </body>
 </html>

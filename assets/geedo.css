@@ -61,6 +61,23 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --gut:clamp(20px,4vw,48px);
   --max:1200px;
+  /* the wood: polished walnut, wood.jpg beside this file ("Walnut Veneer 02"
+     from Poly Haven, CC0, varnished a little). Use it only in this file (or
+     give an element the class "wood"): a url in it is found from where it is
+     used, so a page's own <style> would look in the wrong folder. */
+  --wood-img:url(wood.jpg);
+  --wood-size:1024px auto; /* it repeats with no seam */
+  --wood-base:#b58359;     /* its colour, while it loads */
+  --wood-ink:#1a120c;      /* small words on the wood: near black, to read on the dark grain */
+  /* two more woods: dark stained pine ("Coated Pine", Poly Haven, CC0) for the
+     solid buttons and the grain in the big headings, and the walnut bleached
+     pale for the plain buttons and the soft cards */
+  --pine-img:url(pine.jpg);
+  --pine-base:#683807;
+  --pale-img:url(wood-pale.jpg);
+  --pale-base:#e9d9cc;
+  /* polished, not glossy: the faintest sheen across it */
+  --wood-sheen:linear-gradient(105deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.07) 36%,rgba(255,255,255,.02) 48%,rgba(255,255,255,0) 62%);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -86,6 +103,12 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.08}
   letter-spacing:-.045em;line-height:.98;
 }
 .h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  :is(.display,.h1,main h1,header h1):not(:has(.rv-in)),.rv-in{
+    background:var(--pine-img) 50% 30%/520px auto,var(--pine-base);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  :is(.dark,.closing,.wood,.panel2) :is(.display,.h1,h1,h2,.rv-in){background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+}
 .h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em}
 .h3{font-size:18px;font-weight:600;letter-spacing:-.015em}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);line-height:1.6;max-width:58ch}
@@ -167,13 +190,14 @@ section{padding-block:clamp(48px,6vw,96px)}
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.005em;
   padding:12px 22px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--line-bright);background:var(--bg);color:var(--text);
-  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+  border:1px solid rgba(0,0,0,.12);background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);color:var(--text);
+  transition:border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),filter .2s var(--ease);
 }
 .btn:hover{border-color:var(--text)}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.primary:hover{background:#262626;border-color:#262626}
+.btn.primary,.btn.p,.btn.yellow,.btn.blue,.btn.ink,.dark .btn.primary,button.chip[aria-pressed="true"],
+.tag.ink,.tag.blue,.badge.winner,.heart.on{background:var(--pine-img) 50% 50%/512px auto,var(--pine-base);border-color:transparent;color:#fff}
+.btn.primary:hover,.btn.p:hover,.btn.ink:hover,.dark .btn.primary:hover{border-color:transparent;filter:brightness(1.18)}
 .btn.plain{border-color:transparent;background:transparent;padding-inline:0;color:var(--text)}
 .btn.plain:hover{text-decoration:underline;text-underline-offset:4px}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
@@ -190,7 +214,7 @@ section{padding-block:clamp(48px,6vw,96px)}
 /* ---------------------------------------------------------------- cards */
 .cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .card{
-  border:1px solid var(--line);border-radius:18px;background:var(--bg);
+  border:1px solid rgba(0,0,0,.08);border-radius:18px;background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);
   padding:14px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
 }
 .card:hover{border-color:var(--line-bright);box-shadow:var(--pencil-lift)}
@@ -208,7 +232,6 @@ section{padding-block:clamp(48px,6vw,96px)}
 
 button.chip{cursor:pointer}
 button.chip:hover{color:var(--text);border-color:var(--text)}
-button.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* ---------------------------------------------------------------- forms */
 .field{
@@ -253,18 +276,22 @@ button.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);c
 
 /* ---------------------------------------------------------------- photos
    For the real photographs: a clean print on a soft stage. */
-.polaroid{background:var(--bg-soft);border-radius:18px;overflow:hidden;margin:0}
+.polaroid{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);border-radius:18px;overflow:hidden;margin:0}
+.feat,.pack,.shop .product{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base)}
+/* the Studio's solid buttons, pine like the rest (set here: its page is a folder down) */
+.app button.primary,.modal button.primary,.app button.active,.modal .step .n,.st.published{background:var(--pine-img) 50% 50%/512px auto,var(--pine-base)}
 .polaroid img{width:100%;height:auto;display:block}
 .polaroid figcaption{font-size:13px;color:var(--mute);padding:10px 14px 12px}
 
 /* ---------------------------------------------------------------- footer
-   Black, end to end: the logo, and one row of links. */
-footer{margin-top:auto;padding-block:clamp(36px,5vw,56px);background:#000;color:#fff}
-footer .logo{color:#fff;font-size:15px}
+   The tabletop, end to end: the logo, and one row of links. */
+footer{margin-top:auto;padding-block:clamp(36px,5vw,56px);color:var(--ink);box-shadow:inset 0 1px 0 rgba(0,0,0,.14)}
+footer,.dark,.closing,.wood{background:var(--wood-sheen),var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base)}
+footer .logo{color:var(--ink);font-size:15px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 26px}
-.foot-links a{font-size:14px;color:#9a9a9a;transition:color .15s}
-.foot-links a:hover{color:#fff}
+.foot-links a{font-size:14px;font-weight:500;color:var(--wood-ink);transition:color .15s}
+.foot-links a:hover{color:var(--ink)}
 
 /* ---------------------------------------------------------------- misc */
 .spin{
@@ -337,47 +364,36 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 
-/* ---------------------------------------------------------------- on black
-   The hero, a band, the footer: the same parts with the colours swapped. */
-.dark{background:#000;color:#fff}
-.dark .lead,.dark .mute{color:#a1a1a1}
-.dark .micro{color:#8a8a8a}
-.dark .btn{background:transparent;border-color:#3d3d3d;color:#fff}
-.dark .btn:hover{border-color:#fff}
-.dark .btn.primary{background:#fff;border-color:#fff;color:#000}
-.dark .btn.primary:hover{background:#e4e4e4;border-color:#e4e4e4}
-.dark .screen{border-color:#262626}
-.dark ::selection{background:#fff;color:#000}
+/* ---------------------------------------------------------------- on the wood
+   A band, a panel, the footer: the tabletop, with the words in ink. */
+.dark{color:var(--ink)}
+.dark .lead,.dark .mute,.dark .micro{color:var(--wood-ink)}
+.dark .btn{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);border-color:rgba(0,0,0,.12);color:var(--ink)}
+.dark .btn:hover{border-color:var(--ink)}
+.dark .screen{border-color:rgba(0,0,0,.4)}
 
-.nav.dark{background:rgba(0,0,0,.78);border-bottom-color:#1c1c1c}
-.nav.dark .logo{color:#fff}
-.nav.dark .logo img.mark{filter:invert(1)}
-.nav.dark a.link{color:#9a9a9a}
-.nav.dark a.link:hover,.nav.dark a.link[aria-current]{color:#fff}
-.nav.dark a.link[aria-current]::after{background:#fff}
-.nav.dark .nav-toggle{color:#fff}
-@media (max-width:680px){
-  .nav.dark .nav-links{background:#000;border-bottom-color:#1c1c1c}
-  .nav.dark .nav-links a.link{border-top-color:#1c1c1c}
-}
+/* the top of a page: a white wall, and the tabletop he stands on. The table
+   starts behind him, part way up (--desk, from the top of the box it is
+   put on), and runs off the bottom of the page's top, which clips it. */
+.on-desk{position:relative;isolation:isolate}
+.on-desk::before{content:'';position:absolute;z-index:-1;top:var(--desk,62%);left:-100vw;right:-100vw;height:200vh;
+  background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,0)) 0 0/100% 120px no-repeat,var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base);box-shadow:0 -1px 0 rgba(0,0,0,.1)}
 
 /* ---------------------------------------------------------------- the shop
    The way to buy him is on every page: a pill at the end of the bar, and a
    black band over the footer where a page closes on it. What the buttons
    say, where they go and the price are set in one place, assets/product.js. */
 .nav .buy{padding:7px 17px;font-size:13.5px}
-.nav.dark .buy{background:#fff;border-color:#fff;color:#000}
-.nav.dark .buy:hover{background:#e4e4e4;border-color:#e4e4e4}
-.closing{background:#000;color:#fff;text-align:center;padding-block:clamp(64px,9vw,128px);border-bottom:1px solid #1c1c1c}
-.closing .price{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#a1a1a1}
-.on-sale .closing .price,.has-price .closing .price{color:#fff;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.closing{color:var(--ink);text-align:center;padding-block:clamp(64px,9vw,128px);border-bottom:1px solid rgba(0,0,0,.12)}
+.closing .price{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:var(--wood-ink)}
+.on-sale .closing .price,.has-price .closing .price{color:var(--ink);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
 .closing .row{justify-content:center;margin-top:22px}
 
 /* two panels side by side: a title, something to look at, a button */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.panel2{border-radius:28px;padding:clamp(24px,3.4vw,44px);background:var(--bg-soft);
+.panel2{border-radius:28px;padding:clamp(24px,3.4vw,44px);background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);
         display:flex;flex-direction:column;gap:clamp(20px,2.6vw,32px);justify-content:space-between}
-.panel2.dark{background:#000}
+.panel2.dark{background:var(--wood-sheen),var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base)}
 .panel2 h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1.04}
 .panel2 .boxart{width:min(230px,62%);margin:0 auto}
 .panel2 .row{gap:10px}
@@ -407,10 +423,9 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .signup.sent .signup-row,.signup.sent .signup-note{display:none}
 .signup.sent .signup-thanks{display:block}
 .closing .signup-note,.closing .signup-thanks{text-align:center;margin-left:0}
-.dark .signup-row{background:transparent;border-color:#3d3d3d}
-.dark .signup-row:focus-within{border-color:#fff}
-.dark .signup input::placeholder{color:#8a8a8a}
-.dark .signup-note{color:#8a8a8a}
+.dark .signup-row{background:#fff;border-color:#fff}
+.dark .signup-row:focus-within{border-color:var(--ink)}
+.dark .signup-note{color:var(--wood-ink)}
 
 /* him, for real: a film, and photographs */
 .real{display:grid;gap:clamp(12px,1.6vw,20px)}
@@ -427,7 +442,7 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 
 /* the answers that make it safe to buy: his box, the post, a promise */
 .answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,3.4vw,44px)}
-.answer{background:var(--bg-soft);border-radius:24px;padding:clamp(20px,2.4vw,30px)}
+.answer{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);border-radius:24px;padding:clamp(20px,2.4vw,30px)}
 .answer h3{font-size:clamp(19px,1.9vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 12px}
 .answer p,.answer ul{margin:0;padding:0;list-style:none;font-size:16.5px;line-height:1.5;color:var(--mute)}
 .answer li+li{margin-top:3px}
@@ -455,7 +470,7 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .signup.is-stand-in::before{margin:0 0 14px 4px}
 .closing .signup.is-stand-in{text-align:center}
 .closing .signup.is-stand-in::before{margin-left:0}
-.dark .signup.is-stand-in::before{color:#a1a1a1}
+.dark .signup.is-stand-in::before{color:var(--wood-ink)}
 .signup input:disabled{cursor:not-allowed}
 .signup input:disabled::placeholder{color:var(--dim)}
 .answer.is-stand-in,.quote.is-stand-in{outline:1.5px dashed #9a9a9a;outline-offset:-1.5px;
@@ -492,12 +507,9 @@ html.preview body{padding-bottom:64px}
 .sticker{position:absolute;right:10px;top:10px;z-index:2;background:#fff;color:var(--ink);font:600 10.5px/1 var(--mono);
   letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
 .sticker.left{right:auto;left:10px}
-.tag{display:inline-block;background:var(--bg-soft);color:var(--mute);padding:2px 9px;border-radius:999px;
+.tag{display:inline-block;background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);color:var(--mute);padding:2px 9px;border-radius:999px;
   font-weight:600;font-size:11.5px;letter-spacing:.01em;white-space:nowrap;vertical-align:middle}
-.tag.blue{background:var(--ink);color:#fff}
-.tag.ink{background:var(--ink);color:#fff}
 .tag.soft{background:var(--line);color:var(--text)}
-.btn.yellow,.btn.blue,.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.yellow:hover,.btn.blue:hover,.btn.ink:hover{background:#262626;border-color:#262626}
 .btn.ghost{background:transparent}
 .btn.sm{font-size:13.5px;padding:8px 15px}
@@ -508,13 +520,14 @@ html.preview body{padding-bottom:64px}
 .panel-head a.more:hover{text-decoration:underline;text-underline-offset:4px}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
-.box.y{background:var(--bg-soft);border-color:var(--bg-soft)}
-.box.b{background:var(--ink);border-color:var(--ink);color:#fff}
-.box.soft{background:var(--bg-soft)}
+.box.y{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);border-color:transparent}
+.box.b{background:var(--wood-sheen),var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base);border-color:transparent;color:var(--ink)}
+.box.b p{color:var(--wood-ink)}
+.box.soft{background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base)}
 .box h3{font-size:19px;margin:0 0 8px}
 .box p{color:var(--mute);line-height:1.6}
 .box.b p{color:#bdbdbd}
-.box .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;
+.box .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pine-img) 50% 50%/512px auto,var(--pine-base);color:#fff;
   font-family:var(--mono);font-weight:500;font-size:13px;margin-bottom:12px}
 .box.b .n{background:#fff;color:var(--ink)}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
@@ -532,10 +545,96 @@ a.maker:hover{border-color:var(--text)}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
 .stat{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:10px 14px;min-width:90px}
 .card .sticker{font-size:10px;padding:5px 8px;top:22px;right:22px}
-.maker i,.avatar{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;
+.maker i,.avatar{width:28px;height:28px;border-radius:50%;background:var(--pine-img) 50% 50%/512px auto,var(--pine-base);color:#fff;display:inline-grid;place-items:center;
   font-style:normal;font-size:13px;font-weight:600;flex:none;text-transform:uppercase}
 .avatar.lg{width:64px;height:64px;font-size:26px}
 .avatar.xl{width:96px;height:96px;font-size:40px;border:4px solid #fff;box-shadow:var(--pencil-lift)}
 .stat .v{font-weight:700;font-size:22px;line-height:1.1;display:block;letter-spacing:-.02em}
 @media (max-width:860px){.hero-shot{width:min(100%,440px);justify-self:start}}
 @media (max-width:680px){.feed{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.panel{border-radius:18px}}
+
+/* ---- badges (makers) and hearts ------------------------------------------- */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;border:1.5px solid var(--line-bright);
+       background:var(--bg-lift);color:var(--text);white-space:nowrap}
+.badge.winner{border-color:transparent}
+.heart{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;
+       border:var(--pen);background:var(--bg-lift);color:var(--text);cursor:pointer}
+.heart .h{font-size:16px;line-height:1}
+.heart.on{border-color:transparent}
+.heart-say{font-size:12.5px;color:var(--mute);margin-left:8px}
+
+/* ================================================================ the workshop
+   The site is Geedo's workshop: a wall, a workbench (the footer), wooden boards
+   screwed up on the wall, cardboard menus and cards taped or nailed up a little
+   crooked, supplies lying about and other Geedos hanging out. The scenery is
+   put in by assets/workshop.js; everything here is the look. */
+:root{
+  --card-img:url(cardboard.jpg);
+  --card-base:#c8a477;
+  --card-ink:#45362a;      /* small words on cardboard: grey is too faint on it */
+  --planks:repeating-linear-gradient(180deg,transparent 0 107px,rgba(40,22,8,.35) 107px 108px,rgba(255,255,255,.08) 108px 109px);
+}
+
+/* the menu bar: a strip of cardboard along the top of the wall, its bottom edge torn */
+.nav{background:var(--card-img) 0 0/512px auto,var(--card-base);-webkit-backdrop-filter:none;backdrop-filter:none;
+     border-bottom:0;box-shadow:0 6px 10px -8px rgba(40,22,8,.55);--mute:var(--card-ink)}
+.nav::after{content:'';position:absolute;left:0;right:0;top:100%;height:7px;pointer-events:none;
+  background:var(--card-img) 0 -60px/512px auto,var(--card-base);
+  -webkit-mask:url(workshop/torn.svg) 0 0/140px 7px repeat-x;mask:url(workshop/torn.svg) 0 0/140px 7px repeat-x}
+.nav a.link:hover,.nav a.link[aria-current]{color:var(--ink)}
+@media (max-width:680px){
+  .nav-links{background:var(--card-img) 0 0/512px auto,var(--card-base);border-bottom-color:rgba(40,22,8,.2)}
+  .nav-links a.link{border-top-color:rgba(40,22,8,.15)}
+}
+
+/* cards: cardboard, taped up (or nailed), never quite straight; straighten when pointed at */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid){
+  position:relative;background:var(--card-img) 0 0/512px auto,var(--card-base);border-color:transparent;border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 20px -14px rgba(40,22,8,.6);
+  --mute:var(--card-ink);--dim:#5e4b38;transition:rotate .35s var(--ease),box-shadow .35s var(--ease),transform .2s var(--ease)}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+1){rotate:-.7deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+2){rotate:.5deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n){rotate:-.3deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):hover{rotate:0deg}
+/* a strip of masking tape across the top... */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft)::before{
+  content:'';position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;margin-left:-48px;pointer-events:none;
+  background:url(workshop/tape.png) center/100% 100% no-repeat;rotate:-3deg}
+/* ...or, on every other one, a nail */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft):nth-child(even)::before{
+  top:6px;width:15px;height:17px;margin-left:-7.5px;background-image:url(workshop/nail.png);rotate:0deg}
+.polaroid::before{content:'';position:absolute;z-index:2;top:7px;left:50%;width:15px;height:17px;margin-left:-7.5px;background:url(workshop/nail.png) center/100% no-repeat}
+
+/* wooden boards: screwed to the wall at the corners, hung a touch crooked */
+body :is(.panel2.dark,.box.b,.now,.built,.shot.more .locked){position:relative}
+body :is(.panel2.dark,.box.b,.now,.built,.shot.more .locked)::after{content:'';position:absolute;inset:10px;pointer-events:none;
+  background:url(workshop/screw.png) 0 0/16px no-repeat,url(workshop/screw.png) 100% 0/16px no-repeat,
+             url(workshop/screw.png) 0 100%/16px no-repeat,url(workshop/screw.png) 100% 100%/16px no-repeat}
+body .panel2.dark{rotate:-.6deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .now{rotate:.4deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .built{rotate:-.3deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .box.b{rotate:.5deg}
+/* the long boards (the band before the bench, and the bench itself) are planks */
+footer,.closing{background:var(--planks),var(--wood-sheen),var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base)}
+.closing{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+
+/* ---- the scenery: 3D pictures of the workshop (assets/workshop/), never in the way */
+/* the room at the top of the home and sign-up pages: its top fades into the page, its sides
+   too on a screen wider than it; his own eyes play on his screen (assets/workshop.js lays them on) */
+.room{position:relative;margin:0;max-width:2400px;margin-inline:auto}
+.room img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-composite:intersect}
+.room picture{display:block}
+.room .glass{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;pointer-events:none}
+.room .glass .screen{border:0;border-radius:0}
+/* the workbench along the bottom of every page: one picture, wider than any screen, its middle
+   always in view; three Geedos meet at the little table there, until they notice you */
+.bench{position:relative;z-index:1;margin:clamp(40px,6vw,72px) 0 -4px;overflow:hidden;pointer-events:none}
+.bench .set{position:relative;left:50%;width:2320px;translate:-50% 0}
+.bench .set>img{display:block;width:100%;height:auto}
+.bench .film{position:absolute;display:block;max-width:none}
+@media (max-width:760px){.bench .set{width:1600px}}
+@media (prefers-reduced-motion:reduce){body :is(.card,.feat,.pack){transition:none}}

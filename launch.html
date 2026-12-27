@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geedo is coming — join the list</title>
+<meta name="description" content="Geedo is a little desk robot with a face. Join the list and hear the moment he launches.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Geedo">
+<meta property="og:title" content="Geedo is coming">
+<meta property="og:description" content="A little robot with a face, for your desk. Join the list and hear first.">
+<meta property="og:url" content="https://breadboardy.github.io/Geedo-Hub/launch.html">
+<meta property="og:image" content="https://breadboardy.github.io/Geedo-Hub/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  /* One job: the list. The top is him, awake, and the box. Everything below
+     is there to answer "why would I?" for somebody who scrolls. */
+  .lp{margin-top:-61px;padding:calc(61px + clamp(28px,5vw,72px)) 0 0;
+      background:var(--bg);color:var(--ink);overflow:hidden}
+  /* one column, as on the home page: the words and the box, then his room under them */
+  .lp-in{display:grid;justify-items:center;text-align:center}
+  .lp-copy{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+  .lp h1{margin:0}
+  .lp-sub{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--mute);max-width:34ch;margin-inline:auto}
+  .lp .signup{max-width:460px;width:100%;margin-inline:auto}
+  .lp .signup-note{margin-left:0;text-align:center}
+  .signup-age{display:flex;gap:10px;align-items:flex-start;justify-content:center;margin:12px 0 0;font-size:13.5px;color:var(--mute);line-height:1.4;cursor:pointer}
+  .signup-age input{margin-top:2px;accent-color:var(--ink);flex:none}
+  .signup.sent .signup-age{display:none}
+  .lp .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;justify-content:center}
+  /* his room under the words: the 3D picture of his workbench, its top fading into the page */
+  .lp .room{margin-top:calc(clamp(10px,2vw,24px) - 7vw);width:100vw;margin-inline:calc(50% - 50vw)}
+  @media (max-width:760px){.lp .room{margin-top:calc(12px - 16vw)}}
+  /* why join */
+  .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+  .why div{border-top:1px solid var(--ink);padding-top:16px}
+  .why b{display:block;font-size:clamp(20px,2vw,24px);letter-spacing:-.025em;margin-bottom:8px}
+  .why p{margin:0;color:var(--mute);line-height:1.55}
+  /* him */
+  .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+  .feat{margin:0;border-radius:24px;padding:clamp(14px,1.6vw,20px)}
+  .feat .screen{border:0;border-radius:12px;aspect-ratio:2/1}
+  .feat .screen canvas{width:100%!important;height:auto!important}
+  .feat figcaption{padding:clamp(14px,1.6vw,20px) 4px 4px;font-size:clamp(18px,1.7vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .head{margin-bottom:clamp(22px,3vw,36px)}
+  .faq{max-width:720px}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{cursor:pointer;font-size:clamp(17px,1.6vw,19px);font-weight:600;letter-spacing:-.015em}
+  .faq p{margin:10px 0 0;color:var(--mute);line-height:1.6}
+  section.wrap{padding-block:clamp(44px,6vw,88px)}
+  @media (max-width:860px){
+    .why,.feats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<header class="lp">
+  <div class="wrap lp-in">
+    <div class="lp-copy">
+      <h1 class="display">Geedo is coming!</h1>
+      <p class="lp-sub">A little robot for your desk</p>
+      <form class="signup" data-geedo-part="email" hidden>
+        <label class="sr-only">Your email address</label>
+        <div class="signup-row">
+          <input type="email" required placeholder="Your email" autocomplete="email" inputmode="email">
+          <button class="btn primary" type="submit">Join the list</button>
+        </div>
+        <label class="signup-age"><input type="checkbox" required> I'm 18 or older</label>
+        <p class="signup-note"></p>
+        <p class="signup-thanks" role="status"></p>
+      </form>
+      <div class="hero-cta">
+        <a class="btn primary" data-geedo-buy data-soon="Join the Discord" data-sale="Get Geedo" data-with-email="Or join the Discord"
+           href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="btn" href="browse.html">See what he does</a>
+      </div>
+    </div>
+    <figure class="room" id="room" aria-label="Geedo on his workbench, his own eyes playing on his screen">
+      <picture>
+        <source media="(max-width:760px)" srcset="assets/workshop/room_tall.jpg" width="1080" height="1350">
+        <img src="assets/workshop/room_wide.jpg" width="2400" height="1200" decoding="async" fetchpriority="high"
+             alt="Geedo on a messy workbench, with stacks of paper that Geedos are sitting on, tape, a screwdriver, a battery and a shelf">
+      </picture>
+      <div class="glass" id="glass" aria-hidden="true"></div>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap">
+  <h2 class="h1 head">Why join?</h2>
+  <div class="why">
+    <div><b>Hear first</b><p>The day he launches</p></div>
+    <div><b>First in line</b><p>For launch-day prices</p></div>
+    <div><b>Hardly any email</b><p>Unsubscribe any time</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="h1 head">A life of his own</h2>
+  <div class="feats">
+    <figure class="feat"><div class="screen blank" data-face="og_eyes.bin"></div><figcaption>His face</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-face="doodle_fidgets.bin"></div><figcaption>Doodle face</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-anim="task_dj"></div><figcaption>New animations on their own</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="h1 head">Questions</h2>
+  <div class="faq">
+    <details><summary>When?</summary>
+      <p>Soon, the first ones are being made now</p></details>
+    <details><summary>How much?</summary>
+      <p><span data-geedo-price>Price to be announced</span></p></details>
+    <details><summary>My email?</summary>
+      <p>Only news about Geedo, never sold or shared</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script src="assets/product.js"></script>
+<script>
+(() => {
+  const { Screen, loadBin, manifest } = window.Geedo;
+  const glass = document.getElementById('glass');      // laid onto his screen in the picture by assets/workshop.js
+  loadBin('../assets/og_eyes.bin').then(anim => glass.replaceChildren(new Screen(anim, { scale: 1 }).el)).catch(() => {});
+  // his faces, idling: site pictures in assets/ (his own firmware drew them)
+  for (const slot of document.querySelectorAll('[data-face]')) {
+    loadBin('../assets/' + slot.dataset.face).then(anim => slot.replaceWith(new Screen(anim, { scale: +slot.dataset.scale || 2 }).el))
+      .catch(() => { slot.classList.remove('blank'); });
+  }
+  // one of his animations from the Hub's list (gone from the page if it is not there)
+  manifest().then(m => {
+    const anims = m.animations || [], byId = id => anims.find(a => a.id === id);
+    for (const slot of document.querySelectorAll('[data-anim]')) {
+      const a = byId(slot.dataset.anim);
+      if (!a) { slot.closest('.feat') && slot.closest('.feat').remove(); continue; }
+      loadBin(a.file).then(anim => slot.replaceWith(new Screen(anim, { scale: +slot.dataset.scale || 2 }).el))
+                     .catch(() => { slot.classList.remove('blank'); });
+    }
+  }).catch(() => {});
+})();
+</script>
+<script src="assets/workshop.js" defer></script>
+</body>
+</html>

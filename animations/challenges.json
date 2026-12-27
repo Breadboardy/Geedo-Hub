@@ -1,0 +1,13 @@
+{
+  "note": "The drawing challenges (challenge.html). One at a time: id (a-z, 0-9, -), title, theme, starts and ends (YYYY-MM-DD, both days in it), and winner - the id of the animation picked, or empty. An entry is an animation published with the challenge's id on it (the Studio's Publish offers it while the challenge is on; process_publish_issue.py writes it into manifest.json when the drawing is approved).",
+  "challenges": [
+    {
+      "id": "snow-day",
+      "title": "Snow day",
+      "theme": "Draw Geedo on a snowy day: building a snowman, sledging, catching snowflakes on his screen - anything wintry.",
+      "starts": "2026-12-14",
+      "ends": "2026-12-31",
+      "winner": ""
+    }
+  ]
+}

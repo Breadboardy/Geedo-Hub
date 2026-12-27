@@ -92,9 +92,14 @@
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
       <a href="settings.html">My Geedo</a>
       <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
       <a href="GUIDE.md">Guide</a>
       <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
       <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
@@ -105,6 +110,10 @@
 <script src="assets/geedo.js"></script>
 <script>
 const codeInput=document.getElementById('code');
+// A code handed over from the shop or a gift card (#code=...): after the #,
+// so it is never sent to any server, and taken off the address at once.
+(()=>{const c=new URLSearchParams(location.hash.slice(1)).get('code');
+  if(c){codeInput.value=c.toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);}})();
 const statusEl=document.getElementById('status');
 const result=document.getElementById('result');
 
@@ -322,5 +331,6 @@ function drawFrame(canvas, pixels){
   ctx.putImageData(img,0,0);
 }
 </script>
+<script src="assets/workshop.js" defer></script>
 </body>
 </html>

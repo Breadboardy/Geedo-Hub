@@ -91,31 +91,35 @@ function unpack(bytes){
       frames.push({ pixels, dur: bytes[8 + f] || 1 });
     }
   }
-  if (flags & 4) taskEyes(frames);           // a task scene: his eyes go over it, as on him
+  if (flags & 4) taskEyes(frames, (flags >> 3 & 3) === 3);   // a task scene: his eyes go over it, as on him
   return { frames, fps, loop: !!(flags & 1), pingpong: !!(flags & 2), task: !!(flags & 4) };
 }
 const unpackGda1 = unpack;                   // the old name, for anything still calling it
 
 /* A task scene (flags bit 2, firmware v57) has no eyes of its own: the robot
    draws his live, smaller, up at the top, looking down at what he is doing.
-   The page puts the same pair over every frame - 36 x 22 since firmware v68
-   (36 x 20 from v64, 30 x 18 before), centres 42 apart, rows 2..23 as he
-   looks down at the scene - with a ring of black round each, and a blink
-   once a loop. */
-function taskEyes(frames){
+   The page puts the same pair over every frame - since firmware v92 the
+   dome he eats his snacks with, 34 x 14: a round top, straight sides, a flat
+   bottom (21 x 22 and round in v90-91, 36 x 22 from v68, 30 x 18 before),
+   centres 38 apart, rows 4..17 - with a ring of black round each, and a
+   blink once a loop. */
+function taskEyes(frames, doze){
   const n = frames.length, blinkAt = Math.floor(n * 0.7);
   frames.forEach((fr, k) => {
-    const shut = n > 6 && (k === blinkAt || k === blinkAt + 1);
-    const h = shut ? 4 : 22, top = 13 - (h >> 1), r = shut ? 2 : 8;
-    for (const cx of [43, 85]){
-      const x0 = cx - 18, x1 = cx + 17, y1 = top + h - 1;
+    const shut = doze || (n > 6 && (k === blinkAt || k === blinkAt + 1));   // a nap (flags bits 3-4 = 3): shut, as on him
+    const h = shut ? 3 : 14, top = shut ? 14 : 4, r = shut ? 1 : 10, y1 = top + h - 1;
+    for (const cx of [45, 83]){
+      const x0 = cx - 17, x1 = x0 + 33;
       for (let y = top - 1; y <= y1 + 1; y++)
         for (let x = x0 - 1; x <= x1 + 1; x++)
           if (x >= 0 && x < W && y >= 0 && y < H) fr.pixels[y * W + x] = 0;
       for (let y = top; y <= y1; y++)
         for (let x = x0; x <= x1; x++){
-          const dx = Math.max(x0 + r - x, x - (x1 - r), 0), dy = Math.max(top + r - y, y - (y1 - r), 0);
-          if (dx * dx + dy * dy <= r * r) fr.pixels[y * W + x] = 1;
+          const dx = Math.max(x0 + r - x, x - (x1 - r), 0), dy = Math.max(top + r - y, 0);
+          if (dx * dx + dy * dy > r * r) continue;                 // the round top, straight sides
+          const ex = Math.max(x0 + 2 - x, x - (x1 - 2)), ey = y - (y1 - 2);
+          if (ex > 0 && ey > 0 && ex * ex + ey * ey > 4) continue;  // the flat bottom's corners, softened
+          fr.pixels[y * W + x] = 1;
         }
     }
   });
@@ -322,6 +326,50 @@ function makers(anims){
     .sort((x, y) => (y.official - x.official) || y.count - x.count || x.name.localeCompare(y.name));
 }
 const makerHref = name => `maker.html?name=${encodeURIComponent(name)}`;
+
+/* A maker's badges: earned by what they have made, so there is nothing to
+   keep but the animations themselves. `winners` is the set of animation ids
+   picked in a drawing challenge (animations/challenges.json). The team's
+   own work has none - they are for the people drawing for him. */
+const BADGES = [
+  ['first',   '✎', 'First drawing',    'Their first animation is on the Hub'],
+  ['five',    '★', 'Five drawings',    'Five animations on the Hub'],
+  ['ten',     '★★', 'Ten drawings',    'Ten animations on the Hub'],
+  ['remix',   '⟲', 'Remixer',          'Made something new from somebody else\'s animation'],
+  ['entered', '❄', 'Challenge entry',  'Drew for a drawing challenge'],
+  ['winner',  '♛', 'Challenge winner', 'Picked as the best of a drawing challenge'],
+];
+function badges(m, winners = new Set()){
+  if (!m || m.official) return [];
+  const a = m.anims || [], have = new Set();
+  if (a.length >= 1) have.add('first');
+  if (a.length >= 5) have.add('five');
+  if (a.length >= 10) have.add('ten');
+  if (a.some(x => x.remix_of)) have.add('remix');
+  if (a.some(x => x.challenge)) have.add('entered');
+  if (a.some(x => winners.has(x.id))) have.add('winner');
+  if (have.has('ten')) have.delete('five');
+  return BADGES.filter(b => have.has(b[0])).map(([key, icon, label, title]) => ({ key, icon, label, title }));
+}
+function badgeRow(list){
+  const row = document.createElement('div');
+  row.className = 'badges';
+  for (const b of list){
+    const el = document.createElement('span');
+    el.className = 'badge ' + b.key; el.title = b.title;
+    el.textContent = `${b.icon} ${b.label}`;
+    row.append(el);
+  }
+  return row;
+}
+// The challenges, and the ids of their winners.
+async function challenges(){
+  try {
+    const j = await (await fetch(ROOT + 'animations/challenges.json', { cache: 'no-cache' })).json();
+    const list = Array.isArray(j.challenges) ? j.challenges : [];
+    return { list, winners: new Set(list.map(c => c.winner).filter(Boolean)) };
+  } catch (e) { return { list: [], winners: new Set() }; }
+}
 const initial = name => (name || '?').trim().charAt(0);
 
 /* ---- a card: one animation on a page ---------------------------------------
@@ -473,5 +521,6 @@ try { motion(); } catch (e) { document.documentElement.classList.remove('motion'
 
 window.Geedo = { W, H, unpack, unpackGda1, Screen, loadBin, manifest, firmware, pretty, HUB, ROOT,
                  all, isSystem, newest, ago, datestr, isNew, kb, param, makers, makerHref, initial, card, bigScreen,
+                 badges, badgeRow, challenges,
                  OFFICIAL, official };
 })();

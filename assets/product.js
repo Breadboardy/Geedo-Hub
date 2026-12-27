@@ -170,7 +170,7 @@ window.GeedoProduct = {
       const label = form.querySelector('label'); if (label) label.htmlFor = id;
       const dead = fake && !preview;      // a placeholder on the live page
       input.disabled = dead; if (send) send.disabled = dead;
-      if (note) note.textContent = dead ? 'The email box goes here. It is not switched on yet.' : cfg.note || '';
+      if (note) note.textContent = dead ? 'Not switched on yet' : cfg.note || '';
       if (dead) continue;
       live = true;
       if (!fake) { form.action = cfg.action; form.method = 'post'; form.target = '_blank'; }

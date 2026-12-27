@@ -44,6 +44,7 @@ import gda, gif
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / 'animations' / 'examples'
 MANIFEST = ROOT / 'animations' / 'manifest.json'
+CHALLENGES = ROOT / 'animations' / 'challenges.json'   # the drawing challenges (challenge.html)
 HUB_FILE = ROOT / 'assets' / 'hub.json'
 
 MAX_FRAMES = 96          # the format holds 255, but his shelf is small
@@ -231,7 +232,22 @@ def from_hub(sid, sha):
                 'frames': [{'pixels': unpage(f), 'dur': int(d)} for f, d in zip(a['frames'], a['durs'])]})
     if sub.get('remix_of'):
         data['remix_of'] = str(sub['remix_of'])
+    if sub.get('challenge'):
+        data['challenge'] = str(sub['challenge'])
     return data, {'id': sid, 'maker': maker, 'maker_key': mkey}
+
+
+def challenge_of(data):
+    """The challenge a drawing was entered in, if the Hub's list has it - or ''."""
+    want = str(data.get('challenge') or '')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,31}', want):
+        return ''
+    try:
+        with open(CHALLENGES) as f:
+            ids = {c.get('id') for c in json.load(f).get('challenges', [])}
+    except (OSError, ValueError):
+        return ''
+    return want if want in ids else ''
 
 
 def md(text):
@@ -359,6 +375,7 @@ def main():
                           "so this one needs another name")
         remix_of = data.get('remix_of') or ''
         remix_of = safe_id(remix_of)[:40] if remix_of else ''
+        challenge = challenge_of(data)
 
         lines.append("**Looks good.** It plays the way Geedo would play it:")
         lines.append("")
@@ -367,6 +384,8 @@ def main():
         lines.append(f"- {len(blob):,} bytes packed · busiest second has {worst} big flash{'es' if worst != 1 else ''} (limit {FLASH_MAX_PER_S})")
         if remix_of:
             lines.append(f"- a remix of `{remix_of}`")
+        if challenge:
+            lines.append(f"- entered in the drawing challenge `{challenge}`")
         if hub:
             lines.append("- sent from the Studio, signed in as that maker")
         elif not is_owner and account_holds(maker):
@@ -402,6 +421,8 @@ def main():
             entry['issue'] = int(number) if str(number).isdigit() else number
             if remix_of:
                 entry['remix_of'] = remix_of
+            if challenge:
+                entry['challenge'] = challenge
             with open(MANIFEST, 'w') as f:
                 json.dump(manifest, f, indent=2)
                 f.write('\n')

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  .pack{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);box-shadow:var(--pencil)}
+  .pack{border:var(--pen);border-radius:var(--wobble-box);box-shadow:var(--pencil)}
   .pack:nth-child(2n){border-radius:var(--wobble-box-2)}
   .pack-head{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:20px 22px}
   .pack-head h3 span{color:var(--dim);font-weight:500;margin-left:.35em}
@@ -23,7 +23,7 @@
   .ladder .dear{color:var(--bad)}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,52px)}
   .shop{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  .product{background:var(--bg-lift);border:var(--pen);border-radius:var(--wobble-box);
+  .product{border:var(--pen);border-radius:var(--wobble-box);
            padding:22px;box-shadow:var(--pencil);display:flex;flex-direction:column;gap:6px}
   .product:nth-child(2n){border-radius:var(--wobble-box-2)}
   .product .boxart{width:min(190px,60vw);margin:10px auto 18px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.1))}
@@ -32,16 +32,39 @@
   .product .rowb>*{white-space:nowrap}
   .product.soon .boxart{filter:opacity(.38)}
   .hero-box{width:min(300px,70vw)}
-  .built{background:var(--ink);color:#fff;border-radius:var(--wobble-box);padding:clamp(22px,3vw,34px);margin-bottom:clamp(30px,4vw,48px);
+  .built{color:var(--ink);border-radius:var(--wobble-box);padding:clamp(22px,3vw,34px);margin-bottom:clamp(30px,4vw,48px);
          display:grid;grid-template-columns:auto 1fr;gap:10px clamp(18px,3vw,36px);align-items:center}
   .built b{font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:-.05em;line-height:.9}
   .built h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
-  .built p{margin-top:6px;color:#c8c8c8;font-size:15px;line-height:1.5;max-width:62ch}
+  .built p{margin-top:6px;color:var(--wood-ink);font-size:15px;line-height:1.5;max-width:62ch}
   @media (max-width:560px){.built{grid-template-columns:1fr}}
   .inside{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
   .inside .pack{padding:20px 22px}
   .inside ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
   .inside li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--bg-soft)}
+  /* the test shop (assets/shop.js) */
+  .shop-note{margin:-6px 0 22px}
+  .shop-dlg{border:var(--pen);border-radius:var(--wobble-box);background:var(--bg-lift);color:var(--text);box-shadow:var(--pencil-lift);
+            padding:clamp(20px,3vw,30px);width:min(440px,calc(100vw - 32px));position:fixed}
+  .shop-dlg::backdrop{background:rgba(0,0,0,.35)}
+  .shop-dlg .x{position:absolute;top:10px;right:14px;font-size:18px}
+  .shop-dlg h2{margin-right:30px}
+  .shop-dlg p{margin:10px 0}
+  .shop-form{display:grid;gap:12px;margin-top:14px}
+  .shop-form label{display:grid;gap:6px;font-size:13.5px;font-weight:500}
+  .shop-err{color:var(--bad);min-height:1em}
+  .shop-err:empty{display:none}
+  .shop-test{background:var(--bg-soft);border-radius:12px;padding:10px 12px}
+  .shop-price b{font-size:24px;letter-spacing:-.02em}
+  .shop-code{font-family:var(--mono);font-size:clamp(20px,5vw,26px);letter-spacing:.06em;text-align:center;padding:14px;
+             border:1.5px dashed var(--line-bright);border-radius:12px;user-select:all;overflow-wrap:anywhere}
+  .my-codes{margin-top:clamp(30px,4vw,44px)}
+  .my-codes .rowb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .my-codes .codes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+  .my-codes li{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;align-items:center;padding:12px 16px;
+               border:var(--pen);border-radius:14px;background:var(--bg-lift)}
+  .my-codes code{font-family:var(--mono);font-size:15px;letter-spacing:.05em;user-select:all}
+  @media (max-width:560px){.my-codes li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -81,16 +104,17 @@
   </div>
 
   <section style="margin-top:clamp(36px,5vw,60px)">
-    <div class="built">
+    <div class="built wood">
       <b>Loads</b>
       <div>
         <h2>of animations built into every Geedo</h2>
         <p>The Weather scenes and the whole Doodle face used to be packs. Now every Geedo carries them, with his tasks, from the moment he is switched on. No code needed.</p>
       </div>
     </div>
+    <p class="small mute shop-note" id="shop-note"></p>
     <div class="shop">
 
-      <article class="product" id="p-stick2">
+      <article class="product" id="p-stick2" data-pack="stick2">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Stickman Pack Vol. 2</h3>
@@ -99,7 +123,7 @@
           <a class="btn plain" href="unlock.html">Redeem →</a>
         </div>
       </article>
-      <article class="product" id="p-sports">
+      <article class="product" id="p-sports" data-pack="sports">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Sports Pack</h3>
@@ -108,7 +132,7 @@
           <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-      <article class="product" id="p-music">
+      <article class="product" id="p-music" data-pack="music">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Music Pack</h3>
@@ -117,7 +141,7 @@
           <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-      <article class="product" id="p-makers">
+      <article class="product" id="p-makers" data-pack="makers">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Makers Pack</h3>
@@ -126,7 +150,7 @@
           <a class="btn plain" href="#inside">What's inside →</a>
         </div>
       </article>
-      <article class="product" id="p-games">
+      <article class="product" id="p-games" data-pack="games">
         <div class="boxart"><img src="assets/box.svg" alt="" width="240" height="224"
              style="width:100%;height:auto"></div>
         <h3>Games Pack</h3>
@@ -145,6 +169,7 @@
       </article>
 
     </div>
+    <div class="my-codes" id="my-codes" hidden></div>
   </section>
 
   <section id="inside" style="margin-top:clamp(48px,6vw,80px)">
@@ -168,9 +193,14 @@
       <a href="browse.html">Animations</a>
       <a href="packs.html">Packs</a>
       <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
       <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
       <a href="settings.html">My Geedo</a>
       <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
       <a href="GUIDE.md">Guide</a>
       <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
       <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
@@ -179,6 +209,8 @@
 </footer>
 
 <script src="assets/geedo.js"></script>
+<script src="assets/hub.js"></script>
+<script src="assets/shop.js"></script>
 <script>
 (async () => {
   const { Screen, loadBin, manifest } = window.Geedo;
@@ -191,5 +223,6 @@
     document.getElementById('box-live').replaceChildren(new Screen(anim, { scale: 1 }).el)).catch(() => {});
 })();
 </script>
+<script src="assets/workshop.js" defer></script>
 </body>
 </html>

@@ -29,12 +29,12 @@
   .app button:active,.modal button:active{transform:scale(.98)}
   .app button.ghost,.modal button.ghost{border-color:transparent;background:transparent}
   .app button.ghost:hover,.modal button.ghost:hover{background:var(--bg-soft);border-color:transparent}
-  .app button.primary,.modal button.primary,.app button.active{background:var(--ink);border-color:var(--ink);color:#fff}
-  .app button.primary:hover,.modal button.primary:hover{background:#262626;border-color:#262626}
+  .app button.primary,.modal button.primary,.app button.active{border-color:transparent;color:#fff}   /* the pine: assets/geedo.css */
+  .app button.primary:hover,.modal button.primary:hover{border-color:transparent;filter:brightness(1.18)}
   .app button.danger:hover{color:var(--bad);background:#fdf0ee}
   .app button[disabled],.modal button[disabled]{opacity:.4;cursor:not-allowed;transform:none}
   .app button[disabled]:hover,.modal button[disabled]:hover{border-color:var(--line-bright)}
-  .app button.primary[disabled]:hover,.modal button.primary[disabled]:hover{background:var(--ink);border-color:var(--ink)}
+  .app button.primary[disabled]:hover,.modal button.primary[disabled]:hover{border-color:transparent}
 
   /* things to type in and tick */
   .app input[type=number],.app input[type=text],.modal input[type=text],.modal input[type=password],.app select,.modal select{
@@ -134,7 +134,7 @@
   .modal-actions button{padding:10px 18px;font-size:14px}
   .modal .step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg-soft);border-radius:18px;padding:14px 16px;margin-top:8px}
   .modal .step::before{content:none}
-  .modal .step .n{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 13px/1 var(--mono)}
+  .modal .step .n{width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font:500 13px/1 var(--mono)}
   .modal .step h3{margin:6px 0 4px;font-size:16px;font-weight:600;letter-spacing:-.015em}
   .modal .step p{margin:0;font-size:13.5px}
   .modal .step button{margin-top:10px;padding:8px 15px}
@@ -204,7 +204,7 @@
   .mine .it .why{grid-column:1/-1;font-size:13.5px;line-height:1.5;color:var(--text);border-left:2px solid var(--line-bright);padding:2px 0 2px 12px;margin-top:8px;
                  user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
   .st{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line-bright);color:var(--mute);white-space:nowrap}
-  .st.published{background:var(--ink);border-color:var(--ink);color:#fff}
+  .st.published{border-color:transparent;color:#fff}
   .st.declined{color:var(--bad);border-color:#ecc7c2}
   .nothing{padding:22px 16px;text-align:center;color:var(--mute);font-size:14.5px;line-height:1.5;background:var(--bg-soft);border-radius:14px}
   .modal .row .by{flex:1;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
@@ -248,6 +248,7 @@
     .tiny .lead{margin:18px 0 28px}
     .tiny-foot{display:block}
   }
+#btnLive.on{background:#1a7f37;color:#fff;border-color:#1a7f37}
 </style>
 </head>
 <body>
@@ -290,6 +291,7 @@
     <span class="pill" id="statusPill">1 frame · 8 fps</span>
     <div class="group">
       <button id="btnExport" class="ghost">Export</button>
+      <button id="btnLive" class="ghost" title="Show what you draw on his screen as you draw it (his cable, Chrome or Edge)">Live on Geedo</button>
       <button id="btnSend">Try on Geedo</button>
       <button id="btnPublish" class="primary">Publish</button>
       <button id="btnAccount" class="ghost" hidden>Sign in</button>
@@ -543,6 +545,7 @@
       <label class="chk"><input type="checkbox" class="rule"> I drew this myself. It's not a character from a game, a film or a show.</label>
       <label class="chk"><input type="checkbox" class="rule"> It's kind. Nothing rude, mean or scary; kids watch these screens.</label>
       <label class="chk"><input type="checkbox" class="rule"> I know a person looks at it first and might say no.</label>
+      <label class="chk" id="pubChalRow" hidden><input type="checkbox" id="pubChal"> Enter it in the drawing challenge: <b id="pubChalName"></b></label>
       <div id="pubHand">
         <div class="step" id="pubStep1"><span class="n">1</span><div><h3>Save the file</h3>
           <p>Your animation as a <code>.geedo.json</code> file, ready to hand in.</p>
@@ -706,6 +709,7 @@ function pix(x,y){return curFrame().pixels[y*W+x]}
 function setPix(x,y,c){if(x<0||y<0||x>=W||y>=H)return;curFrame().pixels[y*W+x]=c}
 
 function renderCanvas(){
+  liveNote();
   ctx.clearRect(0,0,W,H);
   const img=ctx.createImageData(W,H),p=curFrame().pixels;
   for(let i=0;i<W*H;i++){const v=p[i]?255:0;img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}
@@ -1042,6 +1046,41 @@ async function doSend(){
   }finally{go.disabled=false;if(link){try{await link.close()}catch(e){}}}
 }
 
+/* -------- live on his screen (FRAME, firmware v31 and newer) --------
+   The frame being drawn, on his real screen as it is drawn: FRAME <base64 of
+   his 1024-byte page>, his ACK before the next, a fresh copy every 1.5 s so he
+   keeps it up (he holds a frame 3 s), and DONE to give him his face back.
+   He applies his own flash rule to it, live: a frame that would make his
+   screen strobe is not drawn, and he says so. */
+let live=null,liveBusy=false,liveDirty=false,liveAt=0,liveTold=false;
+function liveNote(){if(live)liveDirty=true}
+async function liveToggle(){
+  const btn=document.getElementById('btnLive');
+  if(live){const l=live;live=null;btn.classList.remove('on');btn.textContent='Live on Geedo';
+    try{await l.ask('DONE',/^GEEDO (OK|ERR) DONE/,3000)}catch(e){}try{await l.close()}catch(e){};toast('His face is his own again');return}
+  if(!window.GeedoLink||!GeedoLink.supported){toast('Live needs his cable, in Chrome or Edge on a computer');return}
+  let l=null;
+  try{
+    l=(await GeedoLink.known())[0]||await GeedoLink.pick();
+    await l.open();await l.hello();
+    live=l;liveDirty=true;liveTold=false;btn.classList.add('on');btn.textContent='Live: on';
+    toast('Live: what you draw is on his screen');
+  }catch(e){if(l){try{await l.close()}catch(_){}}toast(/No port selected/i.test(e.message||'')?'No Geedo picked':'Could not open his cable: '+(e.message||e))}
+}
+setInterval(async()=>{
+  if(!live||liveBusy)return;
+  if(!liveDirty&&performance.now()-liveAt<1500)return;
+  liveBusy=true;liveDirty=false;liveAt=performance.now();
+  try{
+    const out=await live.ask('FRAME '+GeedoLink.b64(packFrameC(curFrame().pixels)),/^GEEDO (OK|ERR) FRAME/,3000,'FRAME (this frame)');
+    const last=out[out.length-1]||'';
+    if(/too-flashy/.test(last)&&!liveTold){liveTold=true;toast('He would not show that change: it flashes too much at once')}
+  }catch(e){const l=live;live=null;const b=document.getElementById('btnLive');b.classList.remove('on');b.textContent='Live on Geedo';try{if(l)await l.close()}catch(_){}toast('Lost him - Live is off')}
+  liveBusy=false;
+},120);
+document.getElementById('btnLive').onclick=liveToggle;
+addEventListener('beforeunload',()=>{if(live){try{live._send('DONE\n')}catch(e){}}});
+
 /* -------- the robot's flash rule --------
    A big flash is a frame-to-frame swing of more than a quarter of the screen;
    more than three inside any one second and Geedo refuses to play it. Told
@@ -1102,6 +1141,7 @@ function pubShow(mode){
   $('pubNeed').hidden=mode!=='need';$('pubForm').hidden=mode!=='hand'&&mode!=='go';$('pubDone').hidden=mode!=='done';
   $('pubHand').hidden=mode!=='hand';$('pubMakerRow').hidden=mode!=='hand';$('pubByRow').hidden=mode!=='go';$('pubSend').hidden=mode!=='go';
   $('pubErr').hidden=true;
+  $('pubChalRow').hidden=mode!=='go'||!CHALLENGE;      // a challenge entry needs the account (the GitHub form cannot carry it)
   $('pubIntro').textContent=mode==='go'
     ?'A person looks at every animation before it goes out to the robots. Yours waits for that look, and you are told either way.'
     :'A person looks at every animation before it goes out to the robots, so publishing is two steps: save the file, then hand it in. It takes a minute, and you are told either way.';
@@ -1132,7 +1172,7 @@ async function pubSend(){
   const name=$('pubName').value.trim(),btn=$('pubSend'),err=$('pubErr');
   err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
   try{
-    await Hub.publish({name,bytes:encodeGda2(),remix_of:REMIX_OF});
+    await Hub.publish({name,bytes:encodeGda2(),remix_of:REMIX_OF,challenge:($('pubChal').checked&&CHALLENGE)?CHALLENGE.id:''});
     $('projName').value=name;pubShow('done');
   }catch(e){
     if(e.code==='sign-in'){pubShow('need');return}
@@ -1351,6 +1391,21 @@ $('btnCommunity').onclick=openCommunity;
    by the site's decoder; what lands on the canvas is exactly what the robot
    shows. The project remembers what it started from, so the Hub can say so. */
 let REMIX_OF='';
+// The drawing challenge going on now (animations/challenges.json), if any:
+// Publish offers to enter it - ticked already when the Studio was opened
+// from the challenge page (?challenge=<id>).
+let CHALLENGE=null;
+(async()=>{
+  try{
+    const j=await (await fetch('../animations/challenges.json',{cache:'no-cache'})).json();
+    const today=new Date().toISOString().slice(0,10);
+    CHALLENGE=(j.challenges||[]).find(c=>c.starts<=today&&today<=c.ends)||null;
+  }catch(e){}
+  if(!CHALLENGE)return;
+  $('pubChalName').textContent=CHALLENGE.title;
+  $('pubChalRow').hidden=pubMode!=='go';
+  if(new URLSearchParams(location.search).get('challenge')===CHALLENGE.id)$('pubChal').checked=true;
+})();
 async function openAnim(file,id){
   const drawn=frames.length>1||frames[0].pixels.some(v=>v);
   if(drawn&&!confirm('Open it here? The drawing you have now is replaced - save it first if you want to keep it.'))return false;
@@ -1434,5 +1489,6 @@ buildFrameList();buildStamps();setZoom(fitZoom());setupDropZone();renderAll();op
 // the Hub's server, if there is one: the account button appears, and follows who is signed in (in this tab or another)
 Hub.ready.then(()=>{drawWho();Hub.changed(drawWho);if(Hub.who())Hub.check().then(drawWho)});
 </script>
+<script src="../assets/workshop.js" defer></script>
 </body>
 </html>

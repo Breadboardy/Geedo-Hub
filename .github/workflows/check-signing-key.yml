@@ -26,8 +26,8 @@ jobs:
           # CONTENT_PUBLIC_KEY. Change it here when that changes.
           ROBOTS_PUB: |
             -----BEGIN PUBLIC KEY-----
-            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE3irwy9R2tPJLe3WpCUTYKpX8B3KB
-            b2Dori3GTbVPGs4FtSEfOdat5b53S+TysrsM/t1v7kMZtkUCBYrNsTEJbg==
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1cnUnlKSIq1cJoNa7Jq0uwiLRLGj
+            qQ8mgcxCPG8dufYmqx41+xu0UEGiCnCLFH9ZqCKPWq6iHZjQNyIe9ezJqQ==
             -----END PUBLIC KEY-----
         run: |
           set -u

@@ -20,13 +20,21 @@
 <style>
   /* the hero: him on his workbench, with his real screen playing */
   .hero{color:var(--ink);text-align:center;
-        margin-top:-61px;padding:calc(61px + clamp(52px,7.5vw,104px)) 0 clamp(36px,5vw,64px);overflow:hidden}
+        margin-top:-61px;padding:calc(61px + clamp(18px,2.4vw,30px)) 0 clamp(36px,5vw,64px);overflow:hidden}
   /* who he is, in a breath, under the headline */
-  .hero-sub{max-width:44ch;margin:clamp(16px,1.8vw,24px) auto 0;font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;
+  .hero-sub{max-width:58ch;margin:clamp(10px,1.2vw,16px) auto 0;font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;
             letter-spacing:-.01em;color:var(--mute);text-wrap:balance}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(24px,2.6vw,34px)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(14px,1.6vw,22px)}
   .hero>.wrap{position:relative;z-index:1}
-  /* the room he lives in: a 3D picture of his workbench (assets/workshop), a photo taped up under the buttons */
+  /* the room he lives in: a 3D picture of his workbench (assets/workshop), a photo taped up under the buttons.
+     The title is one line on a wide screen, and on a short one the photo is a little smaller, so all of
+     him is in view the moment the page opens, without scrolling */
+  .hero .display{font-size:clamp(38px,4.7vw,62px)}
+  .hero .room{margin-top:clamp(18px,2vw,26px)}
+  @media (min-width:761px){
+    .hero .rv-line{display:inline-block}
+    .hero .room{width:clamp(560px,(100svh - 446px) * 2.3,min(1180px,100% - 2 * var(--gut) - 20px))}
+  }
 
   /* how the top arrives: the headline rises out of a mask, a line at a time,
      the words and then the buttons follow, and his room comes up under them */
@@ -71,7 +79,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1 class="display"><span class="rv-line"><span class="rv-in">A little robot</span></span><span class="rv-line"><span class="rv-in">with a face</span></span></h1>
+    <h1 class="display"><span class="rv-line"><span class="rv-in">A little robot</span></span> <span class="rv-line"><span class="rv-in">with a face</span></span></h1>
     <p class="hero-sub">Geedo lives on your desk and has a life of his own. He naps, sips coffee, watches the stars, and perks up when you tap him.</p>
     <div class="hero-cta">
       <a class="btn primary" href="buy.html">Buy Geedo</a>

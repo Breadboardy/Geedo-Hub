@@ -21,9 +21,8 @@
   /* One job: the list. The top is him, awake, and the box. Everything below
      is there to answer "why would I?" for somebody who scrolls. */
   .lp{margin-top:-61px;padding:calc(61px + clamp(28px,5vw,72px)) 0 clamp(36px,5vw,80px);
-      background:radial-gradient(60% 70% at 72% 50%,#1a1a1a 0%,#0a0a0a 50%,#000 80%)}
+      background:#000}
   .lp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-  .lp-eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a;margin:0 0 14px}
   .lp h1{margin:0}
   .lp-sub{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#b4b4b4;max-width:34ch}
   .lp .signup{max-width:460px}
@@ -33,13 +32,12 @@
   .lp .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
   .lp .soon{margin:14px 0 0;font-size:14px;color:#8a8a8a}
   .lp-face{display:grid;place-items:center}
-  .lp-face .bezel{width:min(460px,100%);padding:clamp(14px,2.2vw,22px);border-radius:28px;background:#0d0d0d;
-                  border:1px solid #232323;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .lp-face .screen{border:0;border-radius:14px;aspect-ratio:2/1;width:100%}
+  .lp-face .bezel{width:min(460px,100%)}
+  .lp-face .screen{border:1px solid #2a2a2a;border-radius:10px;aspect-ratio:2/1;width:100%}
   .lp-face .screen canvas{width:100%!important;height:auto!important}
   /* why join */
   .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-  .why div{background:var(--bg-soft);border-radius:24px;padding:clamp(20px,2.4vw,30px)}
+  .why div{border-top:1px solid var(--ink);padding-top:16px}
   .why b{display:block;font-size:clamp(20px,2vw,24px);letter-spacing:-.025em;margin-bottom:8px}
   .why p{margin:0;color:var(--mute);line-height:1.55}
   /* him */
@@ -86,19 +84,15 @@
 <header class="lp dark">
   <div class="wrap lp-in">
     <div class="lp-copy">
-      <p class="lp-eyebrow">Coming soon</p>
-      <h1 class="display">Geedo is coming.</h1>
-      <p class="lp-sub">A little robot with a face, for your desk. He naps, plays, and perks up when you tap him. Join the list and hear the moment he launches.</p>
-      <!-- The box works once assets/product.js has a form service's address
-           (email.action). Until then it is a placeholder nobody can type in,
-           and the Discord button is the way to hear. -->
+      <h1 class="display">Geedo is coming</h1>
+      <p class="lp-sub">A little robot for your desk</p>
       <form class="signup" data-geedo-part="email" hidden>
         <label class="sr-only">Your email address</label>
         <div class="signup-row">
           <input type="email" required placeholder="Your email" autocomplete="email" inputmode="email">
           <button class="btn primary" type="submit">Join the list</button>
         </div>
-        <label class="signup-age"><input type="checkbox" required> I'm 18 or older, or a parent signing up for my family</label>
+        <label class="signup-age"><input type="checkbox" required> I'm 18 or older</label>
         <p class="signup-note"></p>
         <p class="signup-thanks" role="status"></p>
       </form>
@@ -107,7 +101,6 @@
            href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Join the Discord</a>
         <a class="btn" href="browse.html">See what he does</a>
       </div>
-      <p class="soon" data-geedo-soon>The list opens soon. Until then, the Discord hears first.</p>
     </div>
     <div class="lp-face" aria-hidden="true">
       <div class="bezel"><div class="screen blank" data-face="og_eyes.bin" data-scale="3"></div></div>
@@ -120,32 +113,30 @@
 <section class="wrap">
   <h2 class="h1 head">Why join?</h2>
   <div class="why">
-    <div><b>Hear first.</b><p>An email the day Geedo launches, so you can get yours before the news is out.</p></div>
-    <div><b>First in line.</b><p>Launch-day prices go to the first people in, and the list hears before anybody else.</p></div>
-    <div><b>Hardly any email.</b><p>A hello, a peek at him now and then, and the launch. Unsubscribe any time.</p></div>
+    <div><b>Hear first</b><p>The day he launches</p></div>
+    <div><b>First in line</b><p>For launch-day prices</p></div>
+    <div><b>Hardly any email</b><p>Unsubscribe any time</p></div>
   </div>
 </section>
 
 <section class="wrap">
-  <h2 class="h1 head">A life of his own.</h2>
+  <h2 class="h1 head">A life of his own</h2>
   <div class="feats">
-    <figure class="feat"><div class="screen blank" data-face="og_eyes.bin"></div><figcaption>His own eyes, always up to something.</figcaption></figure>
-    <figure class="feat"><div class="screen blank" data-face="doodle_fidgets.bin"></div><figcaption>Or the Doodle face, if you like it better.</figcaption></figure>
-    <figure class="feat"><div class="screen blank" data-anim="task_dj"></div><figcaption>New animations arrive on their own.</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-face="og_eyes.bin"></div><figcaption>His face</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-face="doodle_fidgets.bin"></div><figcaption>Doodle face</figcaption></figure>
+    <figure class="feat"><div class="screen blank" data-anim="task_dj"></div><figcaption>New animations on their own</figcaption></figure>
   </div>
 </section>
 
 <section class="wrap">
   <h2 class="h1 head">Questions</h2>
   <div class="faq">
-    <details><summary>When does he launch?</summary>
-      <p>When he is ready: the first ones are being made now. The list hears the day he goes on sale.</p></details>
-    <details><summary>How much is he?</summary>
-      <p><span data-geedo-price>Price to be announced</span>. People on the list hear it first.</p></details>
-    <details><summary>Who is the list for?</summary>
-      <p>Grown-ups: it is for people 18 and over. If you are younger, ask a parent to join, and they can tell you when he launches. Anyone can join the Discord to follow along.</p></details>
-    <details><summary>What happens to my email?</summary>
-      <p>It is used for news about Geedo and nothing else. Every email has a way to unsubscribe, and the address is never sold or shared.</p></details>
+    <details><summary>When?</summary>
+      <p>Soon, the first ones are being made now</p></details>
+    <details><summary>How much?</summary>
+      <p><span data-geedo-price>Price to be announced</span></p></details>
+    <details><summary>My email?</summary>
+      <p>Only news about Geedo, never sold or shared</p></details>
   </div>
 </section>
 

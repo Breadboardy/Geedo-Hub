@@ -72,6 +72,7 @@ window.GeedoProduct = {
     // { src: 'assets/real/hand.jpg', alt: 'Geedo sitting in the palm of a hand', caption: 'In a hand' },
     { src: 'assets/real/endeavour.jpg', alt: 'Geedo on a railing, his eyes lit, space shuttle Endeavour behind him', caption: 'Geedo with space shuttle Endeavour' },
     { src: 'assets/real/bed.jpg', alt: 'Geedo in a blue case, tucked up in bed under a blanket, his eyes lit', caption: 'Geedo in bed' },
+    { src: 'assets/real/desk.jpg', alt: 'Geedo in a blue case on a wooden desk in the sun, pencils and papers behind him', caption: 'Geedo on a desk' },
   ],
 
   // ---- the answers that make it safe to buy -------------------------------

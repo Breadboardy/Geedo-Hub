@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geedo is coming — join the list</title>
 <meta name="description" content="Geedo is a little desk robot with a face. Join the list and hear the moment he launches.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Geedo">
 <meta property="og:title" content="Geedo is coming">
@@ -21,20 +21,25 @@
   /* One job: the list. The top is him, awake, and the box. Everything below
      is there to answer "why would I?" for somebody who scrolls. */
   .lp{margin-top:-61px;padding:calc(61px + clamp(28px,5vw,72px)) 0 clamp(36px,5vw,80px);
-      background:#000}
-  .lp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+      background:var(--bg);color:var(--ink);overflow:hidden}
+  /* one column, as on the home page: the words and the box on the wall, then him, standing on the table */
+  .lp-in{display:grid;justify-items:center;text-align:center}
+  .lp-copy{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
   .lp h1{margin:0}
-  .lp-sub{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#b4b4b4;max-width:34ch}
-  .lp .signup{max-width:460px}
-  .signup-age{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0 16px;font-size:13.5px;color:#8a8a8a;line-height:1.4;cursor:pointer}
-  .signup-age input{margin-top:2px;accent-color:#fff;flex:none}
+  .lp-sub{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--mute);max-width:34ch;margin-inline:auto}
+  .lp .signup{max-width:460px;width:100%;margin-inline:auto}
+  .lp .signup-note{margin-left:0;text-align:center}
+  .signup-age{display:flex;gap:10px;align-items:flex-start;justify-content:center;margin:12px 0 0;font-size:13.5px;color:var(--mute);line-height:1.4;cursor:pointer}
+  .signup-age input{margin-top:2px;accent-color:var(--ink);flex:none}
   .signup.sent .signup-age{display:none}
-  .lp .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-  .lp .soon{margin:14px 0 0;font-size:14px;color:#8a8a8a}
-  .lp-face{display:grid;place-items:center}
-  .lp-face .bezel{width:min(460px,100%)}
-  .lp-face .screen{border:1px solid #2a2a2a;border-radius:10px;aspect-ratio:2/1;width:100%}
-  .lp-face .screen canvas{width:100%!important;height:auto!important}
+  .lp .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;justify-content:center}
+  /* him, standing on the tabletop, his own eyes playing on his glass */
+  .product{position:relative;width:min(380px,80vw);margin:clamp(24px,3vw,40px) auto 0;--desk:55%}
+  .product img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+  .glass{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;pointer-events:none}
+  .glass-rim{position:absolute;inset:0;background:#000;opacity:.88;pointer-events:none;
+             clip-path:polygon(29.65% 12.95%,63.6% 13.45%,63.28% 33.72%,30.13% 32.83%)}
+  .glass .screen{border:0;border-radius:0}
   /* why join */
   .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
   .why div{border-top:1px solid var(--ink);padding-top:16px}
@@ -53,20 +58,13 @@
   .faq p{margin:10px 0 0;color:var(--mute);line-height:1.6}
   section.wrap{padding-block:clamp(44px,6vw,88px)}
   @media (max-width:860px){
-    .lp-in{grid-template-columns:1fr;text-align:center}
-    .lp-sub{margin-inline:auto}
-    .lp .signup{margin-inline:auto}
-    .lp .signup-note{margin-left:0;text-align:center}
-    .signup-age{margin-left:0;justify-content:center;text-align:left}
-    .lp .hero-cta{justify-content:center}
-    .lp-face{order:-1}
     .why,.feats{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
-<nav class="nav dark">
+<nav class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
     <div class="grow"></div>
@@ -82,10 +80,10 @@
   </div>
 </nav>
 
-<header class="lp dark">
+<header class="lp">
   <div class="wrap lp-in">
     <div class="lp-copy">
-      <h1 class="display">Geedo is coming</h1>
+      <h1 class="display">Geedo is coming!</h1>
       <p class="lp-sub">A little robot for your desk</p>
       <form class="signup" data-geedo-part="email" hidden>
         <label class="sr-only">Your email address</label>
@@ -103,9 +101,12 @@
         <a class="btn" href="browse.html">See what he does</a>
       </div>
     </div>
-    <div class="lp-face" aria-hidden="true">
-      <div class="bezel"><div class="screen blank" data-face="og_eyes.bin" data-scale="3"></div></div>
-    </div>
+    <figure class="product on-desk" id="product" aria-label="Geedo, his eyes on his screen">
+      <img src="assets/app/spin/hd32.webp" width="1880" height="1994" alt="Geedo: a small white robot with a black screen for a face"
+           srcset="assets/app/spin/f32.webp 940w, assets/app/spin/hd32.webp 1880w" sizes="(max-width:480px) 80vw, 380px" decoding="async">
+      <div class="glass-rim" aria-hidden="true"></div>
+      <div class="glass" id="glass" aria-hidden="true"></div>
+    </figure>
   </div>
 </header>
 
@@ -171,6 +172,27 @@
 <script>
 (() => {
   const { Screen, loadBin, manifest } = window.Geedo;
+  const product = document.getElementById('product'), glass = document.getElementById('glass');
+  let viewW = 940, quad = [[303.2, 162.6], [571.4, 169.5], [569.8, 306.4], [305.8, 296.6]];
+  function homography(w, h, q) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], B = [];
+    for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -x * u, -y * u]); B.push(u); A.push([0, 0, 0, x, y, 1, -x * v, -y * v]); B.push(v); }
+    for (let c = 0; c < 8; c++) {
+      let piv = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+      [A[c], A[piv]] = [A[piv], A[c]]; [B[c], B[piv]] = [B[piv], B[c]];
+      for (let r = 0; r < 8; r++) { if (r === c) continue; const f = A[r][c] / A[c][c]; if (!f) continue; for (let j = c; j < 8; j++) A[r][j] -= f * A[c][j]; B[r] -= f * B[c]; }
+    }
+    const [a, b, c, d, e, f, g, hh] = B.map((v, i) => v / A[i][i]);
+    return `matrix3d(${a},${d},0,${g},${b},${e},0,${hh},0,0,1,0,${c},${f},0,1)`;
+  }
+  const place = () => { const s = product.clientWidth / viewW; if (s) glass.style.transform = homography(128, 64, quad.map(([x, y]) => [x * s, y * s])); };
+  place();
+  if (window.ResizeObserver) new ResizeObserver(place).observe(product); else addEventListener('resize', place);
+  fetch('assets/app/spin/spin.json').then(r => r.json()).then(j => {
+    const q = j.frames && j.frames[32] && j.frames[32].screen;
+    if (q && j.w) { viewW = j.w; quad = q; place(); }
+  }).catch(() => {});
+  loadBin('../assets/og_eyes.bin').then(anim => glass.replaceChildren(new Screen(anim, { scale: 1 }).el)).catch(() => {});
   // his faces, idling: site pictures in assets/ (his own firmware drew them)
   for (const slot of document.querySelectorAll('[data-face]')) {
     loadBin('../assets/' + slot.dataset.face).then(anim => slot.replaceWith(new Screen(anim, { scale: +slot.dataset.scale || 2 }).el))

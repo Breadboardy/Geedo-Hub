@@ -61,6 +61,11 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --gut:clamp(20px,4vw,48px);
   --max:1200px;
+  /* the wood: a real photo of a tabletop, wood.jpg beside this file. Until it
+     is here, its colour. Set --wood-img to url(wood.jpg) when it lands. */
+  --wood-img:none;
+  --wood-base:#c9a57c;
+  --wood-ink:#3b2d21;      /* small words on the wood */
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -258,13 +263,14 @@ button.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);c
 .polaroid figcaption{font-size:13px;color:var(--mute);padding:10px 14px 12px}
 
 /* ---------------------------------------------------------------- footer
-   Black, end to end: the logo, and one row of links. */
-footer{margin-top:auto;padding-block:clamp(36px,5vw,56px);background:#000;color:#fff}
-footer .logo{color:#fff;font-size:15px}
+   The tabletop, end to end: the logo, and one row of links. */
+footer{margin-top:auto;padding-block:clamp(36px,5vw,56px);color:var(--ink);box-shadow:inset 0 1px 0 rgba(0,0,0,.14)}
+footer,.dark,.closing,.wood{background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base)}
+footer .logo{color:var(--ink);font-size:15px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 26px}
-.foot-links a{font-size:14px;color:#9a9a9a;transition:color .15s}
-.foot-links a:hover{color:#fff}
+.foot-links a{font-size:14px;font-weight:500;color:var(--wood-ink);transition:color .15s}
+.foot-links a:hover{color:var(--ink)}
 
 /* ---------------------------------------------------------------- misc */
 .spin{
@@ -337,47 +343,38 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 
-/* ---------------------------------------------------------------- on black
-   The hero, a band, the footer: the same parts with the colours swapped. */
-.dark{background:#000;color:#fff}
-.dark .lead,.dark .mute{color:#a1a1a1}
-.dark .micro{color:#8a8a8a}
-.dark .btn{background:transparent;border-color:#3d3d3d;color:#fff}
-.dark .btn:hover{border-color:#fff}
-.dark .btn.primary{background:#fff;border-color:#fff;color:#000}
-.dark .btn.primary:hover{background:#e4e4e4;border-color:#e4e4e4}
-.dark .screen{border-color:#262626}
-.dark ::selection{background:#fff;color:#000}
+/* ---------------------------------------------------------------- on the wood
+   A band, a panel, the footer: the tabletop, with the words in ink. */
+.dark{color:var(--ink)}
+.dark .lead,.dark .mute,.dark .micro{color:var(--wood-ink)}
+.dark .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.dark .btn:hover{border-color:var(--ink)}
+.dark .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.dark .btn.primary:hover{background:#262626;border-color:#262626}
+.dark .screen{border-color:rgba(0,0,0,.4)}
 
-.nav.dark{background:rgba(0,0,0,.78);border-bottom-color:#1c1c1c}
-.nav.dark .logo{color:#fff}
-.nav.dark .logo img.mark{filter:invert(1)}
-.nav.dark a.link{color:#9a9a9a}
-.nav.dark a.link:hover,.nav.dark a.link[aria-current]{color:#fff}
-.nav.dark a.link[aria-current]::after{background:#fff}
-.nav.dark .nav-toggle{color:#fff}
-@media (max-width:680px){
-  .nav.dark .nav-links{background:#000;border-bottom-color:#1c1c1c}
-  .nav.dark .nav-links a.link{border-top-color:#1c1c1c}
-}
+/* the top of a page: a white wall, and the tabletop he stands on. The table
+   starts behind him, part way up (--desk, from the top of the box it is
+   put on), and runs off the bottom of the page's top, which clips it. */
+.on-desk{position:relative;isolation:isolate}
+.on-desk::before{content:'';position:absolute;z-index:-1;top:var(--desk,62%);left:-100vw;right:-100vw;height:200vh;
+  background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base);box-shadow:0 -1px 0 rgba(0,0,0,.08)}
 
 /* ---------------------------------------------------------------- the shop
    The way to buy him is on every page: a pill at the end of the bar, and a
    black band over the footer where a page closes on it. What the buttons
    say, where they go and the price are set in one place, assets/product.js. */
 .nav .buy{padding:7px 17px;font-size:13.5px}
-.nav.dark .buy{background:#fff;border-color:#fff;color:#000}
-.nav.dark .buy:hover{background:#e4e4e4;border-color:#e4e4e4}
-.closing{background:#000;color:#fff;text-align:center;padding-block:clamp(64px,9vw,128px);border-bottom:1px solid #1c1c1c}
-.closing .price{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#a1a1a1}
-.on-sale .closing .price,.has-price .closing .price{color:#fff;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.closing{color:var(--ink);text-align:center;padding-block:clamp(64px,9vw,128px);border-bottom:1px solid rgba(0,0,0,.12)}
+.closing .price{margin:clamp(14px,2vw,22px) 0 0;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:var(--wood-ink)}
+.on-sale .closing .price,.has-price .closing .price{color:var(--ink);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
 .closing .row{justify-content:center;margin-top:22px}
 
 /* two panels side by side: a title, something to look at, a button */
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .panel2{border-radius:28px;padding:clamp(24px,3.4vw,44px);background:var(--bg-soft);
         display:flex;flex-direction:column;gap:clamp(20px,2.6vw,32px);justify-content:space-between}
-.panel2.dark{background:#000}
+.panel2.dark{background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base)}
 .panel2 h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1.04}
 .panel2 .boxart{width:min(230px,62%);margin:0 auto}
 .panel2 .row{gap:10px}
@@ -407,10 +404,9 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .signup.sent .signup-row,.signup.sent .signup-note{display:none}
 .signup.sent .signup-thanks{display:block}
 .closing .signup-note,.closing .signup-thanks{text-align:center;margin-left:0}
-.dark .signup-row{background:transparent;border-color:#3d3d3d}
-.dark .signup-row:focus-within{border-color:#fff}
-.dark .signup input::placeholder{color:#8a8a8a}
-.dark .signup-note{color:#8a8a8a}
+.dark .signup-row{background:#fff;border-color:#fff}
+.dark .signup-row:focus-within{border-color:var(--ink)}
+.dark .signup-note{color:var(--wood-ink)}
 
 /* him, for real: a film, and photographs */
 .real{display:grid;gap:clamp(12px,1.6vw,20px)}
@@ -455,7 +451,7 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .signup.is-stand-in::before{margin:0 0 14px 4px}
 .closing .signup.is-stand-in{text-align:center}
 .closing .signup.is-stand-in::before{margin-left:0}
-.dark .signup.is-stand-in::before{color:#a1a1a1}
+.dark .signup.is-stand-in::before{color:var(--wood-ink)}
 .signup input:disabled{cursor:not-allowed}
 .signup input:disabled::placeholder{color:var(--dim)}
 .answer.is-stand-in,.quote.is-stand-in{outline:1.5px dashed #9a9a9a;outline-offset:-1.5px;
@@ -509,7 +505,8 @@ html.preview body{padding-bottom:64px}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
 .box.y{background:var(--bg-soft);border-color:var(--bg-soft)}
-.box.b{background:var(--ink);border-color:var(--ink);color:#fff}
+.box.b{background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base);border-color:transparent;color:var(--ink)}
+.box.b p{color:var(--wood-ink)}
 .box.soft{background:var(--bg-soft)}
 .box h3{font-size:19px;margin:0 0 8px}
 .box p{color:var(--mute);line-height:1.6}

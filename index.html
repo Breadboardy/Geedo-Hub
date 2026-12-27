@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geedo — a little robot with a face</title>
 <meta name="description" content="A desk robot with a 128x64 face. He joins your WiFi, fetches new animations from the Hub on his own, and pulls faces at you.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Geedo">
 <meta property="og:title" content="Geedo — a little robot with a face">
@@ -18,14 +18,15 @@
 <link rel="stylesheet" href="assets/geedo.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  /* the hero: him, on black, with his real screen playing */
-  .hero{background:radial-gradient(64% 50% at 50% 62%,#1c1c1c 0%,#0b0b0b 46%,#000 76%);color:#fff;text-align:center;
+  /* the hero: him, on the tabletop, with his real screen playing */
+  .hero{background:var(--bg);color:var(--ink);text-align:center;
         margin-top:-61px;padding:calc(61px + clamp(52px,7.5vw,104px)) 0 clamp(20px,3vw,44px);overflow:hidden}
   /* who he is, in a breath, under the headline */
   .hero-sub{max-width:44ch;margin:clamp(16px,1.8vw,24px) auto 0;font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;
-            letter-spacing:-.01em;color:rgba(255,255,255,.72);text-wrap:balance}
+            letter-spacing:-.01em;color:var(--mute);text-wrap:balance}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(24px,2.6vw,34px)}
-  .product{position:relative;width:min(540px,90vw);margin:clamp(20px,3vw,36px) auto 0}
+  .hero>.wrap{position:relative;z-index:1}
+  .product{position:relative;width:min(540px,90vw);margin:clamp(20px,3vw,36px) auto 0;--desk:55%}
   .product img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
   /* his screen: a 128 x 64 canvas, its corners moved onto the glass's by the script */
   .glass{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;pointer-events:none}
@@ -60,10 +61,10 @@
   .shot b{display:block;margin-top:12px;font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* the rest of his library: built into him, and played nowhere else */
   .shot.more{grid-column:span 2;display:flex;flex-direction:column}
-  .shot.more .locked{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#000;color:#fff;
-    border:1px solid #000;border-radius:12px;padding:clamp(16px,2.2vw,28px);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .shot.more .locked{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--wood-img) 50% 0/1024px auto repeat,var(--wood-base);color:var(--ink);
+    border:0;border-radius:12px;padding:clamp(16px,2.2vw,28px);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
   .shot.more .locked strong{font-size:clamp(34px,4.2vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
-  .shot.more .locked span{font-size:15px;line-height:1.45;color:#c8c8c8;max-width:40ch}
+  .shot.more .locked span{font-size:15px;line-height:1.45;color:var(--wood-ink);max-width:40ch}
   .shot.more:hover .locked{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
 
   /* what he is like: six lines, a rule over each */
@@ -83,7 +84,7 @@
 </head>
 <body>
 
-<nav class="nav dark">
+<nav class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
     <div class="grow"></div>
@@ -99,7 +100,7 @@
   </div>
 </nav>
 
-<header class="hero dark">
+<header class="hero">
   <div class="wrap">
     <h1 class="display"><span class="rv-line"><span class="rv-in">A little robot</span></span><span class="rv-line"><span class="rv-in">with a face.</span></span></h1>
     <p class="hero-sub">Geedo lives on your desk and has a life of his own. He naps, sips coffee, watches the stars, and perks up when you tap him.</p>
@@ -109,7 +110,7 @@
     </div>
   </div>
 
-  <figure class="product" id="product" aria-label="Geedo, with one of his animations playing on his screen">
+  <figure class="product on-desk" id="product" aria-label="Geedo, with one of his animations playing on his screen">
     <img src="assets/app/spin/hd32.webp" width="1880" height="1994" alt="Geedo: a small white robot with a black screen for a face"
          srcset="assets/app/spin/f32.webp 940w, assets/app/spin/hd32.webp 1880w" sizes="(max-width:600px) 90vw, 540px" decoding="async">
     <div class="glass-rim" aria-hidden="true"></div>

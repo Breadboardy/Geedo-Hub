@@ -563,3 +563,78 @@ a.maker:hover{border-color:var(--text)}
 .heart .h{font-size:16px;line-height:1}
 .heart.on{border-color:transparent}
 .heart-say{font-size:12.5px;color:var(--mute);margin-left:8px}
+
+/* ================================================================ the workshop
+   The site is Geedo's workshop: a wall, a workbench (the footer), wooden boards
+   screwed up on the wall, cardboard menus and cards taped or nailed up a little
+   crooked, supplies lying about and other Geedos hanging out. The scenery is
+   put in by assets/workshop.js; everything here is the look. */
+:root{
+  --card-img:url(cardboard.jpg);
+  --card-base:#c8a477;
+  --card-ink:#45362a;      /* small words on cardboard: grey is too faint on it */
+  --planks:repeating-linear-gradient(180deg,transparent 0 107px,rgba(40,22,8,.35) 107px 108px,rgba(255,255,255,.08) 108px 109px);
+}
+
+/* the menu bar: a strip of cardboard along the top of the wall, its bottom edge torn */
+.nav{background:var(--card-img) 0 0/512px auto,var(--card-base);-webkit-backdrop-filter:none;backdrop-filter:none;
+     border-bottom:0;box-shadow:0 6px 10px -8px rgba(40,22,8,.55);--mute:var(--card-ink)}
+.nav::after{content:'';position:absolute;left:0;right:0;top:100%;height:7px;pointer-events:none;
+  background:var(--card-img) 0 -60px/512px auto,var(--card-base);
+  -webkit-mask:url(workshop/torn.svg) 0 0/140px 7px repeat-x;mask:url(workshop/torn.svg) 0 0/140px 7px repeat-x}
+.nav a.link:hover,.nav a.link[aria-current]{color:var(--ink)}
+@media (max-width:680px){
+  .nav-links{background:var(--card-img) 0 0/512px auto,var(--card-base);border-bottom-color:rgba(40,22,8,.2)}
+  .nav-links a.link{border-top-color:rgba(40,22,8,.15)}
+}
+
+/* cards: cardboard, taped up (or nailed), never quite straight; straighten when pointed at */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid){
+  position:relative;background:var(--card-img) 0 0/512px auto,var(--card-base);border-color:transparent;border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 20px -14px rgba(40,22,8,.6);
+  --mute:var(--card-ink);--dim:#5e4b38;transition:rotate .35s var(--ease),box-shadow .35s var(--ease),transform .2s var(--ease)}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+1){rotate:-.7deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+2){rotate:.5deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n){rotate:-.3deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):hover{rotate:0deg}
+/* a strip of masking tape across the top... */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft)::before{
+  content:'';position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;margin-left:-48px;pointer-events:none;
+  background:url(workshop/tape.png) center/100% 100% no-repeat;rotate:-3deg}
+/* ...or, on every other one, a nail */
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft):nth-child(even)::before{
+  top:6px;width:15px;height:17px;margin-left:-7.5px;background-image:url(workshop/nail.png);rotate:0deg}
+.polaroid::before{content:'';position:absolute;z-index:2;top:7px;left:50%;width:15px;height:17px;margin-left:-7.5px;background:url(workshop/nail.png) center/100% no-repeat}
+
+/* wooden boards: screwed to the wall at the corners, hung a touch crooked */
+body :is(.panel2.dark,.box.b,.now,.built,.shot.more .locked){position:relative}
+body :is(.panel2.dark,.box.b,.now,.built,.shot.more .locked)::after{content:'';position:absolute;inset:10px;pointer-events:none;
+  background:url(workshop/screw.png) 0 0/16px no-repeat,url(workshop/screw.png) 100% 0/16px no-repeat,
+             url(workshop/screw.png) 0 100%/16px no-repeat,url(workshop/screw.png) 100% 100%/16px no-repeat}
+body .panel2.dark{rotate:-.6deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .now{rotate:.4deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .built{rotate:-.3deg;box-shadow:0 14px 24px -16px rgba(40,22,8,.65)}
+body .box.b{rotate:.5deg}
+/* the long boards (the band before the bench, and the bench itself) are planks */
+footer,.closing{background:var(--planks),var(--wood-sheen),var(--wood-img) 50% 0/var(--wood-size) repeat,var(--wood-base)}
+.closing{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+
+/* ---- the scenery: 3D pictures of the workshop (assets/workshop/), never in the way */
+/* the room at the top of the home and sign-up pages: its top fades into the page, its sides
+   too on a screen wider than it; his own eyes play on his screen (assets/workshop.js lays them on) */
+.room{position:relative;margin:0;max-width:2400px;margin-inline:auto}
+.room img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-composite:intersect}
+.room picture{display:block}
+.room .glass{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;pointer-events:none}
+.room .glass .screen{border:0;border-radius:0}
+/* the workbench along the bottom of every page: one picture, wider than any screen, its middle
+   always in view; three Geedos meet at the little table there, until they notice you */
+.bench{position:relative;z-index:1;margin:clamp(40px,6vw,72px) 0 -4px;overflow:hidden;pointer-events:none}
+.bench .set{position:relative;left:50%;width:2320px;translate:-50% 0}
+.bench .set>img{display:block;width:100%;height:auto}
+.bench .film{position:absolute;display:block;max-width:none}
+@media (max-width:760px){.bench .set{width:1600px}}
+@media (prefers-reduced-motion:reduce){body :is(.card,.feat,.pack){transition:none}}

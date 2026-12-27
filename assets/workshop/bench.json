@@ -1,0 +1,21 @@
+{
+ "w": 4640,
+ "h": 541,
+ "meeting": {
+  "left": 0.4124999940395355,
+  "top": 0.0,
+  "width": 0.17499998211860657,
+  "height": 1.0
+ },
+ "dash": {
+  "left": 0.0,
+  "top": 0.0,
+  "width": 1.0,
+  "height": 1.0,
+  "scale": 0.5
+ },
+ "watch_ms": 3600,
+ "meeting_ms": 2400,
+ "notice_ms": 800,
+ "dash_ms": 1400
+}

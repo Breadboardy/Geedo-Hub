@@ -69,7 +69,8 @@ window.GeedoProduct = {
     poster: '',     // 'assets/real/geedo.jpg': one still from it, shown while it loads
   },
   photos: [
-    // { src: 'assets/real/hand.jpg', alt: 'Geedo sitting in the palm of a hand' },
+    // { src: 'assets/real/hand.jpg', alt: 'Geedo sitting in the palm of a hand', caption: 'In a hand' },
+    { src: 'assets/real/endeavour.jpg', alt: 'Geedo on a railing in front of space shuttle Endeavour', caption: 'Geedo with space shuttle Endeavour' },
   ],
 
   // ---- the answers that make it safe to buy -------------------------------
@@ -215,14 +216,18 @@ window.GeedoProduct = {
     for (const grid of document.querySelectorAll('[data-geedo-part="photos"]')) {
       const fake = part(grid, has.photos);
       if (grid.hidden) continue;
-      const list = fake ? STAND_IN.photos : P.photos.filter(p => p && p.src);
+      const real = P.photos.filter(p => p && p.src), list = fake ? STAND_IN.photos : real;
       grid.replaceChildren(...list.map(p => {
         if (fake) return standIn('tall', p.alt);
         const fig = el('figure', 'real-photo'), img = el('img');
         img.src = p.src; img.alt = p.alt || 'Geedo'; img.loading = 'lazy'; img.decoding = 'async';
-        fig.append(img); return fig;
+        fig.append(img);
+        if (p.caption) fig.append(Object.assign(el('figcaption'), { textContent: p.caption }));
+        return fig;
       }));
-      grid.style.setProperty('--n', Math.min(4, list.length));
+      if (!fake && standIns)                   // the slots still to fill keep their placeholders
+        for (const p of STAND_IN.photos.slice(real.length)) grid.append(standIn('tall', p.alt));
+      grid.style.setProperty('--n', Math.min(4, grid.children.length));
     }
   }
 

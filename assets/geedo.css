@@ -32,7 +32,7 @@
   --line-bright:#d2d2d2;
   --ink:#0a0a0a;
   --text:#0a0a0a;
-  --mute:#5c5c5c;
+  --mute:#4f463d;          /* small words: warm, and readable on the board's grain */
   --dim:#8f8f8f;
   --accent:#0a0a0a;        /* what you can press is black */
   --accent-deep:#000000;
@@ -74,6 +74,8 @@
      pale for the plain buttons and the soft cards */
   --pine-img:url(pine.jpg);
   --pine-base:#683807;
+  --board-img:url(board.jpg);  /* the page: one big board of light plywood */
+  --board-base:#eedcbd;
   --pale-img:url(wood-pale.jpg);
   --pale-base:#e9d9cc;
   /* polished, not glossy: the faintest sheen across it */
@@ -84,7 +86,7 @@
 
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;background:var(--board-img) 0 0/1024px auto repeat,var(--board-base);color:var(--text);
   font-family:var(--sans);font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   /* a column as tall as the window, so a short page still ends on its footer */
@@ -190,7 +192,8 @@ section{padding-block:clamp(48px,6vw,96px)}
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.005em;
   padding:12px 22px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(0,0,0,.12);background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);color:var(--text);
+  border:1px solid rgba(60,35,15,.3);background:var(--pale-img) 50% 50%/1024px auto,var(--pale-base);color:var(--text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(60,35,15,.28),0 6px 10px -6px rgba(40,22,8,.45);
   transition:border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),filter .2s var(--ease);
 }
 .btn:hover{border-color:var(--text)}
@@ -433,8 +436,15 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .real-video.is-stand-in{background:transparent}
 .real-video video{display:block;width:100%;height:100%;object-fit:cover}
 .real-photos{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.real-photo{margin:0;border-radius:24px;overflow:hidden;background:var(--bg-soft);aspect-ratio:4/5}
-.real-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* his real photos: prints taped to the board, a caption written along the bottom */
+.real-photos:has(> .real-photo:only-child){grid-template-columns:minmax(0,400px)}
+.real-photo{position:relative;margin:0;padding:10px 10px 0;border-radius:4px;background:#fffdf8;rotate:-1deg;
+  box-shadow:0 0 0 1px rgba(60,35,15,.1),0 18px 26px -16px rgba(40,22,8,.6)}
+.real-photo:nth-child(even){rotate:.8deg}
+.real-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px}
+.real-photo figcaption{padding:12px 4px 14px;text-align:center;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+.real-photo::before{content:'';position:absolute;z-index:1;top:-13px;left:50%;width:96px;height:28px;margin-left:-48px;rotate:-4deg;
+  background:url(workshop/tape.png) center/100% 100% no-repeat;pointer-events:none}
 
 /* things that are true of him, a rule over each */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(18px,4vw,56px);list-style:none;margin:0;padding:0}
@@ -485,7 +495,7 @@ html.preview body{padding-bottom:64px}
 @media (max-width:700px){
   .facts{grid-template-columns:1fr}
   .real-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .real-photos>:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+  .real-photos>:first-child:nth-last-child(odd):not(:only-child){grid-column:1/-1}
   .signup .btn{padding-inline:15px}
 }
 
@@ -620,16 +630,20 @@ footer,.closing{background:var(--planks),var(--wood-sheen),var(--wood-img) 50% 0
 .closing{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
 
 /* ---- the scenery: 3D pictures of the workshop (assets/workshop/), never in the way */
-/* the room at the top of the home and sign-up pages: its top fades into the page, its sides
-   too on a screen wider than it; his own eyes play on his screen (assets/workshop.js lays them on) */
-.room{position:relative;margin:0;max-width:2400px;margin-inline:auto}
-.room img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;
-  -webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
-  -webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
-  mask-composite:intersect}
-.room picture{display:block}
+/* the room at the top of the home and sign-up pages: a photo print taped to the board, a touch
+   crooked; every Geedo in it plays his own eyes on his screen (assets/workshop.js lays them on) */
+.room{position:relative;margin:clamp(26px,3.4vw,44px) auto 0;width:min(1180px,calc(100% - 2 * var(--gut) - 20px));
+  border-radius:3px;rotate:-.5deg;box-shadow:0 0 0 10px #fffdf8,0 0 0 11px rgba(60,35,15,.12),0 26px 34px -16px rgba(40,22,8,.55)}
+.room picture,.room img{display:block}
+.room img{width:100%;height:auto;border-radius:3px;user-select:none;-webkit-user-drag:none}
+.room .faces{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:3px}
 .room .glass{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;pointer-events:none}
 .room .glass .screen{border:0;border-radius:0}
+.room::before,.room::after{content:'';position:absolute;z-index:2;top:-22px;width:110px;height:32px;pointer-events:none;
+  background:url(workshop/tape.png) center/100% 100% no-repeat}
+.room::before{left:-34px;rotate:-38deg}
+.room::after{right:-34px;rotate:34deg}
+@media (max-width:760px){.room::before,.room::after{width:76px;height:22px;top:-14px}.room::before{left:-22px}.room::after{right:-22px}}
 /* the workbench along the bottom of every page: one picture, wider than any screen, its middle
    always in view; three Geedos meet at the little table there, until they notice you */
 .bench{position:relative;z-index:1;margin:clamp(40px,6vw,72px) 0 -4px;overflow:hidden;pointer-events:none}
@@ -637,4 +651,20 @@ footer,.closing{background:var(--planks),var(--wood-sheen),var(--wood-img) 50% 0
 .bench .set>img{display:block;width:100%;height:auto}
 .bench .film{position:absolute;display:block;max-width:none}
 @media (max-width:760px){.bench .set{width:1600px}}
+/* signs: a title painted in cream on a plank of pine, screwed to the board a touch crooked; its
+   top shows, and a Geedo stands on it at work (assets/workshop.js makes them, assets/workshop/crafter_*) */
+body :is(h1,h2).sign.sign{position:relative;display:block;width:fit-content;max-width:100%;padding:.16em .42em .2em;margin-top:.55em;
+  background:var(--pine-img) 30% 40%/512px auto,var(--pine-base);-webkit-background-clip:border-box;background-clip:border-box;
+  color:#fbf4e6;-webkit-text-fill-color:#fbf4e6;text-shadow:0 1px 0 rgba(0,0,0,.28);border-radius:5px;rotate:-.7deg;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12),0 16px 20px -14px rgba(40,22,8,.7)}
+body .sign.c{margin-inline:auto}
+body .sign:nth-of-type(even){rotate:.6deg}
+body .sign .rv-in,body .sign .rv-line{background:none;color:inherit;-webkit-text-fill-color:inherit}
+body .sign::before{content:'';position:absolute;left:3px;right:3px;bottom:100%;height:var(--top,.24em);border-radius:3px 3px 0 0;
+  background:linear-gradient(rgba(255,240,215,.18),rgba(255,240,215,.32)),var(--pine-img) 60% 10%/512px auto,var(--pine-base);
+  clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%)}
+body .sign::after{content:'';position:absolute;inset:.42em .16em;pointer-events:none;
+  background:url(workshop/screw.png) 0 50%/.3em auto no-repeat,url(workshop/screw.png) 100% 50%/.3em auto no-repeat}
+.sign .crafter{position:absolute;z-index:1;width:4.4em;height:auto;max-width:none;pointer-events:none;user-select:none}
+:is(.dark,.closing,.wood,.panel2) .sign{box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),0 10px 14px -10px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){body :is(.card,.feat,.pack){transition:none}}

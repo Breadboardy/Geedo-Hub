@@ -4,7 +4,8 @@
      until they notice you: then they dash off the bench, and the table stays empty for the
      rest of the visit, however far you scroll away and back (loading the page again brings
      them back).
-   - The room at the top of the home and sign-up pages: his own eyes are laid onto his screen.
+   - The room at the top of the home and sign-up pages: every Geedo in it plays his own eyes on his screen.
+   - Titles are signs: painted on planks, screwed to the board, a Geedo on each one at work.
    - A film marked data-ws-film plays while it is on screen.
    Pictures only: nothing here can be clicked or read out. With reduced motion, nothing moves. */
 (() => {
@@ -32,19 +33,62 @@
   }
   const room = document.getElementById('room');
   if (room) {
-    const img = room.querySelector('img'), glass = room.querySelector('.glass'), seen = {};
+    const img = room.querySelector('img'), seen = {}, theirs = {};
+    const faces = el('div', 'faces', { 'aria-hidden': 'true' });
+    const mine = room.querySelector('.glass');           // his, filled by the page itself
+    if (mine) faces.append(mine);
+    room.append(faces);
     const get = n => seen[n] || (seen[n] = fetch(W + n + '.json').then(r => r.json()));
+    // a friend's screen: his eyes (or the Doodle's), each started at a different moment so they don't blink together
+    const friend = (f, k) => {
+      if (theirs[f.name]) return theirs[f.name];
+      const g = theirs[f.name] = el('div', 'glass');
+      faces.append(g);
+      const G = window.Geedo;
+      if (G && G.loadBin && G.Screen) {
+        G.loadBin('../assets/' + (f.face === 'doodle' ? 'doodle_fidgets.bin' : 'og_eyes.bin')).then(anim => {
+          const sc = new G.Screen(anim, { scale: 1 });
+          sc.i = Math.floor(anim.frames.length * (((k + 1) * 0.37) % 1)); sc.draw();
+          g.replaceChildren(sc.el);
+        }).catch(() => {});
+      }
+      return g;
+    };
     const place = () => {
       const n = /room_tall/.test(img.currentSrc || img.src) ? 'room_tall' : 'room_wide';
       get(n).then(j => {
-        const s = img.clientWidth / j.w;
-        if (s && glass) glass.style.transform = homography(128, 64, j.screen.map(([x, y]) => [x * s, y * s]));
+        const s = img.clientWidth / j.w; if (!s) return;
+        const at = q => homography(128, 64, q.map(([x, y]) => [x * s, y * s]));
+        if (mine) mine.style.transform = at(j.screen);
+        (j.friends || []).forEach((f, k) => { friend(f, k).style.transform = at(f.quad); });
       }).catch(() => {});
     };
     img.addEventListener('load', place);
     if (window.ResizeObserver) new ResizeObserver(place).observe(img); else addEventListener('resize', place);
     place();
   }
+
+  // ---- titles as signs, and a Geedo at work on top of each: hammering, painting, measuring,
+  // sawing, carrying a plank, or having a coffee (assets/workshop/crafter_*.webp, one camera for all)
+  const CR = { front: 0.799, box: 4.4 };             // where the plank's front edge is down the pictures; their width in em
+  const page = (location.pathname.split('/').pop() || 'index.html');
+  let seed = 0; for (const ch of page) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const ALL = ['hammer', 'paint', 'measure', 'saw', 'plank', 'coffee'], SHORT = ['hammer', 'paint', 'coffee'];
+  const heads = [...document.querySelectorAll('h1.h1, h2.h1, h1.display, h2.display, h1#title')].filter(h => !h.closest('.sr-only'));
+  heads.forEach((h, k) => {
+    h.classList.add('sign');
+    if (getComputedStyle(h).textAlign === 'center') h.classList.add('c');
+    const big = h.classList.contains('display');
+    const wide = h.getBoundingClientRect().width / parseFloat(getComputedStyle(h).fontSize);
+    const list = wide && wide < (big ? 4.5 : 6.5) ? SHORT : ALL;
+    const pose = list[(seed + k * 5) % list.length];
+    const box = big ? 3.7 : CR.box, high = box * 600 / 720;
+    const c = el('img', 'crafter', { src: W + 'crafter_' + pose + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async', loading: 'lazy' });
+    Object.assign(c.style, { width: box + 'em', left: `calc(${k % 2 ? 22 : 76}% - ${box / 2}em)`, top: `calc(${-CR.front * high}em)` });
+    h.style.setProperty('--top', (0.213 * box / CR.box).toFixed(3) + 'em');
+    h.style.marginTop = (big ? 1.0 : 1.55) + 'em';
+    h.append(c);
+  });
 
   // ---- the workbench, and the secret meeting at its table
   let gone = false;        // they have run off: the table stays empty until the page is loaded again

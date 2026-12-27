@@ -41,7 +41,7 @@ window.GeedoProduct = {
                         // labelled placeholder. false: it is left off the page.
 
   // ---- the price, and the way to pay --------------------------------------
-  price: '',        // what he costs, written the way it should read: '$49', '£39'.
+  price: '$39 early bird',   // what he costs, written the way it should read: '$49', '£39'.
                     // Empty, and the pages say "Price to be announced".
   buyUrl: '',       // the page where somebody pays for him: a shop, a campaign.
                     // Empty, and every buy button says "Get notified" instead.
@@ -76,8 +76,12 @@ window.GeedoProduct = {
   ],
 
   // ---- the answers that make it safe to buy -------------------------------
-  inTheBox: [
-    // 'Geedo', 'A USB-C cable', ...   exactly what is in the box, and nothing that is not
+  inTheBox: [        // exactly what is in the box, and nothing that is not
+    'Geedo, his battery inside',
+    'A USB-C cable',
+    'A quick-start card',
+    'A sticker sheet',
+    'A safety sheet',
   ],
   shipping: '',     // where he ships to, and when: 'Ships to the US and Canada. The first batch posts in March.'
   promise: '',      // what happens if one arrives broken or stops working, in a sentence or two

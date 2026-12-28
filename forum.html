@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forum — Geedo</title>
+<meta name="description" content="Talk about Geedo: show yours, ask for help, share ideas and drawings.">
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .forum-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+  .forum-top .lead{margin-top:14px}
+  .proto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 clamp(18px,2.4vw,28px);padding:10px 14px;border:1.5px dashed #9a8a74;border-radius:12px;
+    font-size:13.5px;color:var(--card-ink);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(120,90,50,.07) 12px 24px)}
+  .proto .grow{flex:1}
+  .rules{display:flex;flex-wrap:wrap;gap:6px;margin:clamp(14px,2vw,20px) 0 0}
+  .rules .chip{background:#fffdf7;color:var(--card-ink)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:clamp(22px,3vw,32px)}
+  .bar #rooms{display:flex;flex-wrap:wrap;gap:6px}
+  .bar .grow{flex:1}
+  .bar #search{max-width:240px;padding:9px 14px;border-radius:999px;font-size:14px}
+  a.chip{color:var(--mute);text-decoration:none}
+  a.chip:hover{color:var(--text);border-color:var(--text)}
+  #topics{margin-top:clamp(16px,2vw,22px);padding-inline:clamp(10px,1.6vw,18px)}
+  .t-row{display:flex;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid rgba(60,35,15,.14);color:var(--text);text-decoration:none}
+  .t-row:last-child{border-bottom:0}
+  .t-row:hover .t-title{text-decoration:underline;text-underline-offset:3px}
+  .t-pic{flex:none;width:58px;height:58px;border-radius:8px;overflow:hidden;background:#efe6d4;display:grid;place-items:center}
+  .t-pic img{width:100%;height:100%;object-fit:cover}
+  .t-pic img.stk{width:80%;height:80%;object-fit:contain}
+  .t-main{flex:1;min-width:0;display:grid;gap:4px}
+  .t-title{font-weight:600;font-size:16.5px;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}
+  .t-meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .t-hearts{flex:none;font-size:13.5px;font-weight:600;color:var(--card-ink)}
+  .none{margin:14px 6px;color:var(--mute)}
+  /* a topic */
+  .back{display:inline-block;margin-bottom:14px;font-weight:600;color:var(--text)}
+  #topic-title{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.05;overflow-wrap:anywhere}
+  #topic-meta{margin-top:10px;display:flex;gap:6px;align-items:center}
+  #topic-meta a.tag{text-decoration:none}
+  #posts{display:grid;gap:clamp(18px,2.4vw,26px);margin-top:clamp(22px,3vw,32px)}
+  .post{position:relative;background:linear-gradient(176deg,#fffdf7,#f9f3e5);border-radius:3px;padding:30px clamp(16px,2.4vw,26px) 14px;rotate:-.25deg;
+    box-shadow:0 0 0 1px rgba(60,35,15,.07),0 16px 24px -16px rgba(40,22,8,.55);max-width:820px}
+  .post:nth-child(even){rotate:.3deg;margin-left:clamp(0px,3vw,40px)}
+  .post::after{content:'';position:absolute;top:8px;left:50%;width:15px;height:17px;margin-left:-7.5px;background:url(assets/workshop/nail.png) center/100% no-repeat}
+  .post.first{max-width:900px}
+  .p-who{display:flex;align-items:center;gap:8px;font-size:14.5px}
+  .p-who .when{color:var(--mute);font-size:13px;margin-left:4px}
+  .avatar.official{background:#202226}
+  .badge.official{font-size:10.5px;padding:1px 8px;border-radius:999px;background:#202226;color:#fff;font-weight:600}
+  .p-text{margin-top:12px;font-size:16.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  .p-text.gone{color:var(--mute);font-style:italic}
+  .post.gone{opacity:.8}
+  .mod{display:inline-block;filter:blur(3.2px);user-select:none;-webkit-user-select:none;letter-spacing:.06em;color:#5b4a38;background:rgba(120,90,50,.16);border-radius:4px;padding:0 .12em;cursor:help}
+  .mod-personal{color:#3f5f7a;background:rgba(60,100,140,.16)}
+  .p-photos{display:grid;gap:8px;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+  .p-photos.n1{grid-template-columns:minmax(0,1fr);max-width:460px}
+  .ph{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#e8dfcd;aspect-ratio:4/3}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.wait img{filter:blur(22px) saturate(.6);transform:scale(1.15)}
+  .ph figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;border-radius:8px;background:rgba(255,253,247,.92);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3}
+  .ph.wait figcaption{top:50%;bottom:auto;translate:0 -50%;text-align:center}
+  .mod-acts{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+  .p-acts{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .p-acts .grow{flex:1}
+  .linkish{font:inherit;font-size:13.5px;color:var(--mute);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .linkish:disabled{cursor:default;text-decoration:none}
+  .mod-flag{font-size:13px;font-weight:600;color:#9a4a20}
+  /* writing */
+  .composer{margin-top:clamp(24px,3vw,36px);max-width:820px;display:grid;gap:10px;padding:clamp(18px,2.4vw,24px)}
+  .c-name{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+  .c-rooms{display:flex;flex-wrap:wrap;gap:6px}
+  .c-text{resize:vertical;min-height:96px;line-height:1.5}
+  .c-row{display:flex;align-items:center;gap:10px}
+  .c-row .grow{flex:1}
+  .c-add{cursor:pointer}
+  .c-thumbs{display:flex;flex-wrap:wrap;gap:8px}
+  .c-thumbs:empty{display:none}
+  .c-thumb{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden}
+  .c-thumb img{width:100%;height:100%;object-fit:cover}
+  .c-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+  .c-note{margin:0;font-size:13.5px;font-weight:600;color:#8a5a20}
+  .c-note:empty,.c-say:empty{display:none}
+  .c-say{margin:0;font-size:14px;color:#9a3a20}
+  dialog.nt{width:min(640px,calc(100% - 24px));border:0;border-radius:4px;padding:0;background:linear-gradient(176deg,#fffdf7,#f9f3e5);
+    box-shadow:0 30px 60px -20px rgba(40,22,8,.6)}
+  dialog.nt::backdrop{background:rgba(40,22,8,.35)}
+  .nt-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
+  .nt-head h2{font-size:22px;letter-spacing:-.02em}
+  #nt-body{margin:0;max-width:none;box-shadow:none;background:none;rotate:0deg}
+  #nt-body::before,#nt-body::after{display:none}
+  /* the moderator's view */
+  #queue{margin-bottom:clamp(18px,2.4vw,28px)}
+  .q-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(60,35,15,.14);flex-wrap:wrap}
+  .q-row:last-child{border-bottom:0}
+  .q-pic{width:64px;height:48px;object-fit:cover;border-radius:6px}
+  .q-what{flex:1;min-width:200px;font-size:14px}
+  @media (max-width:640px){.bar #search{max-width:none;flex:1 1 100%}.t-pic{width:48px;height:48px}.post:nth-child(even){margin-left:0}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="">GEEDO</a>
+    <div class="grow"></div>
+    <div class="nav-links row">
+      <a class="link" href="browse.html">Animations</a>
+      <a class="link" href="packs.html">Packs</a>
+      <a class="link" href="studio/index.html">Studio</a>
+      <a class="link" href="forum.html" aria-current="page">Forum</a>
+      <a class="link" href="settings.html">My Geedo</a>
+      <a class="link" href="unlock.html">Redeem</a>
+    </div>
+    <a class="btn primary buy" href="buy.html">Buy</a>
+    <button class="nav-toggle" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <div class="proto">
+    <span class="stand-in-tag">Prototype</span>
+    <span>Example posts. What you post stays in this browser.</span>
+    <span class="grow"></span>
+    <button class="chip" id="mod" type="button" aria-pressed="false">Moderator view</button>
+    <button class="chip" id="restart" type="button">Start over</button>
+  </div>
+  <div class="notice" id="queue" hidden></div>
+
+  <div id="list-view">
+    <div class="forum-top">
+      <div>
+        <h1 class="h1">Forum</h1>
+        <p class="lead">Show your Geedo, ask for help, share ideas and drawings!</p>
+      </div>
+      <button class="btn primary" id="new" type="button">New topic</button>
+    </div>
+    <div class="rules" aria-label="Forum rules">
+      <span class="chip">Be kind</span>
+      <span class="chip">No real names, schools or addresses</span>
+      <span class="chip">Photos of Geedo, not of people</span>
+      <span class="chip">Swearing gets blurred</span>
+      <span class="chip">A person looks at every photo</span>
+    </div>
+    <div class="bar">
+      <nav id="rooms" aria-label="Rooms"></nav>
+      <span class="grow"></span>
+      <input class="field" id="search" type="search" placeholder="Search" aria-label="Search the forum">
+    </div>
+    <div class="notice" id="topics"></div>
+  </div>
+
+  <div id="topic-view" hidden>
+    <a class="back" href="forum.html">← All topics</a>
+    <h2 id="topic-title"></h2>
+    <div id="topic-meta"></div>
+    <div id="posts"></div>
+    <div class="composer box soft" id="reply"></div>
+  </div>
+</main>
+
+<dialog class="nt" id="new-topic" aria-labelledby="nt-h">
+  <div class="nt-head"><h2 id="nt-h">New topic</h2><button class="linkish" id="nt-close" type="button">Close</button></div>
+  <div class="composer" id="nt-body"></div>
+</dialog>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="led"></span>GEEDO</a>
+    <nav class="foot-links" aria-label="Site">
+      <a href="buy.html">Buy</a>
+      <a href="browse.html">Animations</a>
+      <a href="packs.html">Packs</a>
+      <a href="makers.html">Makers</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="forum.html">Forum</a>
+      <a href="studio/index.html">Studio</a>
+      <a href="code.html">Code</a>
+      <a href="rush.html">Levels</a>
+      <a href="settings.html">My Geedo</a>
+      <a href="unlock.html">Redeem</a>
+      <a href="help.html">Help</a>
+      <a href="whatsnew.html">What's new</a>
+      <a href="GUIDE.md">Guide</a>
+      <a href="https://discord.gg/Tp6urXEMQd" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/Breadboardy/Geedo-Hub" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/geedo.js"></script>
+<script src="assets/hub.js"></script>
+<script src="assets/forum_mod.js"></script>
+<script src="assets/forum.js"></script>
+<script src="assets/workshop.js" defer></script>
+</body>
+</html>

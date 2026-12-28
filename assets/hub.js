@@ -38,6 +38,13 @@
      orders()                    -> [{ id, pack, code, at, paid }]
      hearts(ids)                 -> { hearts: { id: n }, mine: [id] }          (signed in: which are yours)
      heart(anim, on)             -> { anim, hearts, on }
+     forum.topics(room, q)       -> { topics }   the forum (no sign-in needed to read)
+     forum.topic(id)             -> { topic, posts }
+     forum.me() / join()         has this account said yes to the guidelines? / say it
+     forum.post({ room, title, text, photos }) / reply(topic, text, photos)   -> { topic, post, blurred }
+     forum.heart(post, on) / report(post) / remove(post)
+     forum.photo(id, open)       -> an address an <img> can show (yours, still waiting, fetched signed in)
+     mod.*(key, ...)             the moderators' page: queue, photo, post, ban, photo address
      say(error)                  a sentence for a person, for anything thrown here            */
 (() => {
 'use strict';
@@ -51,8 +58,13 @@ const ready = (async () => {
   // A server on this computer, for trying things - and only when the page is
   // on this computer too, so no link to the real site can point it elsewhere.
   const local = /^(localhost|127\.0\.0\.1)$/;
-  const want = new URLSearchParams(location.search).get('api') || '';
-  if (local.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(want)) { api = want; return; }
+  // (It is remembered for this tab, so following a link on such a page keeps it.)
+  let want = new URLSearchParams(location.search).get('api') || '';
+  const devApi = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+  if (local.test(location.hostname)) {
+    try { if (devApi.test(want)) sessionStorage.setItem('geedoDevApi', want); else want = sessionStorage.getItem('geedoDevApi') || ''; } catch (e) {}
+    if (devApi.test(want)) { api = want; return; }
+  }
   try {
     const c = await (await fetch(ROOT + 'assets/hub.json', { cache: 'no-cache' })).json();
     if (typeof c.api === 'string' && /^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/[A-Za-z0-9._~\/-]*)?$/.test(c.api)) api = c.api.replace(/\/+$/, '');
@@ -134,6 +146,45 @@ const order = pack => call('POST', '/shop/order', { pack }, true);
 const orders = async () => (await call('GET', '/shop/orders', undefined, true)).orders;
 const hearts = ids => call('GET', '/hearts?ids=' + encodeURIComponent(ids.join(',')), undefined, !!read());
 const heart = (anim, on) => call('POST', '/heart', { anim, on: on !== false }, true);
+// The forum (v3). Reading needs nothing; posting needs an account that has said yes to the
+// guidelines. Photos go as JPEGs the page has already drawn again (no location in them).
+async function fetchPhoto(id, token) {
+  let r;
+  try { r = await fetch(api + '/forum/photo?id=' + encodeURIComponent(id), { headers: { Authorization: 'Bearer ' + token } }); } catch (e) { throw new HubError('offline'); }
+  if (!r.ok) throw new HubError('not-found');
+  return URL.createObjectURL(await r.blob());
+}
+const forum = {
+  topics: (room, q) => call('GET', '/forum/topics?room=' + encodeURIComponent(room || '') + '&q=' + encodeURIComponent(q || '')),
+  topic: id => call('GET', '/forum/topic?id=' + encodeURIComponent(id), undefined, !!read()),
+  me: () => call('GET', '/forum/me', undefined, true),
+  join: () => call('POST', '/forum/join', { age13: true, guidelines: true }, true),
+  post: ({ room, title, text, photos }) => call('POST', '/forum/topic', { room, title, text, photos: photos || [] }, true),
+  reply: (topic, text, photos) => call('POST', '/forum/reply', { topic, text, photos: photos || [] }, true),
+  heart: (post, on) => call('POST', '/forum/heart', { post, on: on !== false }, true),
+  report: post => call('POST', '/forum/report', { post }, true),
+  remove: post => call('POST', '/forum/delete', { post }, true),
+  photo: async (id, open) => { if (open) return api + '/forum/photo?id=' + encodeURIComponent(id); const s = read(); if (!s) throw new HubError('sign-in'); return fetchPhoto(id, s.token); },
+};
+// The moderators' page: their key is typed in there and sent with each call, never kept here.
+async function modCall(key, method, path, body) {
+  if (!api) throw new HubError('no-server');
+  const headers = { Authorization: 'Bearer ' + key };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  let r, j;
+  try { r = await fetch(api + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); j = await r.json(); }
+  catch (e) { throw new HubError('offline'); }
+  if (j && j.ok) return j;
+  throw new HubError((j && j.error) || 'server', j || {});
+}
+const mod = {
+  queue: key => modCall(key, 'GET', '/mod/queue'),
+  photo: (key, id, ok) => modCall(key, 'POST', '/mod/photo', { id, ok: ok === true }),
+  post: (key, id, action) => modCall(key, 'POST', '/mod/post', { id, action }),
+  ban: (key, name) => modCall(key, 'POST', '/mod/ban', { name }),
+  photoUrl: (key, id) => fetchPhoto(id, key),
+};
+
 // Is the session still good? (Signs out here if the server says it is not.)
 async function check() { if (!read() || !api) return null; try { const j = await call('GET', '/me', undefined, true); return { name: j.name, waiting: j.waiting, room: j.room }; } catch (e) { return e.code === 'offline' ? who() : null; } }
 
@@ -168,12 +219,20 @@ function say(e) {
     case 'not-waiting':      return 'That one has already been looked at.';
     case 'sold-out':         return 'That pack has sold out for now. Try again another day.';
     case 'shop-closed':      return 'The shop is closed for now.';
+    case 'forum-join':       return 'Say yes to the community guidelines first.';
+    case 'forum-title':      return 'Give your topic a title of a few words.';
+    case 'forum-empty':      return 'Write something first, or add a photo.';
+    case 'photo-bad':        return 'That photo could not be read. Try another one.';
+    case 'photo-big':        return 'That photo is too big. Try a smaller one.';
+    case 'photo-many':       return 'Four photos at most in one post.';
+    case 'not-found':        return 'That is not there any more.';
+    case 'no':               return 'That key is not right.';
     default:                 return 'The Hub’s server is having a moment. Try again in a little while.';
   }
 }
 
 window.GeedoHub = { ready, on: () => !!api, who, check, changed: fn => { listeners.add(fn); return () => listeners.delete(fn); },
                     signup, login, reset, logout, password, remove, free, publish, mine, withdraw, say,
-                    shop, order, orders, hearts, heart,
+                    shop, order, orders, hearts, heart, forum, mod,
                     goodName, cleanName, makerKey, root: ROOT };
 })();

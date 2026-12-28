@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Forum moderators — Geedo</title>
+<link rel="stylesheet" href="assets/geedo.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  .mq{display:grid;gap:clamp(18px,2.4vw,26px);margin-top:clamp(20px,3vw,30px)}
+  .mq .notice{padding:clamp(16px,2.4vw,24px)}
+  .row-m{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(60,35,15,.14);flex-wrap:wrap}
+  .row-m:last-child{border-bottom:0}
+  .row-m img{width:160px;height:120px;object-fit:cover;border-radius:6px;background:#e8dfcd}
+  .row-m .what{flex:1;min-width:220px;font-size:14.5px;display:grid;gap:4px}
+  .row-m .words{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdf7;border-radius:6px;padding:8px 10px;font-size:15px}
+  .row-m .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .keyrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .keyrow input{max-width:360px}
+  .say{color:#9a3a20;font-size:14px}
+  .say:empty{display:none}
+</style>
+</head>
+<body>
+<main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
+  <a class="back" href="forum.html">← The forum</a>
+  <h1 class="h1">Forum moderators</h1>
+  <p class="lead">Photos waiting for a look, and posts people have reported.</p>
+  <form class="keyrow" id="key-form">
+    <input class="field" id="key" type="password" autocomplete="off" placeholder="Moderator key" aria-label="Moderator key">
+    <button class="btn primary" type="submit">Open</button>
+    <button class="btn plain" type="button" id="forget" hidden>Forget the key</button>
+  </form>
+  <p class="small mute">The key stays in this tab only, and is forgotten when it closes.</p>
+  <p class="say" id="say" role="alert"></p>
+  <div class="mq" id="queue" hidden>
+    <section class="notice"><h2 class="h3">Photos waiting</h2><div id="photos"></div></section>
+    <section class="notice"><h2 class="h3">Reported posts</h2><div id="posts"></div></section>
+  </div>
+</main>
+<script src="assets/geedo.js"></script>
+<script src="assets/hub.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id), H = window.GeedoHub, SK = 'geedo-mod-key';
+  const el = (tag, cls, kids, attrs) => {
+    const e = document.createElement(tag); if (cls) e.className = cls;
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    for (const c of [].concat(kids || [])) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    return e;
+  };
+  const when = t => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  let key = '';
+  try { key = sessionStorage.getItem(SK) || ''; } catch (e) {}
+  const btn = (label, primary, fn) => { const b = el('button', 'btn sm' + (primary ? ' primary' : ''), label, { type: 'button' }); b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { if (e.code !== "cancel") $("say").textContent = H.say(e); } load(); }; return b; };
+  async function load() {
+    $('say').textContent = '';
+    if (!key) { $('queue').hidden = true; $('forget').hidden = true; return; }
+    let q;
+    try { q = await H.mod.queue(key); }
+    catch (e) { $('say').textContent = e.code === 'no' ? 'That key is not right.' : H.say(e); $('queue').hidden = true; return; }
+    $('queue').hidden = false; $('forget').hidden = false;
+    const ph = $('photos'); ph.replaceChildren();
+    if (!q.photos.length) ph.append(el('p', 'small mute', 'Nothing waiting.'));
+    for (const p of q.photos) {
+      const img = el('img', '', null, { alt: 'A photo waiting for a look' });
+      H.mod.photoUrl(key, p.id).then(u => { img.src = u; }).catch(() => {});
+      ph.append(el('div', 'row-m', [img, el('div', 'what', [el('span', '', ['From ', el('b', '', p.name), ' in ', el('a', '', p.title, { href: 'forum.html?t=' + encodeURIComponent(p.topic), target: '_blank', rel: 'noopener' })]),
+        el('span', 'small mute', when(p.at) + '. Show it only if it is Geedo (or a drawing), with no faces, names, school uniforms or house numbers.')]),
+        el('div', 'acts', [btn('Show it', true, () => H.mod.photo(key, p.id, true)), btn('Take it out', false, () => H.mod.photo(key, p.id, false))])]));
+    }
+    const po = $('posts'); po.replaceChildren();
+    if (!q.posts.length) po.append(el('p', 'small mute', 'Nothing reported.'));
+    for (const p of q.posts) {
+      po.append(el('div', 'row-m', [el('div', 'what', [
+          el('span', '', [el('b', '', p.name), ' in ', el('a', '', p.title, { href: 'forum.html?t=' + encodeURIComponent(p.topic) + '#p-' + p.id, target: '_blank', rel: 'noopener' }),
+            ' · ', p.reports === 1 ? 'reported once' : 'reported ' + p.reports + ' times', p.held ? ' · hidden until you decide' : '']),
+          el('span', 'words', p.text)]),
+        el('div', 'acts', [btn('Keep it', false, () => H.mod.post(key, p.id, 'keep')), btn('Take it down', true, () => H.mod.post(key, p.id, 'remove')),
+          btn('Stop ' + p.name + ' posting', false, async () => { if (!confirm('Switch off ' + p.name + '\u2019s account? They will not be able to sign in or post.')) throw { code: 'cancel' }; await H.mod.ban(key, p.name); })])]));
+    }
+  }
+  $('key-form').onsubmit = e => { e.preventDefault(); key = $('key').value.trim(); $('key').value = ''; try { sessionStorage.setItem(SK, key); } catch (x) {} load(); };
+  $('forget').onclick = () => { key = ''; try { sessionStorage.removeItem(SK); } catch (x) {} load(); };
+  H.ready.then(() => { if (!H.on()) { $('say').textContent = 'The Hub has no server yet, so there is nothing to moderate.'; return; } load(); });
+})();
+</script>
+</body>
+</html>

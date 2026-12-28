@@ -10,7 +10,8 @@
    this file does not spell them out. Tricks are undone first: capitals, sh1t and $h!t, stretched
    letters (fuuuuck), letters with gaps (f u c k, f.u.c.k), and self-starred words (f*ck) are
    hidden as they are. The real server runs this same file over every post before it stores
-   it, so a page that skips it changes nothing; the forum's prototype runs it in the browser.
+   it (tools/hub-server/forum_mod.js is this file, copied by tools/forum_words.py --write), so a
+   page that skips it changes nothing; the page runs it too, to say what will be blurred.
 
    GeedoMod.scan(text)  -> [{start, end, kind}]     what to hide, in order, never overlapping
    GeedoMod.parts(text) -> [{text} | {kind, len}]    the text cut up for showing
@@ -182,4 +183,4 @@
   const api = { scan, parts, count, nameOk, fp };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GeedoMod = api;
-})(typeof self !== 'undefined' ? self : this);
+})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this);

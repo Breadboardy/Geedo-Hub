@@ -10,15 +10,11 @@
 <style>
   .forum-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
   .forum-top .lead{margin-top:14px}
-  .proto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 clamp(18px,2.4vw,28px);padding:10px 14px;border:1.5px dashed #9a8a74;border-radius:12px;
-    font-size:13.5px;color:var(--card-ink);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(120,90,50,.07) 12px 24px)}
-  .proto .grow{flex:1}
-  .rules{display:flex;flex-wrap:wrap;gap:6px;margin:clamp(14px,2vw,20px) 0 0}
-  .rules .chip{background:#fffdf7;color:var(--card-ink)}
+  .f-links{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px;color:var(--mute)}
   .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:clamp(22px,3vw,32px)}
   .bar #rooms{display:flex;flex-wrap:wrap;gap:6px}
   .bar .grow{flex:1}
-  .bar #search{max-width:240px;padding:9px 14px;border-radius:999px;font-size:14px}
+  .bar #search{max-width:220px;padding:9px 14px;border-radius:999px;font-size:14px}
   a.chip{color:var(--mute);text-decoration:none}
   a.chip:hover{color:var(--text);border-color:var(--text)}
   #topics{margin-top:clamp(16px,2vw,22px);padding-inline:clamp(10px,1.6vw,18px)}
@@ -30,45 +26,42 @@
   .t-pic img.stk{width:80%;height:80%;object-fit:contain}
   .t-main{flex:1;min-width:0;display:grid;gap:4px}
   .t-title{font-weight:600;font-size:16.5px;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}
-  .t-meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .t-meta{font-size:13px;color:var(--mute)}
   .t-hearts{flex:none;font-size:13.5px;font-weight:600;color:var(--card-ink)}
-  .none{margin:14px 6px;color:var(--mute)}
+  /* a quiet page: nothing yet, or not open yet */
+  .quiet{display:grid;justify-items:center;text-align:center;gap:10px;padding:clamp(18px,3vw,34px) 10px}
+  .quiet img{width:clamp(96px,14vw,130px);height:auto;rotate:-6deg;filter:drop-shadow(0 10px 12px rgba(40,22,8,.25))}
+  .quiet h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+  .quiet p{margin:0;color:var(--mute);max-width:36ch}
   /* a topic */
   .back{display:inline-block;margin-bottom:14px;font-weight:600;color:var(--text)}
   #topic-title{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.05;overflow-wrap:anywhere}
-  #topic-meta{margin-top:10px;display:flex;gap:6px;align-items:center}
+  #topic-meta{margin-top:10px}
   #topic-meta a.tag{text-decoration:none}
   #posts{display:grid;gap:clamp(18px,2.4vw,26px);margin-top:clamp(22px,3vw,32px)}
   .post{position:relative;background:linear-gradient(176deg,#fffdf7,#f9f3e5);border-radius:3px;padding:30px clamp(16px,2.4vw,26px) 14px;rotate:-.25deg;
     box-shadow:0 0 0 1px rgba(60,35,15,.07),0 16px 24px -16px rgba(40,22,8,.55);max-width:820px}
   .post:nth-child(even){rotate:.3deg;margin-left:clamp(0px,3vw,40px)}
   .post::after{content:'';position:absolute;top:8px;left:50%;width:15px;height:17px;margin-left:-7.5px;background:url(assets/workshop/nail.png) center/100% no-repeat}
-  .post.first{max-width:900px}
   .p-who{display:flex;align-items:center;gap:8px;font-size:14.5px}
   .p-who .when{color:var(--mute);font-size:13px;margin-left:4px}
-  .avatar.official{background:#202226}
-  .badge.official{font-size:10.5px;padding:1px 8px;border-radius:999px;background:#202226;color:#fff;font-weight:600}
   .p-text{margin-top:12px;font-size:16.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-  .p-text.gone{color:var(--mute);font-style:italic}
-  .post.gone{opacity:.8}
+  .p-note{margin:12px 0 0;font-size:14px;color:var(--mute);font-style:italic}
+  .post.gone{opacity:.75;padding-bottom:20px}
   .mod{display:inline-block;filter:blur(3.2px);user-select:none;-webkit-user-select:none;letter-spacing:.06em;color:#5b4a38;background:rgba(120,90,50,.16);border-radius:4px;padding:0 .12em;cursor:help}
   .mod-personal{color:#3f5f7a;background:rgba(60,100,140,.16)}
   .p-photos{display:grid;gap:8px;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
   .p-photos.n1{grid-template-columns:minmax(0,1fr);max-width:460px}
   .ph{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#e8dfcd;aspect-ratio:4/3}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph.wait img{filter:blur(22px) saturate(.6);transform:scale(1.15)}
   .ph figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;border-radius:8px;background:rgba(255,253,247,.92);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3}
-  .ph.wait figcaption{top:50%;bottom:auto;translate:0 -50%;text-align:center}
-  .mod-acts{position:absolute;top:8px;right:8px;display:flex;gap:6px}
   .p-acts{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
   .p-acts .grow{flex:1}
-  .linkish{font:inherit;font-size:13.5px;color:var(--mute);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .linkish{font:inherit;font-size:14px;color:var(--mute);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .linkish:hover{color:var(--text)}
   .linkish:disabled{cursor:default;text-decoration:none}
-  .mod-flag{font-size:13px;font-weight:600;color:#9a4a20}
   /* writing */
   .composer{margin-top:clamp(24px,3vw,36px);max-width:820px;display:grid;gap:10px;padding:clamp(18px,2.4vw,24px)}
-  .c-name{display:grid;gap:6px;font-size:13.5px;font-weight:600}
   .c-rooms{display:flex;flex-wrap:wrap;gap:6px}
   .c-text{resize:vertical;min-height:96px;line-height:1.5}
   .c-row{display:flex;align-items:center;gap:10px}
@@ -79,23 +72,44 @@
   .c-thumb{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden}
   .c-thumb img{width:100%;height:100%;object-fit:cover}
   .c-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
-  .c-note{margin:0;font-size:13.5px;font-weight:600;color:#8a5a20}
-  .c-note:empty,.c-say:empty{display:none}
   .c-say{margin:0;font-size:14px;color:#9a3a20}
-  dialog.nt{width:min(640px,calc(100% - 24px));border:0;border-radius:4px;padding:0;background:linear-gradient(176deg,#fffdf7,#f9f3e5);
-    box-shadow:0 30px 60px -20px rgba(40,22,8,.6)}
-  dialog.nt::backdrop{background:rgba(40,22,8,.35)}
-  .nt-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
-  .nt-head h2{font-size:22px;letter-spacing:-.02em}
-  #nt-body{margin:0;max-width:none;box-shadow:none;background:none;rotate:0deg}
-  #nt-body::before,#nt-body::after{display:none}
-  /* the moderator's view */
-  #queue{margin-bottom:clamp(18px,2.4vw,28px)}
-  .q-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(60,35,15,.14);flex-wrap:wrap}
-  .q-row:last-child{border-bottom:0}
-  .q-pic{width:64px;height:48px;object-fit:cover;border-radius:6px}
-  .q-what{flex:1;min-width:200px;font-size:14px}
-  @media (max-width:640px){.bar #search{max-width:none;flex:1 1 100%}.t-pic{width:48px;height:48px}.post:nth-child(even){margin-left:0}}
+  .c-say:empty{display:none}
+  .c-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  /* one paper dialog for everything: new topic, sign in, the guidelines */
+  dialog.fd{width:min(600px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:4px;padding:0;overflow:visible;color:var(--text);
+    background:linear-gradient(176deg,#fffdf7,#f9f3e5);box-shadow:0 30px 60px -20px rgba(40,22,8,.6)}
+  dialog.fd::backdrop{background:rgba(40,22,8,.38)}
+  .fd-in{position:relative;padding:clamp(20px,3vw,28px);max-height:calc(100dvh - 24px);overflow:auto;display:grid;gap:12px}
+  .fd-in h2{font-size:clamp(22px,2.6vw,27px);letter-spacing:-.02em;margin-right:36px}
+  .fd-in p{margin:0}
+  .fd-x{position:absolute;top:10px;right:12px;font-size:15px}
+  .fd .composer{margin:0;padding:0;max-width:none}
+  .fd form{display:grid;gap:10px}
+  .fd label.f{display:grid;gap:6px;font-size:14px;font-weight:600}
+  .fd .err{color:#9a3a20;font-size:14px}
+  .fd .err:empty{display:none}
+  .fd .code{font:600 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;padding:12px 14px;background:#efe6d4;border-radius:8px;text-align:center}
+  .tick{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+  .tick input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:#6b4a2b}
+  /* the guidelines */
+  .rules{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+  .rules li{counter-increment:r;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;line-height:1.4}
+  .rules li::before{content:counter(r);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13.5px;color:#fff;
+    background:var(--pine-img) 50% 50%/512px auto,var(--pine-base)}
+  .rules b{display:block;font-size:15.5px}
+  .rules span{font-size:14px;color:var(--mute)}
+  .rules li.hit{background:#fde7a8;box-shadow:inset 0 0 0 2px #e2b23a}
+  .rules li.hit::before{background:#c0391b}
+  /* Follow community guidelines! */
+  .fd.nudge .fd-in{padding-top:clamp(26px,3.4vw,34px)}
+  .nudge-geedo{position:absolute;z-index:2;top:-44px;right:-26px;width:clamp(96px,16vw,122px);height:auto;rotate:9deg;pointer-events:none;
+    filter:drop-shadow(0 10px 12px rgba(40,22,8,.35));animation:peek .5s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes peek{from{translate:18px 26px;rotate:24deg;opacity:0}}
+  .nudge h2{font-size:clamp(25px,3.4vw,32px);margin-right:clamp(70px,13vw,96px);line-height:1.08}
+  .nudge .why{font-size:15px}
+  @media (prefers-reduced-motion:reduce){.nudge-geedo{animation:none}}
+  @media (max-width:640px){.bar #search{max-width:none;flex:1 1 100%}.t-pic{width:48px;height:48px}.post:nth-child(even){margin-left:0}
+    .nudge-geedo{top:4px;right:2px;width:78px}.nudge h2{margin-right:70px}}
 </style>
 </head>
 <body>
@@ -118,36 +132,21 @@
 </nav>
 
 <main class="wrap" style="padding-block:clamp(36px,5vw,64px)">
-  <div class="proto">
-    <span class="stand-in-tag">Prototype</span>
-    <span>Example posts. What you post stays in this browser.</span>
-    <span class="grow"></span>
-    <button class="chip" id="mod" type="button" aria-pressed="false">Moderator view</button>
-    <button class="chip" id="restart" type="button">Start over</button>
-  </div>
-  <div class="notice" id="queue" hidden></div>
-
   <div id="list-view">
     <div class="forum-top">
       <div>
         <h1 class="h1">Forum</h1>
-        <p class="lead">Show your Geedo, ask for help, share ideas and drawings!</p>
+        <p class="lead">Show your Geedo, ask for help, share ideas!</p>
+        <p class="f-links"><button class="linkish" id="rules-open" type="button">Community guidelines</button><span id="me-line"></span></p>
       </div>
-      <button class="btn primary" id="new" type="button">New topic</button>
+      <button class="btn primary" id="new" type="button" hidden>New topic</button>
     </div>
-    <div class="rules" aria-label="Forum rules">
-      <span class="chip">Be kind</span>
-      <span class="chip">No real names, schools or addresses</span>
-      <span class="chip">Photos of Geedo, not of people</span>
-      <span class="chip">Swearing gets blurred</span>
-      <span class="chip">A person looks at every photo</span>
-    </div>
-    <div class="bar">
+    <div class="bar" id="bar" hidden>
       <nav id="rooms" aria-label="Rooms"></nav>
       <span class="grow"></span>
       <input class="field" id="search" type="search" placeholder="Search" aria-label="Search the forum">
     </div>
-    <div class="notice" id="topics"></div>
+    <div class="notice" id="topics" aria-live="polite"><p class="quiet">Loading…</p></div>
   </div>
 
   <div id="topic-view" hidden>
@@ -159,10 +158,7 @@
   </div>
 </main>
 
-<dialog class="nt" id="new-topic" aria-labelledby="nt-h">
-  <div class="nt-head"><h2 id="nt-h">New topic</h2><button class="linkish" id="nt-close" type="button">Close</button></div>
-  <div class="composer" id="nt-body"></div>
-</dialog>
+<dialog class="fd" id="dlg" aria-labelledby="dlg-h"></dialog>
 
 <footer>
   <div class="wrap foot">

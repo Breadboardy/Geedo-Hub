@@ -435,6 +435,8 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 .real-video{border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .real-video.is-stand-in{background:transparent}
 .real-video video{display:block;width:100%;height:100%;object-fit:cover}
+.real-video.hung{overflow:visible}                 /* its ropes are above it; the film inside keeps the corners */
+.real-video.hung video{border-radius:inherit}
 .real-photos{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 /* his real photos: prints taped to the board, a caption written along the bottom */
 .real-photos:has(> .real-photo:only-child){grid-template-columns:minmax(0,400px)}
@@ -599,22 +601,63 @@ a.maker:hover{border-color:var(--text)}
 }
 
 /* cards: cardboard, taped up (or nailed), never quite straight; straighten when pointed at */
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid){
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex,.polaroid){
   position:relative;background:var(--card-img) 0 0/512px auto,var(--card-base);border-color:transparent;border-radius:10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 20px -14px rgba(40,22,8,.6);
   --mute:var(--card-ink);--dim:#5e4b38;transition:rotate .35s var(--ease),box-shadow .35s var(--ease),transform .2s var(--ease)}
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+1){rotate:-.7deg}
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n+2){rotate:.5deg}
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):nth-child(3n){rotate:-.3deg}
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.polaroid):hover{rotate:0deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex,.polaroid):nth-child(3n+1){rotate:-.7deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex,.polaroid):nth-child(3n+2){rotate:.5deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex,.polaroid):nth-child(3n){rotate:-.3deg}
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex,.polaroid):hover{rotate:0deg}
 /* a strip of masking tape across the top... */
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft)::before{
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex)::before{
   content:'';position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;margin-left:-48px;pointer-events:none;
   background:url(workshop/tape.png) center/100% 100% no-repeat;rotate:-3deg}
 /* ...or, on every other one, a nail */
-body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft):nth-child(even)::before{
+body :is(.card,.feat,.pack,.shop .product,.panel2:not(.dark),.answer:not(.is-stand-in),.box.y,.box.soft,.steps>div,.person,.ex):nth-child(even)::before{
   top:6px;width:15px;height:17px;margin-left:-7.5px;background-image:url(workshop/nail.png);rotate:0deg}
 .polaroid::before{content:'';position:absolute;z-index:2;top:7px;left:50%;width:15px;height:17px;margin-left:-7.5px;background:url(workshop/nail.png) center/100% no-repeat}
+
+/* notices: a printed sheet, nailed to the wall at its top corners - the questions, the help,
+   the specs, what's new, and the panels that say something is missing */
+body :is(.notice,.panel.notice){position:relative;border:0;border-radius:3px;color:var(--text);
+  background:url(workshop/nail.png) 16px 9px/15px 17px no-repeat,url(workshop/nail.png) calc(100% - 16px) 9px/15px 17px no-repeat,
+             linear-gradient(176deg,#fffdf7,#f9f3e5);
+  padding:clamp(30px,3vw,38px) clamp(18px,2.4vw,30px) clamp(14px,2vw,24px);rotate:-.25deg;
+  box-shadow:0 0 0 1px rgba(60,35,15,.07),0 18px 26px -18px rgba(40,22,8,.55)}
+body .notice:nth-of-type(even){rotate:.3deg}
+body .notice:hover{rotate:0deg}
+/* a panel that only holds other things (cards, a feed) is no box at all: they hang on the wall themselves */
+body .panel:not(.notice){background:none;border:0;padding-inline:0;border-radius:0}
+/* quotes and the stand-ins for them: a note, nailed up */
+body :is(.quote,.answer.is-stand-in){position:relative}
+body :is(.quote,.answer.is-stand-in)::after{content:'';position:absolute;z-index:2;top:8px;left:50%;width:15px;height:17px;margin-left:-7.5px;
+  background:url(workshop/nail.png) center/100% no-repeat;pointer-events:none}
+body .quote:not(.is-stand-in){background:linear-gradient(176deg,#fffdf7,#f9f3e5);border-radius:3px;rotate:-.4deg;
+  box-shadow:0 0 0 1px rgba(60,35,15,.07),0 16px 24px -16px rgba(40,22,8,.55)}
+body .quote:nth-child(even){rotate:.5deg}
+/* hung up: a black screen, the film, the window on a nail - its string or ropes are drawn by
+   assets/workshop.js (.rig), from the nail to its top corners; it hangs a touch crooked */
+.hung{position:relative;rotate:var(--hang-tilt,-.6deg);transform-origin:50% calc(-1 * var(--rig-h,48px));margin-top:var(--rig-h,48px)}
+.hung>.rig{position:absolute;z-index:3;left:0;bottom:100%;width:100%;height:var(--rig-h,48px);overflow:visible;pointer-events:none}
+.hung.sway{animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-.9deg}50%{rotate:.5deg}}
+@media (prefers-reduced-motion:reduce){.hung.sway{animation:none}}
+
+/* the scene on a bit of empty wall: a Geedo hanging a new little window on a nail, which will not
+   hang straight (assets/workshop.js puts it together from assets/workshop/hang_*, tap the window
+   and it swings). A square, 300 px on a wide screen; it never takes a click from anything else. */
+.hanger{position:relative;width:var(--hs,300px);aspect-ratio:1;flex:none;user-select:none;-webkit-user-select:none}
+.hanger img,.hanger canvas{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.hanger .layer{position:absolute;inset:0}
+.hanger .win-sh{filter:drop-shadow(3px 4px 2.5px rgba(40,22,8,.32))}
+.hanger .g-sh{filter:drop-shadow(9px 6px 5px rgba(40,22,8,.24))}
+.hanger .foot{position:absolute;width:20%;height:4.5%;margin:-2.5% 0 0 -10%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(30,15,5,.42),rgba(30,15,5,0))}
+.hanger .face{position:absolute;left:0;top:0;width:128px;height:64px;transform-origin:0 0;image-rendering:pixelated}
+.hanger .hit{position:absolute;pointer-events:auto;cursor:pointer;border-radius:4px}
+.wall-scene{display:flex;justify-content:flex-end;margin-block:clamp(-20px,-1vw,0px) clamp(-40px,-2vw,-10px)}
+@media (max-width:760px){.hanger{--hs:240px}.wall-scene{justify-content:center}}
 
 /* wooden boards: screwed to the wall at the corners, hung a touch crooked */
 body :is(.panel2.dark,.box.b,.now,.built,.shot.more .locked){position:relative}

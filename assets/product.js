@@ -80,7 +80,6 @@ window.GeedoProduct = {
     'Geedo, his battery inside',
     'A USB-C cable',
     'A quick-start card',
-    'A sticker sheet',
     'A safety sheet',
   ],
   shipping: '',     // where he ships to, and when: 'Ships to the US and Canada. The first batch posts in March.'

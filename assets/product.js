@@ -65,12 +65,19 @@ window.GeedoProduct = {
   // sound needed (it plays muted, on a loop): tap him, he perks up. And
   // three or four photos: in a hand for his size, on a desk, his face close.
   video: {
-    src: '',        // 'assets/real/geedo.mp4'
-    poster: '',     // 'assets/real/geedo.jpg': one still from it, shown while it loads
+    src: 'assets/real/geedo.mp4',   // about 8 s, loops: someone writing, Geedo beside them
+    poster: 'assets/real/geedo.jpg',  // one still from it, shown while it loads
   },
   photos: [
     // { src: 'assets/real/hand.jpg', alt: 'Geedo sitting in the palm of a hand', caption: 'In a hand' },
+    // wide: true spans two columns (a landscape photo, 8:5); the rest are 4:5
+    { src: 'assets/real/hi.jpg', alt: 'Geedo in a white case on a wooden table, looking straight at you with big eyes', caption: 'Saying hi' },
+    { src: 'assets/real/cocoa.jpg', alt: 'Geedo on a table, his screen showing a steaming mug with a heart on it', caption: 'A cocoa break' },
+    { src: 'assets/real/two.jpg', alt: 'Two white Geedos side by side, one busy with an activity on his screen, the other looking at you', caption: 'Two Geedos, each doing his own thing', wide: true },
+    { src: 'assets/real/blush.jpg', alt: 'Geedo on a desk in cool light, his eyes happy and blushing, a pencil and notebook in front of him', caption: 'Blushing' },
     { src: 'assets/real/endeavour.jpg', alt: 'Geedo on a railing, his eyes lit, space shuttle Endeavour behind him', caption: 'Geedo with space shuttle Endeavour' },
+    { src: 'assets/real/button.jpg', alt: 'A hand pressing the button on one Geedo while a second Geedo looks on', caption: 'Side by side', wide: true },
+    { src: 'assets/real/desk_scene.jpg', alt: 'A wooden desk with a mug, Geedo, an open notebook, a pencil and a plant', caption: 'Keeping you company', wide: true },
     { src: 'assets/real/bed.jpg', alt: 'Geedo in a blue case, tucked up in bed under a blanket, his eyes lit', caption: 'Geedo in bed' },
     { src: 'assets/real/desk.jpg', alt: 'Geedo in a blue case on a wooden desk in the sun, pencils and papers behind him', caption: 'Geedo on a desk' },
   ],
@@ -214,7 +221,7 @@ window.GeedoProduct = {
       v.src = P.video.src; if (P.video.poster) v.poster = P.video.poster;
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      v.setAttribute('aria-label', 'Geedo on a desk, filmed');
+      v.setAttribute('aria-label', P.video.label || 'Geedo on a desk beside someone writing in a notebook, filmed');
       if (calm) v.controls = true; else v.autoplay = true;
       box.replaceChildren(v);
     }
@@ -224,7 +231,7 @@ window.GeedoProduct = {
       const real = P.photos.filter(p => p && p.src), list = fake ? STAND_IN.photos : real;
       grid.replaceChildren(...list.map(p => {
         if (fake) return standIn('tall', p.alt);
-        const fig = el('figure', 'real-photo'), img = el('img');
+        const fig = el('figure', 'real-photo' + (p.wide ? ' wide' : '')), img = el('img');
         img.src = p.src; img.alt = p.alt || 'Geedo'; img.loading = 'lazy'; img.decoding = 'async';
         fig.append(img);
         if (p.caption) fig.append(Object.assign(el('figcaption'), { textContent: p.caption }));

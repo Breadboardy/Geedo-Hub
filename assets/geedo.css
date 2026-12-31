@@ -432,7 +432,7 @@ html.motion [data-reveal="lines"].in .rv-in{transform:none}
 
 /* him, for real: a film, and photographs */
 .real{display:grid;gap:clamp(12px,1.6vw,20px)}
-.real-video{border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.real-video{border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%;max-width:640px;justify-self:center}
 .real-video.is-stand-in{background:transparent}
 .real-video video{display:block;width:100%;height:100%;object-fit:cover}
 .real-video.hung{overflow:visible}                 /* its ropes are above it; the film inside keeps the corners */
